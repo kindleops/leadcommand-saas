@@ -107,4 +107,6 @@ npx astro build        # builds dist/ (first image optimisation pass takes about
 npx wrangler dev       # serves dist/ via the Worker at http://127.0.0.1:8787
 npm run test:e2e       # Playwright against the running Worker
 ```
+To record the homepage screen video (desktop 1920×1200 or phone 1080 wide, about 87 seconds), run `node scripts/record-home-video.cjs desktop` or `mobile` while `wrangler dev` is running. It needs ffmpeg, and writes to `site/video-out/`.
+
 Restart `wrangler dev` after every build: it does not pick up a rebuilt `dist/` reliably.
