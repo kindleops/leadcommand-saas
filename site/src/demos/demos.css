@@ -82,7 +82,7 @@
 /* List rows */
 .ix-row { display: grid; gap: 3px; width: 100%; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--ln); transition: background var(--dur-1); position: relative; }
 .ix-row:hover { background: rgb(255 255 255 / 0.025); }
-.ix-row[aria-selected='true'], .ix-row[aria-pressed='true'] { background: var(--p2); box-shadow: inset 2px 0 0 var(--signal); }
+.ix-row[aria-selected='true'], .ix-row[aria-pressed='true'], .ix-row[aria-checked='true'] { background: var(--p2); box-shadow: inset 2px 0 0 var(--signal); }
 .ix-row__top { display: flex; align-items: center; gap: 8px; }
 .ix-row__name { font-weight: 580; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ix-row__time { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--fa); flex: none; }

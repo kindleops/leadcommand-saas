@@ -1,5 +1,5 @@
 import type { ModuleId } from '../config/capabilities';
-import type { ModuleKey } from '../demos/ProductDemo';
+import type { ModuleKey } from '../demos/types';
 
 export interface ProductPage {
   slug: string;

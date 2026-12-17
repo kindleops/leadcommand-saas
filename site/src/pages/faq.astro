@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
+import Specialist from '../components/Specialist.astro';
 import { GENERAL_FAQ } from '../data/faq';
 ---
 <Base title="Frequently asked questions" description="Answers about LeadCommand: who it’s for, AI, compliance, opt-outs and quiet hours, data, channels, mobile, onboarding, and migration.">
   <section class="section">
     <div class="wrap fq">
       <div class="stack-4"><p class="label"><span class="idx">?</span>FAQ</p><h1 class="h2">Frequently asked questions</h1><p class="body-2">Can’t find what you need? <a href="/contact">Contact us</a>.</p></div>
-      <Faq items={GENERAL_FAQ} />
+      <div class="stack-6"><Specialist /><Faq items={GENERAL_FAQ} /></div>
     </div>
   </section>
 </Base>

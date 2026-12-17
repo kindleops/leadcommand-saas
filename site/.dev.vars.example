@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit real values.
+INTAKE_SIGNING_KEY=dev-only-signing-key-change-me
+IP_SALT=dev-only-salt-change-me
+# ANTHROPIC_API_KEY=   # only for SPECIALIST_MODE=llm

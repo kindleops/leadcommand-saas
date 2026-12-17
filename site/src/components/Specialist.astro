@@ -1,0 +1,88 @@
+---
+/** "Ask LeadCommand" — grounded product specialist. Answers come only from verified site content (see worker/knowledge.ts). */
+interface Props { suggestions?: string[] }
+const { suggestions = ['What does it cost?', 'Do you include skip tracing?', 'How are opt-outs handled?', 'Is there a mobile app?'] } = Astro.props;
+---
+<section class="sp" data-specialist aria-labelledby="sp-title">
+  <div class="sp__head">
+    <p class="label" id="sp-title"><span class="dot dot--live" aria-hidden="true"></span>Ask LeadCommand</p>
+    <p class="sp__note">Answers come only from LeadCommand’s published product information. If it isn’t covered, we’ll say so.</p>
+  </div>
+  <form class="sp__form" data-sp-form>
+    <label class="sr-only" for="sp-q">Your question</label>
+    <input id="sp-q" class="input" name="q" maxlength="500" autocomplete="off" placeholder="Ask about features, pricing, compliance…" required />
+    <button class="btn btn--primary" type="submit" data-sp-submit>Ask</button>
+  </form>
+  <div class="sp__chips" role="list">
+    {suggestions.map((s) => <button type="button" class="sp__chip" role="listitem" data-sp-suggest={s}>{s}</button>)}
+  </div>
+  <div class="sp__out" aria-live="polite" data-sp-out hidden>
+    <p class="sp__q" data-sp-q></p>
+    <p class="sp__a body-2" data-sp-a></p>
+    <p class="sp__src" data-sp-src></p>
+  </div>
+</section>
+
+<style>
+  .sp { border: 1px solid var(--rule); border-radius: var(--r-3); background: #fbfaf8; padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px; }
+  .sp__head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  .sp__note { font-size: 0.86rem; color: var(--muted); max-width: 46ch; }
+  .sp__form { display: flex; gap: 8px; }
+  .sp__form .input { flex: 1; min-width: 0; }
+  .sp__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sp__chip { font: inherit; font-size: 0.84rem; color: var(--ink-2); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  .sp__chip:hover { border-color: var(--muted); color: var(--ink); }
+  .sp__out { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 8px; }
+  .sp__q { font-weight: 560; }
+  .sp__a { white-space: pre-line; color: var(--ink-2); }
+  .sp__src { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .sp__src a { color: var(--ink-2); }
+</style>
+
+<script>
+  import { track } from '../lib/analytics';
+  document.querySelectorAll<HTMLElement>('[data-specialist]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-sp-form]')!;
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const submit = root.querySelector<HTMLButtonElement>('[data-sp-submit]')!;
+    const out = root.querySelector<HTMLElement>('[data-sp-out]')!;
+    const qEl = root.querySelector<HTMLElement>('[data-sp-q]')!;
+    const aEl = root.querySelector<HTMLElement>('[data-sp-a]')!;
+    const srcEl = root.querySelector<HTMLElement>('[data-sp-src]')!;
+
+    const linkify = (text: string) => {
+      const frag = document.createDocumentFragment();
+      text.split(/(\/(?:access|demo|contact|pricing|security|compliance|faq|tour|platform)\b)/).forEach((part, i) => {
+        if (i % 2) { const a = document.createElement('a'); a.href = part; a.textContent = part; frag.append(a); } else frag.append(part);
+      });
+      return frag;
+    };
+
+    const ask = async (question: string) => {
+      const q = question.trim();
+      if (q.length < 3) return;
+      out.hidden = false; qEl.textContent = q; aEl.textContent = 'Checking LeadCommand’s product information…'; srcEl.textContent = '';
+      submit.disabled = true;
+      try {
+        const res = await fetch('/api/specialist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q }) });
+        if (res.status === 429) { aEl.textContent = 'You’ve asked a lot of questions in a short time. Please try again in a few minutes, or book a walkthrough at /demo.'; return; }
+        const body = await res.json();
+        if (!res.ok || typeof body.answer !== 'string') throw new Error();
+        aEl.replaceChildren(linkify(body.answer));
+        if (Array.isArray(body.sources) && body.sources.length) {
+          srcEl.replaceChildren('Source: ');
+          body.sources.forEach((s: { title: string; url: string }, i: number) => {
+            if (i) srcEl.append(' · ');
+            const a = document.createElement('a'); a.href = s.url; a.textContent = s.title; srcEl.append(a);
+          });
+        }
+        track(body.grounded ? 'specialist_answered' : 'specialist_handoff');
+      } catch {
+        aEl.replaceChildren(linkify('The assistant isn’t available right now. Browse the /faq, or contact us at /contact.'));
+      } finally { submit.disabled = false; }
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); void ask(input.value); });
+    root.querySelectorAll<HTMLButtonElement>('[data-sp-suggest]').forEach((b) => b.addEventListener('click', () => { input.value = b.dataset.spSuggest!; void ask(input.value); }));
+  });
+</script>

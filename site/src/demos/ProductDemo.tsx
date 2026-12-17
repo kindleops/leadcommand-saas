@@ -10,7 +10,8 @@ import AutomationDemo from './AutomationDemo';
 import AnalyticsDemo from './AnalyticsDemo';
 import { IconBolt, IconCampaign, IconChart, IconCommand, IconInbox, IconMap, IconPipeline, IconReset, IconSearch } from './icons';
 
-export type ModuleKey = 'command' | 'inbox' | 'pipeline' | 'campaigns' | 'map' | 'automation' | 'analytics';
+import type { ModuleKey } from './types';
+export type { ModuleKey };
 
 type Mod = { key: ModuleKey; label: string; title: string; Icon: ComponentType<{ size?: number }>; kbd: string; C: ComponentType<{ onOpen?: (m: string) => void }> };
 const MODULES: Mod[] = [

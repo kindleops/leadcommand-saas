@@ -79,7 +79,7 @@ function Automation() {
         <div className="ix-pane__head"><span className="ix-cap">Incoming event</span></div>
         <div className="ix-pane__body" role="radiogroup" aria-label="Choose an event">
           {SCENARIOS.map((s) => (
-            <button key={s.id} role="radio" aria-checked={s.id === sid} className="ix-row" aria-selected={s.id === sid} onClick={() => run(s.id)}>
+            <button key={s.id} role="radio" aria-checked={s.id === sid} className="ix-row" onClick={() => run(s.id)}>
               <span className="ix-row__top"><span className="ix-row__name">{s.label}</span><span className="ix-row__time">{s.at}</span></span>
               <span className="ix-row__msg">“{s.inbound}”</span>
             </button>

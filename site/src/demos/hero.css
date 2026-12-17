@@ -18,7 +18,7 @@
 
 .hc__row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--inst-rule); }
 .hc__row--new { background: var(--inst-2); box-shadow: inset 2px 0 0 var(--signal); }
-.hc__row--dim { opacity: 0.55; }
+.hc__row--dim { opacity: 0.82; }
 .hc__av { width: 26px; height: 26px; border-radius: 50%; background: var(--inst-3); display: grid; place-items: center; font-size: 9.5px; font-weight: 600; color: var(--inst-text-2); flex: none; }
 .hc__rowt { display: grid; min-width: 0; line-height: 1.3; }
 .hc__rowt b { font-weight: 580; font-size: 12.5px; }

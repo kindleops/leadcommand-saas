@@ -1,4 +1,5 @@
 ---
+import Specialist from '../components/Specialist.astro';
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { PLANS, USAGE, FOUNDING, PRICING_STATUS, fmtLimit } from '../config/plans';
@@ -77,7 +78,7 @@ const faq = [
   <section class="section">
     <div class="wrap usage">
       <div class="stack-3"><p class="label"><span class="idx">02</span>Questions</p><h2 class="h2">Pricing, answered</h2></div>
-      <Faq items={faq} />
+      <div class="stack-6"><Faq items={faq} /><Specialist suggestions={['Are messages unlimited?', 'What is founding access?', 'Is there a free trial?', 'What does the Scale plan include?']} /></div>
     </div>
   </section>
 </Base>
@@ -88,12 +89,12 @@ const faq = [
   .bill { display: inline-flex; padding: 3px; border: 1px solid var(--rule-strong); border-radius: 8px; justify-self: start; gap: 2px; }
   .bill button { border: 0; background: none; height: 34px; padding: 0 14px; border-radius: 6px; font-weight: 550; font-size: 0.9rem; color: var(--muted); }
   .bill button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-  .bill .mono { font-size: 0.7rem; opacity: 0.8; margin-left: 4px; }
+  .bill .mono { font-size: 0.7rem; margin-left: 4px; }
   .pr-plans { padding-bottom: var(--section-y); }
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
   .plan { display: grid; grid-template-rows: auto auto auto auto auto 1fr; gap: 18px; padding: 26px; border: 1px solid var(--rule); border-radius: var(--r-4); background: #fbfaf8; align-content: start; }
   .plan--hl { background: var(--inst); color: var(--inst-text); border-color: var(--inst); box-shadow: var(--shadow-inst); }
-  .plan--hl .body-2, .plan--hl dt { color: var(--inst-text-2); }
+  .plan--hl .body-2, .plan--hl dl dt { color: var(--inst-text-2); }
   .plan--hl .btn--primary { background: var(--paper); color: var(--ink); }
   .plan__badge { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); }
   .plan__tag { min-height: 3em; }

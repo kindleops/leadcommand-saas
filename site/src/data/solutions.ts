@@ -1,4 +1,4 @@
-import type { ModuleKey } from '../demos/ProductDemo';
+import type { ModuleKey } from '../demos/types';
 
 export interface Solution {
   slug: string; name: string; seoTitle: string; description: string; h1: string; lead: string; demo: ModuleKey;

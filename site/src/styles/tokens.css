@@ -36,7 +36,7 @@
   --ink: #0d0f12;
   --ink-2: #2b2f36;
   --muted: #5f6570;
-  --faint: #8d929a;
+  --faint: #646a73;
   --rule: rgb(13 15 18 / 0.11);
   --rule-strong: rgb(13 15 18 / 0.22);
 
@@ -50,12 +50,12 @@
   --inst-rule-strong: rgb(255 255 255 / 0.13);
   --inst-text: #e9ebee;
   --inst-text-2: #b8bec7;
-  --inst-muted: #828a96;
-  --inst-faint: #5b626d;
+  --inst-muted: #a0a6b0;
+  --inst-faint: #868d98;
 
   /* Signal — the single brand accent. Used for live state & focus, never decoration. */
   --signal: #ff5b1f;
-  --signal-ink: #c43d0a;           /* accessible on paper (4.6:1) */
+  --signal-ink: #b5380a;           /* accessible on paper and paper-2 (≥4.98:1) */
   --signal-wash: rgb(255 91 31 / 0.12);
 
   /* Data — muted, distinguishable, colorblind-considered */

@@ -1,0 +1,33 @@
+// leadcommand.ai marketing site — NEW, ISOLATED Worker.
+// Does not replace or bind to lead-command-production / lead-command-staging.
+// No routes or custom domains are configured: staging is served on workers.dev only.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leadcommand-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true },
+  "vars": { "ENVIRONMENT": "development", "SPECIALIST_MODE": "retrieval" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "leadcommand-web-dev", "database_id": "local-dev", "migrations_dir": "migrations" }
+  ],
+  "env": {
+    "staging": {
+      "name": "leadcommand-web-staging",
+      "workers_dev": true,
+      "vars": { "ENVIRONMENT": "staging", "SPECIALIST_MODE": "retrieval" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "leadcommand-web-staging", "database_id": "REPLACE_AFTER_CREATE", "migrations_dir": "migrations" }
+      ]
+    }
+  }
+}

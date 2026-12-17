@@ -36,5 +36,9 @@ CREATE TABLE IF NOT EXISTS specialist_log (
   question TEXT NOT NULL,
   matched TEXT,
   mode TEXT NOT NULL,
+  grounded INTEGER NOT NULL DEFAULT 0,
+  ip_hash TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+
+CREATE INDEX IF NOT EXISTS specialist_iphash_idx ON specialist_log (ip_hash, created_at);

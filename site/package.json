@@ -5,13 +5,16 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "npm run check && astro build",
     "preview": "wrangler dev",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "deploy:staging": "astro build && wrangler deploy --env staging"
+    "deploy:staging": "npm run build && wrangler deploy --env staging",
+    "check": "astro check && tsc -p worker/tsconfig.json",
+    "db:migrate:staging": "wrangler d1 migrations apply leadcommand-web-staging --env staging --remote"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.2",
@@ -20,7 +23,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@cloudflare/workers-types": "^5.20261214.1",
+    "@playwright/test": "^1.63.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3",

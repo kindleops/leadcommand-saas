@@ -108,6 +108,7 @@ ul, ol { margin: 0; padding: 0; }
 .stack-3 { display: grid; gap: var(--s-3); }
 .stack-4 { display: grid; gap: var(--s-4); }
 .stack-5 { display: grid; gap: var(--s-5); }
+.stack-6 { display: grid; gap: var(--s-6); }
 .row { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
 
 [hidden] { display: none !important; }
