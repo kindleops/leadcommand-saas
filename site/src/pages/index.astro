@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductShot from '../components/product/ProductShot.astro';
+import HeroShot from '../components/product/HeroShot.astro';
 import PhoneShot from '../components/product/PhoneShot.astro';
 import ShotCrop from '../components/product/ShotCrop.astro';
 import Film from '../components/product/Film.astro';
@@ -73,7 +74,7 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
     <div class="wrap hero__stage">
       <div class="hero__beam" aria-hidden="true"></div>
       <div class="hero__tilt">
-        <ProductShot name="desktop/home" priority sizes="(min-width: 1376px) 1280px, 94vw" />
+        <HeroShot />
       </div>
     </div>
   </section>
@@ -463,4 +464,5 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
   .plans__note { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
   .plans__note a { color: var(--ink); }
   @media (max-width: 960px) { .access__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 699px) { .hero__beam { left: 22%; right: 22%; } .hero__cta { width: min(100%, 360px); } .hero__cta .btn { flex: 1 1 100%; } .hero__stage::after { display: none; } .hero__stage { margin-top: 48px; } }
 </style>

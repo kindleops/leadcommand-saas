@@ -11,7 +11,7 @@ const regions = s.regions.filter((r) => !omit.includes(r.id));
   <ProductShot name={name} sizes={sizes} priority={priority}>
     <ol class="ann__pins" aria-hidden="true">
       {regions.map((r, i) => (
-        <li class="ann__pin" style={`left:${r.x + Math.min(r.w, 12) * 0.08}%;top:${r.y + Math.min(r.h, 12) * 0.1}%;--i:${i}`}>{i + 1}</li>
+        <li class="ann__pin" style={`left:${Math.max(r.x, 1.4)}%;top:${Math.max(r.y, 2)}%;--i:${i}`}>{i + 1}</li>
       ))}
     </ol>
   </ProductShot>
