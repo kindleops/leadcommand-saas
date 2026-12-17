@@ -26,7 +26,7 @@
       "workers_dev": true,
       "vars": { "ENVIRONMENT": "staging", "SPECIALIST_MODE": "retrieval" },
       "d1_databases": [
-        { "binding": "DB", "database_name": "leadcommand-web-staging", "database_id": "REPLACE_AFTER_CREATE", "migrations_dir": "migrations" }
+        { "binding": "DB", "database_name": "leadcommand-web-staging", "database_id": "a6773479-914a-4efb-9d5e-b7741618bc16", "migrations_dir": "migrations" }
       ]
     }
   }

@@ -7,13 +7,14 @@ const kb = buildKb();
 const corpus = kbDocument(kb);
 
 describe('knowledge base boundaries', () => {
-  it('never includes internal or planned capabilities', () => {
-    for (const c of CAPABILITIES.filter((c) => c.status === 'internal' || c.status === 'planned')) {
-      expect(corpus).not.toContain(c.detail);
-    }
+  it('only publishes production and rolling-out capabilities', () => {
+    for (const c of CAPABILITIES) expect(['production', 'rollout']).toContain(c.status);
+  });
+  it('never mentions shadow-mode or internal-only work', () => {
+    expect(corpus).not.toMatch(/shadow mode|shadow-mode|mock data|internal only/i);
   });
   it('never includes evidence paths or internal systems', () => {
-    expect(corpus).not.toMatch(/apps\/api|supabase|rei-automation|ops\.leadcommand|agntei|discord/i);
+    expect(corpus).not.toMatch(/apps\/|supabase|discord|evidence:/i);
   });
   it('labels pricing as proposed', () => {
     expect(corpus).toMatch(/proposed/i);

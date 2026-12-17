@@ -1,0 +1,113 @@
+---
+/** Founder review board — creative directions + provisional identity. Not indexed, not in the sitemap. */
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+
+const directions = [
+  {
+    n: '01', name: 'Precision enterprise technology',
+    idea: 'LeadCommand as serious infrastructure. Restraint, exact grids, monochrome with one signal colour, numbers set in mono.',
+    refs: 'Linear, Stripe, Ramp',
+    strengths: ['Instantly credible to investment companies and larger teams', 'Ages well; easy to keep consistent', 'Puts the product UI at the centre'],
+    risks: ['Can feel cold for owner-operators', 'Close to many SaaS sites if executed loosely'],
+    swatches: ['#f5f4f0', '#16181d', '#5f6570', '#ff5b1f'],
+    tone: 'paper',
+  },
+  {
+    n: '02', name: 'Cinematic operational intelligence',
+    idea: 'A dark command surface: the market as a live map, conversations arriving, decisions resolving. Mission-control energy without sci-fi clichés.',
+    refs: 'Palantir, Apple product films',
+    strengths: ['Memorable; shows the system working in real time', 'Natural fit for map, automation and command-center stories'],
+    risks: ['Heavier pages and more motion to keep under Core Web Vitals', 'Easy to drift into “futuristic dashboard” territory the brief rules out'],
+    swatches: ['#0b0d10', '#151920', '#a0a6b0', '#ff5b1f'],
+    tone: 'inst',
+  },
+  {
+    n: '03', name: 'Modern premium real estate OS',
+    idea: 'Editorial and warm: parcels, addresses, and the people behind them. Paper tones, generous type, property-first storytelling.',
+    refs: 'Attio, high-end architecture and property publications',
+    strengths: ['Feels native to real estate, not generic software', 'Warm for operators who buy from homeowners'],
+    risks: ['Can under-sell the depth of the automation and data layer', 'Imagery-dependent; stock photography is ruled out'],
+    swatches: ['#f5f4f0', '#edebe5', '#2b2f36', '#b5380a'],
+    tone: 'paper',
+  },
+];
+---
+<Base title="Creative directions — founder review" description="Internal review board for LeadCommand creative directions and provisional identity." noindex>
+  <section class="section">
+    <div class="wrap stack-5">
+      <p class="label"><span class="idx">R</span>Founder review · not public</p>
+      <h1 class="h2">Creative directions and provisional identity</h1>
+      <p class="lead" style="max-width:62ch">Three directions were explored against the brief. The live site combines 01 and 02, with 03’s warmth in the editorial sections. The mark and wordmark below are <strong>provisional</strong> and need your approval before any permanent use.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap dirs">
+      {directions.map((d) => (
+        <article class:list={['dir', `dir--${d.tone}`]}>
+          <div class="dir__top">
+            <span class="mono">{d.n}</span>
+            <div class="dir__sw" aria-label="Palette">{d.swatches.map((c) => <span style={`background:${c}`} title={c}></span>)}</div>
+          </div>
+          <h2 class="h3">{d.name}</h2>
+          <p class="body-2">{d.idea}</p>
+          <p class="mono dir__ref">Reference quality: {d.refs}</p>
+          <div class="dir__cols">
+            <div><p class="label">Strengths</p><ul>{d.strengths.map((s) => <li>{s}</li>)}</ul></div>
+            <div><p class="label">Risks</p><ul>{d.risks.map((s) => <li>{s}</li>)}</ul></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split2">
+      <div class="stack-4">
+        <p class="label"><span class="idx">✓</span>Selected synthesis</p>
+        <h2 class="h3">Precision structure, a live instrument at the centre, editorial warmth around it.</h2>
+        <ul class="ticks">
+          <li><strong>Two surfaces.</strong> “Paper” (#f5f4f0) for narrative; “instrument” (#0b0d10) wherever the product itself appears.</li>
+          <li><strong>One signal colour.</strong> Command orange #ff5b1f on dark, #b5380a on paper for accessible text.</li>
+          <li><strong>Type.</strong> Instrument Sans for everything; IBM Plex Mono for labels, data and stage codes — Plex Mono is already used in the product.</li>
+          <li><strong>Structure over decoration.</strong> Hairline rules, numbered sections, editorial tables instead of card grids. No gradients, glows, robots or stock photos.</li>
+          <li><strong>Motion with purpose.</strong> Only to show something the product does; fully disabled under reduced-motion.</li>
+        </ul>
+      </div>
+      <div class="stack-4">
+        <p class="label"><span class="idx">!</span>Provisional identity — needs approval</p>
+        <div class="marks">
+          <div class="mark mark--paper"><Logo size={28} /></div>
+          <div class="mark mark--inst"><Logo tone="paper" size={28} /></div>
+          <div class="mark mark--paper"><Logo size={44} wordmark={false} /><img src="/favicon.svg" width="44" height="44" alt="App icon" /></div>
+        </div>
+        <p class="body-2">A reticle — corner brackets — locked on a single node. It echoes the targeting reticle already on the product’s sign-in screen, so it carries existing equity rather than inventing a new symbol. No finished logo exists today; the product’s current app icon is a placeholder.</p>
+        <p class="body-2"><strong>Decisions needed:</strong> approve or replace the mark; confirm “LeadCommand” (one word, camel case) as the wordmark; confirm command orange as the brand accent. Until then the mark is used on staging only.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dir { border: 1px solid var(--rule); border-radius: var(--r-3); padding: 22px; display: grid; gap: 12px; align-content: start; background: #fbfaf8; }
+  .dir--inst { background: var(--inst); color: var(--inst-text); border-color: var(--inst); }
+  .dir--inst .body-2, .dir--inst li { color: var(--inst-text-2); }
+  .dir--inst .label, .dir--inst .mono { color: var(--inst-muted); }
+  .dir__top { display: flex; justify-content: space-between; align-items: center; }
+  .dir__sw { display: flex; gap: 4px; }
+  .dir__sw span { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgb(127 127 127 / 0.35); }
+  .dir__ref { font-size: 0.74rem; color: var(--muted); }
+  .dir__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .dir--inst .dir__cols { border-color: var(--inst-rule); }
+  .dir ul { display: grid; gap: 6px; padding-left: 16px; font-size: 0.88rem; margin-top: 6px; }
+  .ticks { display: grid; gap: 10px; padding-left: 18px; color: var(--ink-2); }
+  .split2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
+  .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mark { border-radius: var(--r-3); padding: 26px; display: flex; gap: 18px; align-items: center; justify-content: center; border: 1px solid var(--rule); }
+  .mark--paper { background: var(--paper); }
+  .mark--inst { background: var(--inst); border-color: var(--inst); }
+  .mark:last-child { grid-column: span 2; }
+  @media (max-width: 960px) { .dirs, .split2 { grid-template-columns: 1fr; } }
+</style>

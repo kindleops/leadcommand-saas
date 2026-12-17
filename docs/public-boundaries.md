@@ -1,18 +1,23 @@
-# Public-Facing Boundaries — what the website may and may not expose
+# Public boundaries for leadcommand.ai
 
-1. **AGNTEI stays private.** The website never mentions AGNTEI, autonomous workforces, agent orchestration, executive agent personas (the dashboard's CEO/COO/CFO/underwriter/dispo/title/compliance copilot personas), the acquisition-brain shadow system, or cross-company infrastructure.
-2. **No proprietary methodology.**
-   - Show *that* replies are classified and stages progress. Don't publish the intent ontology, rule thresholds (such as the 0.82 confidence gate), cadence matrices, offer math, minimum assignment fees, or strategy ladders.
-   - The demos use simplified, synthetic logic.
-3. **No operational data.**
-   - All demo data is fictional: `site/src/data/demo.ts`, with 555-01xx phone numbers, invented names and streets, and a fictional "Demo market" with towns Eastbrook, Millbrook and Calder.
-   - Nothing on the site is read from the product database. The site has no network path to Supabase, TextGrid, or `ops.leadcommand.ai`.
-4. **No internal metrics.** No property counts, queue volumes, template counts, sender-number counts, reply rates, or revenue drawn from real operations.
-5. **No internal hostnames or APIs.**
-   - The site never links to `ops.leadcommand.ai`. "Sign in" explains account issuance instead.
-   - No API routes, Supabase project refs, or provider account identifiers appear.
-6. **Isolated infrastructure.**
-   - The site runs as its own Worker (`leadcommand-web-staging`) with its own D1 database (`leadcommand-web`). It shares no bindings, secrets, or database with `lead-command-production`.
-7. **Demos have no side effects.**
-   - Every demo runs in client memory.
-   - "Send", "launch", and "move" actions only change local state, and they say so in their confirmation copy.
+Rules for anything published on the marketing site or committed to this repository.
+**This repository is public.** Treat every file in it as published.
+
+1. **Proprietary systems stay private.** The site never describes internal orchestration,
+   internal agents or personas, internal operating procedures, or unreleased systems.
+2. **Show outcomes, not methodology.** Say *that* replies are classified and stages progress.
+   Never publish classifier rules, thresholds, scoring weights, offer formulas, or operating playbooks.
+3. **Synthetic data only.** Demos use fictional people, fictional towns, and non-dialable `(555)`
+   numbers. Nothing on the site reads from the product database; the site has no network path to
+   product systems.
+4. **No internal metrics.** No volumes, counts, rates, revenue, or customer numbers drawn from the
+   live operation.
+5. **No internal hostnames, APIs, or infrastructure details.** "Sign in" explains account issuance
+   instead of linking to the product.
+6. **Isolated infrastructure.** The site runs as its own Worker with its own D1 database. It never
+   binds to production Workers, databases, secrets, or providers.
+7. **Demos have no side effects.** Nothing a visitor does in a demo sends, writes, or calls out.
+8. **Claims come from the registry.** Product copy and the specialist read only
+   `site/src/config/capabilities.ts` (production and rolling-out entries) and `site/src/config/plans.ts`.
+9. **Confidential documents live outside this repository.** The internal capability inventory,
+   readiness audit, cost model, and security findings are delivered privately to the founder.

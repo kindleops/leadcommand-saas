@@ -13,9 +13,9 @@ const { suggestions = ['What does it cost?', 'Do you include skip tracing?', 'Ho
     <input id="sp-q" class="input" name="q" maxlength="500" autocomplete="off" placeholder="Ask about features, pricing, compliance…" required />
     <button class="btn btn--primary" type="submit" data-sp-submit>Ask</button>
   </form>
-  <div class="sp__chips" role="list">
-    {suggestions.map((s) => <button type="button" class="sp__chip" role="listitem" data-sp-suggest={s}>{s}</button>)}
-  </div>
+  <ul class="sp__chips" aria-label="Suggested questions">
+    {suggestions.map((s) => <li><button type="button" class="sp__chip" data-sp-suggest={s}>{s}</button></li>)}
+  </ul>
   <div class="sp__out" aria-live="polite" data-sp-out hidden>
     <p class="sp__q" data-sp-q></p>
     <p class="sp__a body-2" data-sp-a></p>
@@ -29,7 +29,7 @@ const { suggestions = ['What does it cost?', 'Do you include skip tracing?', 'Ho
   .sp__note { font-size: 0.86rem; color: var(--muted); max-width: 46ch; }
   .sp__form { display: flex; gap: 8px; }
   .sp__form .input { flex: 1; min-width: 0; }
-  .sp__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sp__chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .sp__chip { font: inherit; font-size: 0.84rem; color: var(--ink-2); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
   .sp__chip:hover { border-color: var(--muted); color: var(--ink); }
   .sp__out { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 8px; }

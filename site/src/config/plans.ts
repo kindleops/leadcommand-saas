@@ -5,7 +5,7 @@
  * PRICING_STATUS controls publication:
  *   'proposed' — renders a "proposed pricing" notice; numbers are not a commitment. (current)
  *   'approved' — founder-approved; notice removed. Requires explicit founder sign-off.
- * See docs/pricing-strategy.md for the model behind these numbers.
+ * The cost model behind these numbers is kept in the private pricing strategy (not in this repo).
  */
 export const PRICING_STATUS: 'proposed' | 'approved' = 'proposed';
 

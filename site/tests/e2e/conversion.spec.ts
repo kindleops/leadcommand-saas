@@ -24,7 +24,7 @@ test('founding access request is validated and submitted', async ({ page }) => {
 test('specialist answers from verified content and hands off otherwise', async ({ page }) => {
   await page.goto('/faq');
   const sp = page.locator('[data-specialist]');
-  await sp.getByRole('listitem').filter({ hasText: 'skip tracing' }).click();
+  await sp.getByRole('button', { name: /skip tracing/ }).click();
   await expect(sp.locator('[data-sp-a]')).toContainText(/does not include skip tracing/i);
   await expect(sp.locator('[data-sp-src] a')).toHaveCount(1);
   await sp.getByLabel('Your question').fill('Who won the game last night?');

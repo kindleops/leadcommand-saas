@@ -46,7 +46,7 @@ export function buildKb(): KbEntry[] {
     const page = PRODUCT_PAGES.find((p) => p.module === c.module);
     kb.push({ id: `cap:${c.id}`, title: c.title, text: c.detail + (c.status === 'rollout' ? ' (Rolling out.)' : ''), url: page ? `/product/${page.slug}` : '/platform', keywords: [c.module] });
   }
-  const integ = INTEGRATIONS.filter((i) => i.status !== 'internal' && i.status !== 'planned');
+  const integ = INTEGRATIONS;
   kb.push({ id: 'integrations', title: 'Integrations', url: '/platform',
     text: 'LeadCommand works with ' + integ.map((i) => `${i.name} for ${i.role.toLowerCase()}${i.status === 'rollout' ? ' (rolling out)' : ''}`).join('; ') + '. There is no public API yet.',
     keywords: ['integration', 'integrate', 'connect', 'api', ...integ.map((i) => i.name)] });
