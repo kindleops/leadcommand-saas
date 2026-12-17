@@ -1,0 +1,40 @@
+---
+import { STAGES } from '../data/demo';
+const groups = [
+  { name: 'Outreach', range: [0, 1], what: 'Campaigns reach owners in their local window. Ownership and interest are confirmed by reply, and wrong numbers roll to the next contact.' },
+  { name: 'Qualify', range: [2, 3], what: 'Asking price and condition are captured from the conversation and attached to the property, valuation, and comps.' },
+  { name: 'Offer & contract', range: [4, 5], what: 'Deal math and an offer are prepared for review. An operator approves, then the agreement moves to formal contract.' },
+  { name: 'Disposition & close', range: [6, 9], what: 'Buyers are matched by nearby purchase history, then the deal moves through buyer contract and escrow to closed.' },
+];
+---
+<ol class="lc">
+  {groups.map((g, gi) => (
+    <li class="lc__g">
+      <div class="lc__head">
+        <span class="mono lc__n">{String(gi + 1).padStart(2, '0')}</span>
+        <h3 class="h3">{g.name}</h3>
+      </div>
+      <ol class="lc__stages">
+        {STAGES.slice(g.range[0], g.range[1]! + 1).map((s) => (
+          <li><span class="mono">{s.short}</span>{s.label}</li>
+        ))}
+      </ol>
+      <p class="body-2">{g.what}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .lc { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--inst-rule-strong); }
+  .lc__g { padding: 22px 22px 4px 0; display: grid; gap: 14px; align-content: start; position: relative; }
+  .lc__g + .lc__g { padding-left: 22px; border-left: 1px solid var(--inst-rule); }
+  .lc__g::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--inst-4); }
+  .lc__g:nth-child(3)::before { background: var(--signal); }
+  .lc__head { display: flex; align-items: baseline; gap: 12px; }
+  .lc__n { color: var(--inst-faint); font-size: 0.75rem; }
+  .lc__stages { list-style: none; display: grid; gap: 6px; }
+  .lc__stages li { display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; color: var(--inst-text); }
+  .lc__stages .mono { font-size: 0.7rem; color: var(--inst-muted); width: 28px; flex: none; }
+  .lc .body-2 { font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 960px) { .lc { grid-template-columns: 1fr 1fr; } .lc__g:nth-child(3) { padding-left: 0; border-left: 0; } .lc__g { padding-bottom: 22px; } }
+  @media (max-width: 560px) { .lc { grid-template-columns: 1fr; } .lc__g + .lc__g { padding-left: 0; border-left: 0; } }
+</style>

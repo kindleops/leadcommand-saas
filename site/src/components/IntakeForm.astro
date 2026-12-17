@@ -1,0 +1,118 @@
+---
+/** Shared intake form → POST /api/intake (worker). Progressive: works with keyboard and screen readers; JSON submit. */
+interface Props { kind: 'access' | 'demo' | 'contact' | 'enterprise'; submitLabel: string; fields?: string[] }
+const { kind, submitLabel, fields = ['name', 'email', 'company'] } = Astro.props;
+const has = (f: string) => fields.includes(f);
+---
+<form class="intake" data-intake data-kind={kind} novalidate>
+  <div class="intake__grid">
+    <div class="field"><label for={`${kind}-name`}>Full name</label><input class="input" id={`${kind}-name`} name="name" autocomplete="name" required maxlength="120" /><p class="err" data-err="name" id={`${kind}-name-err`}></p></div>
+    <div class="field"><label for={`${kind}-email`}>Work email</label><input class="input" id={`${kind}-email`} name="email" type="email" autocomplete="email" required maxlength="254" /><p class="err" data-err="email"></p></div>
+    {has('company') && <div class="field"><label for={`${kind}-company`}>Company{kind !== 'access' && <span class="opt"> · optional</span>}</label><input class="input" id={`${kind}-company`} name="company" autocomplete="organization" maxlength="160" required={kind === 'access'} /><p class="err" data-err="company"></p></div>}
+    {has('role') && <div class="field"><label for={`${kind}-role`}>Your role <span class="opt">· optional</span></label><input class="input" id={`${kind}-role`} name="role" autocomplete="organization-title" maxlength="80" /></div>}
+    {has('team_size') && (
+      <div class="field"><label for={`${kind}-team`}>Team size</label>
+        <select class="select input" id={`${kind}-team`} name="team_size"><option value="">Select…</option>{['Just me', '2–5', '6–15', '16–50', '50+'].map((o) => <option>{o}</option>)}</select><p class="err" data-err="team_size"></p></div>
+    )}
+    {has('monthly_volume') && (
+      <div class="field"><label for={`${kind}-vol`}>Monthly outreach volume</label>
+        <select class="select input" id={`${kind}-vol`} name="monthly_volume"><option value="">Select…</option>{['Under 5,000', '5,000–25,000', '25,000–100,000', '100,000+', 'Not sure yet'].map((o) => <option>{o}</option>)}</select><p class="err" data-err="monthly_volume"></p></div>
+    )}
+    {has('markets') && <div class="field field--wide"><label for={`${kind}-markets`}>Markets you buy in <span class="opt">· optional</span></label><input class="input" id={`${kind}-markets`} name="markets" maxlength="300" placeholder="e.g. Tulsa, Oklahoma City" /></div>}
+    {has('current_stack') && <div class="field field--wide"><label for={`${kind}-stack`}>What you use today <span class="opt">· optional</span></label><input class="input" id={`${kind}-stack`} name="current_stack" maxlength="400" placeholder="CRM, texting tool, spreadsheets…" /></div>}
+    {has('message') && <div class="field field--wide"><label for={`${kind}-msg`}>{kind === 'demo' ? 'What would you like to see?' : 'Message'}{kind === 'demo' && <span class="opt"> · optional</span>}</label><textarea class="textarea" id={`${kind}-msg`} name="message" maxlength="4000" rows="4" required={kind === 'contact' || kind === 'enterprise'}></textarea><p class="err" data-err="message"></p></div>}
+  </div>
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="intake__foot">
+    <button class="btn btn--primary" type="submit" data-submit>{submitLabel} <span class="arrow" aria-hidden="true">→</span></button>
+    <p class="intake__legal">By submitting, you agree to our <a href="/legal/privacy">privacy policy</a>. We’ll only use your details to respond to this request.</p>
+  </div>
+  <p class="intake__status" role="status" aria-live="polite" data-status></p>
+</form>
+<div class="intake-done" hidden data-done tabindex="-1">
+  <p class="label"><span class="idx">✓</span>Received</p>
+  <h2 class="h3">Thank you — your request is in.</h2>
+  <p class="body-2">A member of the LeadCommand team will reply by email. Reference <span class="mono" data-ref></span>.</p>
+  <a class="link-arrow" href="/tour">While you wait, take the product tour →</a>
+</div>
+
+<style>
+  .intake { display: grid; gap: 22px; }
+  .intake__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field--wide { grid-column: 1 / -1; }
+  @media (max-width: 620px) { .intake__grid { grid-template-columns: 1fr; } }
+  .opt { color: var(--faint); font-weight: 450; }
+  .err { color: #b1381f; font-size: 0.8rem; min-height: 0; }
+  .err:empty { display: none; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .intake__foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .intake__legal { font-size: 0.8rem; color: var(--muted); max-width: 46ch; }
+  .intake__status:empty { display: none; }
+  .intake__status { font-size: 0.9rem; color: #b1381f; }
+  .intake-done { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--rule); border-radius: var(--r-3); background: #fbfaf8; }
+  .intake-done:focus { outline: none; }
+</style>
+
+<script>
+  import { track } from '../lib/analytics';
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-intake]');
+  forms.forEach((form) => {
+    const kind = form.dataset.kind!;
+    const done = form.nextElementSibling as HTMLElement;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    let token: string | null = null;
+    let started = false;
+    const getToken = async () => {
+      if (started) return; started = true;
+      try { const r = await fetch('/api/form-token', { cache: 'no-store' }); if (r.ok) token = (await r.json()).token; } catch { /* worker unavailable */ }
+    };
+    form.addEventListener('focusin', getToken, { once: true });
+    form.addEventListener('pointerdown', getToken, { once: true });
+
+    const params = new URLSearchParams(location.search);
+    const msg = form.querySelector<HTMLTextAreaElement>('[name=message]');
+    if (params.get('plan') && msg && !msg.value) msg.value = `Interested in the ${params.get('plan')} plan.`;
+
+    const setErr = (name: string, text: string) => {
+      const el = form.querySelector<HTMLElement>(`[data-err="${name}"]`);
+      const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
+      if (el) { el.textContent = text; el.id = el.id || `${kind}-${name}-err`; }
+      if (input) { input.setAttribute('aria-invalid', text ? 'true' : 'false'); if (text && el) input.setAttribute('aria-describedby', el.id); else input.removeAttribute('aria-describedby'); }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      form.querySelectorAll('[data-err]').forEach((el) => setErr((el as HTMLElement).dataset.err!, ''));
+      const data: Record<string, string> = Object.fromEntries(new FormData(form) as unknown as Iterable<[string, string]>);
+      // client-side checks mirror the server
+      let bad = false;
+      if ((data.name ?? '').trim().length < 2) { setErr('name', 'Enter your name.'); bad = true; }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email ?? '')) { setErr('email', 'Enter a valid work email.'); bad = true; }
+      if (kind === 'access' && !(data.company ?? '').trim()) { setErr('company', 'Enter your company.'); bad = true; }
+      if ((kind === 'contact' || kind === 'enterprise') && (data.message ?? '').trim().length < 10) { setErr('message', 'Tell us a little more.'); bad = true; }
+      if (bad) { (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus(); return; }
+
+      submit.disabled = true; submit.setAttribute('aria-busy', 'true');
+      if (!token) await getToken().catch(() => {});
+      try {
+        const res = await fetch('/api/intake', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, kind, token, source_path: location.pathname }) });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          form.hidden = true; done.hidden = false;
+          (done.querySelector('[data-ref]') as HTMLElement).textContent = body.ref;
+          done.focus();
+          track(`intake_${kind}_submitted`);
+        } else if (body.errors) {
+          Object.entries(body.errors as Record<string, string>).forEach(([k, v]) => setErr(k, v));
+          status.textContent = 'Please check the highlighted fields.';
+        } else {
+          status.textContent = res.status === 429 ? 'Too many requests from your network. Please try again in a few minutes.' : 'We couldn’t submit your request. Please try again in a moment.';
+        }
+      } catch {
+        status.textContent = 'We couldn’t reach the server. Check your connection and try again.';
+      } finally { submit.disabled = false; submit.removeAttribute('aria-busy'); }
+    });
+  });
+</script>

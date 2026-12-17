@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import IntakeForm from '../components/IntakeForm.astro';
+---
+<Base title="Contact" description="Contact the LeadCommand team about the platform, partnerships, enterprise needs, or press.">
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack-5">
+        <p class="label"><span class="idx">●</span>Contact</p>
+        <h1 class="h2">Talk to the LeadCommand team.</h1>
+        <p class="lead">Questions about the platform, enterprise requirements, partnerships, or press — send a note and we’ll reply by email.</p>
+        <ul class="routes">
+          <li><a href="/access">Want to become a customer?</a><span>Request founding access</span></li>
+          <li><a href="/demo">Want to see it live?</a><span>Book a walkthrough</span></li>
+          <li><a href="/security">Security question?</a><span>Read our security overview</span></li>
+        </ul>
+      </div>
+      <div class="card"><IntakeForm kind="contact" submitLabel="Send message" fields={['name', 'email', 'company', 'message']} /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .routes { list-style: none; border-top: 1px solid var(--rule); }
+  .routes li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .routes a { font-weight: 560; }
+  .routes span { color: var(--muted); font-size: 0.9rem; }
+</style>

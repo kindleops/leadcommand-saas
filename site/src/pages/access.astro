@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import IntakeForm from '../components/IntakeForm.astro';
+import { FOUNDING } from '../config/plans';
+---
+<Base title="Request founding access" description="Apply for founding access to LeadCommand — the operating system for real estate acquisitions. Guided onboarding, data migration, and founding pricing.">
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack-5">
+        <p class="label"><span class="idx">●</span>Founding access</p>
+        <h1 class="h2">Apply to be one of the first {FOUNDING.seats} teams on LeadCommand.</h1>
+        <p class="lead">Founding customers are onboarded personally. Tell us about your operation and we’ll reply by email.</p>
+        <ul class="ticks">{FOUNDING.includes.map((i) => <li>{i}</li>)}</ul>
+        <div class="how">
+          <p class="label">What happens next</p>
+          <ol>
+            <li><b>We review your application</b><span>Fit with your markets, volume, and workflow.</span></li>
+            <li><b>A working session</b><span>We walk through LeadCommand with your use case.</span></li>
+            <li><b>Onboarding</b><span>Data migration, sender setup, and configuration with our team.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <IntakeForm kind="access" submitLabel="Submit application" fields={['name', 'email', 'company', 'role', 'team_size', 'monthly_volume', 'markets', 'current_stack', 'message']} />
+      </div>
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .split { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  @media (max-width: 920px) { .split { grid-template-columns: 1fr; } }
+  .card { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--rule); border-radius: var(--r-4); background: #fbfaf8; }
+  .ticks { list-style: none; display: grid; gap: 10px; }
+  .ticks li { position: relative; padding-left: 22px; color: var(--ink-2); }
+  .ticks li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; background: var(--signal); }
+  .how { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .how ol { list-style: none; display: grid; gap: 14px; counter-reset: s; }
+  .how li { display: grid; gap: 2px; padding-left: 34px; position: relative; counter-increment: s; }
+  .how li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--signal-ink); top: 3px; }
+  .how span { color: var(--muted); font-size: 0.92rem; }
+</style>

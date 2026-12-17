@@ -1,0 +1,35 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; label: string; h1: string; lead?: string; updated?: string; draft?: boolean; noindex?: boolean }
+const { title, description, label, h1, lead, updated, draft = false, noindex = false } = Astro.props;
+---
+<Base title={title} description={description} noindex={noindex || draft}>
+  <article class="prose-page">
+    <div class="wrap prose-grid">
+      <header class="stack-4 prose-head">
+        <p class="label"><span class="idx">●</span>{label}</p>
+        <h1 class="h2">{h1}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        {draft && <p class="draft mono" role="note">Draft pending legal review — not yet in effect.</p>}
+        {updated && <p class="mono updated">Last updated {updated}</p>}
+      </header>
+      <div class="prose"><slot /></div>
+    </div>
+  </article>
+</Base>
+<style is:global>
+  .prose-page { padding-block: clamp(48px, 6vw, 88px) var(--section-y); }
+  .prose-grid { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .prose-head { position: sticky; top: 92px; }
+  @media (max-width: 900px) { .prose-grid { grid-template-columns: 1fr; } .prose-head { position: static; } }
+  .prose { max-width: 70ch; color: var(--ink-2); font-size: 1.02rem; line-height: 1.65; }
+  .prose > * + * { margin-top: 1em; }
+  .prose h2 { font-size: 1.3rem; color: var(--ink); margin-top: 2.2em; padding-top: 1.2em; border-top: 1px solid var(--rule); letter-spacing: -0.015em; }
+  .prose h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .prose h3 { font-size: 1.05rem; color: var(--ink); margin-top: 1.6em; }
+  .prose ul { padding-left: 1.2em; display: grid; gap: 0.4em; }
+  .prose li::marker { color: var(--signal-ink); }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .draft { font-size: 0.75rem; padding: 8px 12px; border: 1px dashed var(--rule-strong); border-radius: var(--r-2); justify-self: start; }
+  .updated { font-size: 0.75rem; color: var(--muted); }
+</style>

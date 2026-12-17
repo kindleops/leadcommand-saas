@@ -1,0 +1,54 @@
+---
+/** Anatomy of a connected LeadCommand record (synthetic example). */
+const nodes = [
+  { pos: 'nw', k: 'Owner', v: 'Marcus Webb', s: 'Absentee · owned 19 yrs' },
+  { pos: 'n', k: 'Conversation', v: '5 messages', s: 'Last: gave asking price' },
+  { pos: 'ne', k: 'Pipeline', v: 'S3 · Asking price', s: 'Hot · score 91' },
+  { pos: 'w', k: 'Phones', v: '2 on file', s: '1 contactable · 1 wrong number', flag: true },
+  { pos: 'e', k: 'Valuation', v: '$214k est.', s: 'ARV $268k · 72% equity' },
+  { pos: 'sw', k: 'Campaign', v: 'Absentee · high equity', s: 'Touched in batch 3' },
+  { pos: 's', k: 'Comps', v: '6 sold nearby', s: 'Scored and filtered' },
+  { pos: 'se', k: 'Buyers', v: '4 matched', s: 'By purchase history nearby' },
+];
+---
+<figure class="rd" aria-label="Diagram: a property at the center, connected to its owner, phones, conversation, pipeline stage, valuation, campaign, comps, and matched buyers">
+  <svg class="rd__lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+    {[[50,50],[150,50],[250,50],[50,150],[250,150],[50,250],[150,250],[250,250]].map(([x, y]) => (
+      <line x1="150" y1="150" x2={x} y2={y} />
+    ))}
+  </svg>
+  <div class="rd__grid">
+    {nodes.slice(0, 4).map((n) => (
+      <div class={`rd__node rd__node--${n.pos}`}><span class="label">{n.k}</span><b>{n.v}</b><span class:list={['rd__s', { 'rd__s--flag': n.flag }]}>{n.s}</span></div>
+    ))}
+    <div class="rd__core">
+      <span class="label"><span class="idx">■</span>Property</span>
+      <b>1418 Larkspur Ln</b>
+      <span class="rd__s">Single family · 3 bd / 2 ba</span>
+    </div>
+    {nodes.slice(4).map((n) => (
+      <div class={`rd__node rd__node--${n.pos}`}><span class="label">{n.k}</span><b>{n.v}</b><span class="rd__s">{n.s}</span></div>
+    ))}
+  </div>
+  <figcaption class="mono rd__cap">Synthetic example record</figcaption>
+</figure>
+<style>
+  .rd { margin: 0; position: relative; }
+  .rd__lines { position: absolute; inset: 0 0 24px; width: 100%; height: calc(100% - 24px); }
+  .rd__lines line { stroke: var(--rule-strong); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 2 4; }
+  .rd__grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(128px, auto); gap: 14px; }
+  .rd__node, .rd__core { display: grid; gap: 3px; align-content: center; padding: 14px 16px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-3); z-index: 1; }
+  .rd__node b, .rd__core b { font-weight: 580; letter-spacing: -0.01em; font-size: 0.98rem; }
+  .rd__s { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+  .rd__s--flag { color: var(--ink-2); }
+  .rd__core { background: var(--inst); color: var(--inst-text); border-color: var(--inst); box-shadow: var(--shadow-inst); }
+  .rd__core .label { color: var(--inst-muted); }
+  .rd__core .label .idx { color: var(--signal); }
+  .rd__core .rd__s { color: var(--inst-text-2); }
+  .rd__cap { margin-top: 10px; font-size: 0.7rem; color: var(--faint); text-align: right; }
+  @media (max-width: 560px) {
+    .rd__lines { display: none; }
+    .rd__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
+    .rd__core { grid-column: 1 / -1; order: -1; }
+  }
+</style>

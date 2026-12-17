@@ -1,0 +1,177 @@
+---
+import Logo from './Logo.astro';
+import { PRODUCT_NAV, SOLUTIONS_NAV, CTA } from '../config/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a href="/" class="hdr__logo" aria-label="LeadCommand home"><Logo /></a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul class="hdr__list">
+        <li class="hdr__item" data-menu>
+          <button class="hdr__trigger" aria-expanded="false" aria-controls="menu-product" data-menu-btn>
+            Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          </button>
+          <div class="menu" id="menu-product" hidden data-menu-panel>
+            <div class="menu__grid">
+              <div class="menu__col">
+                <p class="label">Platform</p>
+                <ul>
+                  {PRODUCT_NAV.map((l) => (
+                    <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span><span class="menu__n">{l.note}</span></a></li>
+                  ))}
+                </ul>
+              </div>
+              <div class="menu__aside">
+                <p class="label">Start here</p>
+                <a href="/platform" class="menu__feature">
+                  <span class="menu__t">Platform overview</span>
+                  <span class="menu__n">How every module connects into one operating record.</span>
+                </a>
+                <a href="/tour" class="menu__feature">
+                  <span class="menu__t">Interactive tour <span class="dot" aria-hidden="true"></span></span>
+                  <span class="menu__n">Operate a sandbox workspace with synthetic data. No account needed.</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="hdr__item" data-menu>
+          <button class="hdr__trigger" aria-expanded="false" aria-controls="menu-solutions" data-menu-btn>
+            Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          </button>
+          <div class="menu menu--narrow" id="menu-solutions" hidden data-menu-panel>
+            <ul>
+              {SOLUTIONS_NAV.map((l) => <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span></a></li>)}
+            </ul>
+          </div>
+        </li>
+        <li><a href="/platform" class:list={['hdr__a', { on: isActive('/platform') }]}>Platform</a></li>
+        <li><a href="/tour" class:list={['hdr__a', { on: isActive('/tour') }]}>Tour</a></li>
+        <li><a href="/pricing" class:list={['hdr__a', { on: isActive('/pricing') }]}>Pricing</a></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__cta">
+      <a href="/signin" class="hdr__a hdr__signin">Sign in</a>
+      <a href={CTA.primary.href} class="btn btn--primary btn--sm" data-track="cta_header_access">Request access</a>
+      <button class="hdr__burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mnav" id="mnav" hidden data-mnav>
+    <div class="wrap mnav__in">
+      <p class="label">Product</p>
+      <ul class="mnav__list">
+        <li><a href="/platform">Platform overview</a></li>
+        {PRODUCT_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/tour">Interactive tour</a></li>
+      </ul>
+      <p class="label">Solutions</p>
+      <ul class="mnav__list">
+        {SOLUTIONS_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <p class="label">Company</p>
+      <ul class="mnav__list">
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/security">Security</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/signin">Sign in</a></li>
+      </ul>
+      <div class="mnav__cta">
+        <a href={CTA.primary.href} class="btn btn--primary">{CTA.primary.label}</a>
+        <a href={CTA.demo.href} class="btn btn--secondary">{CTA.demo.label}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color var(--dur-2) var(--ease); }
+  .hdr.is-scrolled { border-bottom-color: var(--rule); }
+  .hdr__in { height: 60px; display: flex; align-items: center; gap: var(--s-6); }
+  .hdr__logo { text-decoration: none; flex: none; }
+  .hdr__nav { flex: 1; }
+  .hdr__list { list-style: none; display: flex; gap: 2px; align-items: center; }
+  .hdr__item { position: relative; }
+  .hdr__trigger, .hdr__a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r-2); font-size: 0.92rem; font-weight: 500; color: var(--ink-2); text-decoration: none; background: none; border: 0; }
+  .hdr__trigger:hover, .hdr__a:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgb(13 15 18 / 0.05); }
+  .hdr__a.on { color: var(--ink); }
+  .hdr__trigger svg { transition: transform var(--dur-2) var(--ease); }
+  .hdr__trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .hdr__cta { display: flex; align-items: center; gap: var(--s-2); }
+
+  .menu { position: absolute; top: calc(100% + 10px); left: -12px; width: min(720px, 90vw); background: #fbfaf8; border: 1px solid var(--rule); border-radius: var(--r-3); box-shadow: var(--shadow-paper); padding: var(--s-5); animation: menu-in var(--dur-2) var(--ease-out); }
+  .menu--narrow { width: 260px; padding: var(--s-3); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+  .menu__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s-5); }
+  .menu ul { list-style: none; display: grid; gap: 2px; margin-top: var(--s-3); }
+  .menu--narrow ul { margin: 0; }
+  .menu__link, .menu__feature { display: grid; gap: 2px; padding: 9px 10px; border-radius: var(--r-2); text-decoration: none; }
+  .menu__link:hover, .menu__feature:hover { background: rgb(13 15 18 / 0.045); }
+  .menu__t { font-weight: 560; font-size: 0.93rem; display: inline-flex; align-items: center; gap: 8px; }
+  .menu__n { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+  .menu__aside { border-left: 1px solid var(--rule); padding-left: var(--s-5); display: grid; align-content: start; gap: var(--s-2); }
+  .menu__aside .label { margin-bottom: var(--s-1); }
+  .menu__feature { border: 1px solid var(--rule); background: var(--paper); padding: 12px; }
+
+  .hdr__burger { display: none; width: 40px; height: 40px; border: 0; background: none; position: relative; border-radius: var(--r-2); }
+  .hdr__burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--ink); transition: transform var(--dur-2) var(--ease); }
+  .hdr__burger span:first-child { top: 16px; } .hdr__burger span:last-child { top: 23px; }
+  .hdr__burger[aria-expanded='true'] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .hdr__burger[aria-expanded='true'] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+  .mnav { border-top: 1px solid var(--rule); background: var(--paper); height: calc(100dvh - 60px); overflow-y: auto; }
+  .mnav__in { padding-block: var(--s-5) var(--s-8); display: grid; gap: var(--s-3); }
+  .mnav__list { list-style: none; display: grid; margin-bottom: var(--s-4); }
+  .mnav__list a { display: block; padding: 11px 0; font-size: 1.1rem; font-weight: 540; text-decoration: none; border-bottom: 1px solid var(--rule); letter-spacing: -0.01em; }
+  .mnav__cta { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+
+  @media (max-width: 960px) {
+    .hdr__nav, .hdr__signin { display: none; }
+    .hdr__cta { margin-left: auto; }
+    .hdr__burger { display: block; }
+  }
+  @media (max-width: 420px) { .hdr__cta .btn { display: none; } }
+</style>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>('[data-hdr]')!;
+  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 4);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-menu]'));
+  const closeAll = (except?: HTMLElement) => items.forEach((it) => {
+    if (it === except) return;
+    it.querySelector('[data-menu-btn]')!.setAttribute('aria-expanded', 'false');
+    (it.querySelector('[data-menu-panel]') as HTMLElement).hidden = true;
+  });
+  items.forEach((it) => {
+    const btn = it.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
+    const panel = it.querySelector<HTMLElement>('[data-menu-panel]')!;
+    let t: number | undefined;
+    const open = () => { closeAll(it); btn.setAttribute('aria-expanded', 'true'); panel.hidden = false; };
+    const close = () => { btn.setAttribute('aria-expanded', 'false'); panel.hidden = true; };
+    btn.addEventListener('click', () => (panel.hidden ? open() : close()));
+    it.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') { clearTimeout(t); open(); } });
+    it.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') t = window.setTimeout(close, 140); });
+    it.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); btn.focus(); } });
+    it.addEventListener('focusout', (e) => { if (!it.contains(e.relatedTarget as Node)) close(); });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-menu]')) closeAll(); });
+
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const mnav = document.querySelector<HTMLElement>('[data-mnav]')!;
+  burger.addEventListener('click', () => {
+    const open = mnav.hidden;
+    mnav.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  });
+</script>

@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { FOOTER_NAV, CTA } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr band-inst">
+  <div class="wrap">
+    <div class="ftr__cta">
+      <div class="stack-3">
+        <h2 class="h2">Run your acquisition operation from one command center.</h2>
+        <p class="lead">Founding access is open to a limited number of acquisition teams.</p>
+      </div>
+      <div class="row">
+        <a href={CTA.primary.href} class="btn btn--signal" data-track="cta_footer_access">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={CTA.demo.href} class="btn btn--secondary" data-track="cta_footer_demo">{CTA.demo.label}</a>
+      </div>
+    </div>
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <Logo tone="paper" />
+        <p class="body-2">The operating system for real estate acquisitions.</p>
+      </div>
+      {FOOTER_NAV.map((g) => (
+        <nav aria-label={g.label}>
+          <p class="label">{g.label}</p>
+          <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="ftr__base">
+      <span class="mono">© {year} LeadCommand</span>
+      <span class="mono">Product demonstrations on this site use synthetic data.</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .ftr { padding-top: var(--section-y); }
+  .ftr__cta { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); flex-wrap: wrap; padding-bottom: var(--s-8); border-bottom: 1px solid var(--inst-rule); }
+  .ftr__cta .h2 { max-width: 18ch; }
+  .ftr__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: var(--s-6); padding-block: var(--s-8); }
+  .ftr__brand { display: grid; gap: var(--s-3); align-content: start; }
+  .ftr__brand p { font-size: var(--t-small); max-width: 26ch; }
+  .ftr ul { list-style: none; display: grid; gap: 9px; margin-top: var(--s-4); }
+  .ftr a:not(.btn) { color: var(--inst-text-2); text-decoration: none; font-size: 0.9rem; }
+  .ftr a:not(.btn):hover { color: var(--inst-text); }
+  .ftr__base { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; padding-block: var(--s-5); border-top: 1px solid var(--inst-rule); font-size: 0.75rem; color: var(--inst-faint); }
+  @media (max-width: 900px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
+</style>

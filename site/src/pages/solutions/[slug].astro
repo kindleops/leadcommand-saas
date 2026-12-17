@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductDemo from '../../demos/ProductDemo';
+import { SOLUTIONS, type Solution } from '../../data/solutions';
+export function getStaticPaths() { return SOLUTIONS.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props as { s: Solution };
+---
+<Base title={s.seoTitle} description={s.description}>
+  <PageHero label={`For ${s.name.toLowerCase()}`} title={s.h1} lead={s.lead} />
+  <section class="section">
+    <div class="wrap sol">
+      <div class="stack-3"><p class="label"><span class="idx">01</span>What gets in the way</p><h2 class="h2">Sound familiar?</h2></div>
+      <ul class="pains">{s.pains.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section band-inst">
+    <div class="wrap">
+      <div class="sh"><p class="label"><span class="idx">02</span>How it runs in LeadCommand</p><h2 class="h2">Your workflow, connected.</h2></div>
+      <ol class="flow">
+        {s.workflow.map((w, i) => (
+          <li><span class="mono flow__n">{String(i + 1).padStart(2, '0')}</span><h3 class="h3">{w.step}</h3><p class="body-2">{w.d}</p><a href={w.href} class="flow__a">Learn more →</a></li>
+        ))}
+      </ol>
+      <div style="margin-top:48px"><ProductDemo client:visible initial={s.demo} /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap sol">
+      <div class="stack-3"><p class="label"><span class="idx">03</span>A strong fit if you have</p><h2 class="h2">Who this is for</h2></div>
+      <ul class="ticks-l">{s.fit.map((f) => <li>{f}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .sol { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); }
+  @media (max-width: 860px) { .sol { grid-template-columns: 1fr; } }
+  .pains { list-style: none; border-top: 1px solid var(--ink); }
+  .pains li { padding: 18px 0 18px 28px; border-bottom: 1px solid var(--rule); position: relative; font-size: 1.05rem; }
+  .pains li::before { content: '—'; position: absolute; left: 0; color: var(--faint); }
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--inst-rule-strong); }
+  .flow li { padding: 22px 22px 0 0; display: grid; gap: 10px; align-content: start; }
+  .flow li + li { padding-left: 22px; border-left: 1px solid var(--inst-rule); }
+  .flow__n { font-size: 0.75rem; color: var(--signal); }
+  .flow__a { color: var(--inst-text); font-size: 0.9rem; font-weight: 540; text-decoration: none; }
+  @media (max-width: 960px) { .flow { grid-template-columns: 1fr 1fr; } .flow li:nth-child(3) { padding-left: 0; border-left: 0; } .flow li { padding-bottom: 22px; } }
+  @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } .flow li + li { padding-left: 0; border-left: 0; } }
+  .ticks-l { list-style: none; border-top: 1px solid var(--ink); }
+  .ticks-l li { padding: 18px 0 18px 26px; border-bottom: 1px solid var(--rule); position: relative; font-size: 1.05rem; }
+  .ticks-l li::before { content: ''; position: absolute; left: 2px; top: 1.45em; width: 8px; height: 8px; background: var(--signal); }
+</style>

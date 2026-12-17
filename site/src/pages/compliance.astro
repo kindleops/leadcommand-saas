@@ -1,0 +1,20 @@
+---
+import Prose from '../layouts/Prose.astro';
+---
+<Prose title="Communications compliance" description="How LeadCommand enforces opt-outs, suppression, contactability, and local quiet hours in the send path — and what remains your responsibility as a sender." label="Communications compliance" h1="Compliance built into the send path" lead="Rules only protect you if they’re enforced every time. LeadCommand enforces communications safeguards in the system itself, not in a checklist.">
+  <h2>What LeadCommand enforces</h2>
+  <ul>
+    <li><strong>Opt-outs.</strong> STOP and plain-language opt-out replies are detected. Pending messages to that number are cancelled, the number is suppressed, and LeadCommand never generates a reply afterward.</li>
+    <li><strong>Suppression.</strong> Suppressed numbers are excluded from every campaign, including numbers flagged as unsubscribed by the carrier.</li>
+    <li><strong>Contactability.</strong> Every phone carries a state — contactable, opted out, DNC-flagged, invalid, or do-not-text — and anything other than contactable blocks sending.</li>
+    <li><strong>Local quiet hours.</strong> Messages send only between 8 AM and 9 PM in the property’s local time zone. If the time zone can’t be determined, the message is held, not sent.</li>
+    <li><strong>Final check.</strong> All of the above is re-evaluated immediately before each message leaves the queue, so a seller who opts out between scheduling and sending is still protected.</li>
+    <li><strong>Sender health.</strong> Only numbers in a healthy state send, and a market never silently uses another market’s numbers.</li>
+  </ul>
+  <h2>What remains your responsibility</h2>
+  <p>LeadCommand provides safeguards; it does not make legal determinations for you. As the sender, you remain responsible for complying with the laws and carrier rules that apply to your outreach — including consent requirements, Do Not Call obligations, carrier registration, and state-specific rules. We recommend reviewing your outreach program with qualified counsel.</p>
+  <h2>Carrier registration</h2>
+  <p>Business texting in the United States requires carrier registration. During onboarding we review registration requirements for your sender numbers and use case.</p>
+  <h2>Acceptable use</h2>
+  <p>Use of LeadCommand is subject to our <a href="/legal/acceptable-use">acceptable use policy</a>, which prohibits harassment, deceptive messaging, and messaging people who have opted out.</p>
+</Prose>

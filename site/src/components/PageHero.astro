@@ -1,0 +1,25 @@
+---
+interface Props { label: string; title: string; lead: string; cta?: boolean; idx?: string }
+const { label, title, lead, cta = true, idx = '●' } = Astro.props;
+import { CTA } from '../config/site';
+---
+<section class="ph">
+  <div class="wrap ph__in">
+    <p class="label"><span class="idx">{idx}</span>{label}</p>
+    <h1 class="display ph__t">{title}</h1>
+    <p class="lead ph__l">{lead}</p>
+    {cta && (
+      <div class="row">
+        <a class="btn btn--primary" href={CTA.primary.href} data-track="cta_page_access">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--secondary" href={CTA.demo.href} data-track="cta_page_demo">{CTA.demo.label}</a>
+      </div>
+    )}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); }
+  .ph__in { display: grid; gap: 22px; justify-items: start; }
+  .ph__t { max-width: 18ch; font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.6rem); }
+  .ph__l { max-width: 60ch; }
+</style>

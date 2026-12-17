@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base title="Sign in" description="Sign in to LeadCommand." noindex>
+  <section class="si">
+    <div class="si__card">
+      <Logo />
+      <h1 class="h3">Sign in to LeadCommand</h1>
+      <p class="body-2">LeadCommand accounts are currently issued to founding customers during onboarding. Your workspace sign-in link is sent to you by email when your account is provisioned.</p>
+      <div class="si__actions">
+        <a class="btn btn--primary" href="/access" data-track="signin_access">Request founding access</a>
+        <a class="btn btn--secondary" href="/tour" data-track="signin_tour">Explore the product tour</a>
+      </div>
+      <p class="mono si__note">Already a customer and can’t find your link? <a href="/contact">Contact us</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .si { min-height: calc(100dvh - 60px - 200px); display: grid; place-items: center; padding: 64px var(--gutter); }
+  .si__card { width: min(460px, 100%); display: grid; gap: 18px; padding: 36px; border: 1px solid var(--rule); border-radius: var(--r-4); background: #fbfaf8; }
+  .si__actions { display: grid; gap: 8px; }
+  .si__note { font-size: 0.75rem; color: var(--muted); }
+</style>

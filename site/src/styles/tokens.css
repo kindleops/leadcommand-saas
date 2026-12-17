@@ -1,0 +1,104 @@
+/* LeadCommand design tokens — single source for color, type, space, motion.
+   Two surfaces: "paper" (editorial, light) and "instrument" (product, dark). */
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans-var.woff2') format('woff2-variations'), url('/fonts/instrument-sans-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+/* Metric-matched fallback to keep CLS near zero while fonts swap */
+@font-face {
+  font-family: 'Instrument Fallback';
+  src: local('Arial');
+  size-adjust: 97%;
+  ascent-override: 96%;
+  descent-override: 25%;
+}
+
+:root {
+  /* Paper — editorial surfaces */
+  --paper: #f5f4f0;
+  --paper-2: #edebe5;
+  --paper-3: #e3e0d8;
+  --ink: #0d0f12;
+  --ink-2: #2b2f36;
+  --muted: #5f6570;
+  --faint: #8d929a;
+  --rule: rgb(13 15 18 / 0.11);
+  --rule-strong: rgb(13 15 18 / 0.22);
+
+  /* Instrument — product surfaces */
+  --inst: #0b0d10;
+  --inst-1: #101318;
+  --inst-2: #151920;
+  --inst-3: #1c212a;
+  --inst-4: #262c37;
+  --inst-rule: rgb(255 255 255 / 0.07);
+  --inst-rule-strong: rgb(255 255 255 / 0.13);
+  --inst-text: #e9ebee;
+  --inst-text-2: #b8bec7;
+  --inst-muted: #828a96;
+  --inst-faint: #5b626d;
+
+  /* Signal — the single brand accent. Used for live state & focus, never decoration. */
+  --signal: #ff5b1f;
+  --signal-ink: #c43d0a;           /* accessible on paper (4.6:1) */
+  --signal-wash: rgb(255 91 31 / 0.12);
+
+  /* Data — muted, distinguishable, colorblind-considered */
+  --d-steel: #6f93c4;
+  --d-sage: #4fa883;
+  --d-amber: #d6a23f;
+  --d-clay: #d0634a;
+  --d-slate: #8a94a6;
+  /* Validated categorical slots for charts/maps on instrument surfaces (dataviz validator: all-pairs pass, dark #0d1015) */
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --d-steel-wash: rgb(111 147 196 / 0.16);
+  --d-sage-wash: rgb(79 168 131 / 0.16);
+  --d-amber-wash: rgb(214 162 63 / 0.16);
+  --d-clay-wash: rgb(208 99 74 / 0.16);
+
+  /* Type */
+  --font-sans: 'Instrument Sans', 'Instrument Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --t-display: clamp(2.45rem, 1.6rem + 3.3vw, 4.1rem);
+  --t-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.55rem);
+  --t-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --t-lead: clamp(1.06rem, 1rem + 0.25vw, 1.2rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-micro: 0.72rem;
+
+  /* Space & layout */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --section-y: clamp(64px, 7vw, 112px);
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --r-1: 4px; --r-2: 6px; --r-3: 10px; --r-4: 14px;
+
+  /* Elevation (instrument) */
+  --shadow-inst: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(10 12 16 / 0.55), 0 12px 24px -12px rgb(10 12 16 / 0.35);
+  --shadow-paper: 0 1px 2px rgb(13 15 18 / 0.06), 0 8px 24px -12px rgb(13 15 18 / 0.18);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+}

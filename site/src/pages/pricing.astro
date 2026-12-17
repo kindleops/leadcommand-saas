@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { PLANS, USAGE, FOUNDING, PRICING_STATUS, fmtLimit } from '../config/plans';
+const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+const rows: { label: string; key: keyof (typeof PLANS)[number]['limits']; unit?: string }[] = [
+  { label: 'Seats', key: 'seats' },
+  { label: 'Markets', key: 'markets' },
+  { label: 'Sender numbers included', key: 'senderNumbers' },
+  { label: 'SMS segments included / month', key: 'segmentsIncluded' },
+  { label: 'Property records', key: 'records' },
+];
+const faq = [
+  { q: 'Are messages unlimited?', a: 'No. Each plan includes a monthly allowance of SMS segments. Additional segments are billed per segment, and carrier and registration fees are passed through at cost — so pricing stays predictable and honest.' },
+  { q: 'What is founding access?', a: `A limited program for the first ${FOUNDING.seats} teams: founding pricing locked for ${FOUNDING.lockMonths} months, guided onboarding and data migration, and a direct line to the product team.` },
+  { q: 'Can I start with a trial?', a: 'Founding customers start with a guided onboarding instead of a self-serve trial, because setup includes sender numbers, carrier registration, and data migration. You can explore the full product today in the interactive tour.' },
+  { q: 'Is there annual billing?', a: 'Yes. Annual billing reduces the monthly price on Professional and Scale.' },
+  { q: 'Can you migrate our existing data?', a: 'Yes. Migration from your current CRM or spreadsheets is included for Enterprise and founding customers, and available as a one-time service otherwise.' },
+];
+---
+<Base title="Pricing" description="LeadCommand plans for operators, acquisition teams, and high-volume real estate investment companies — with transparent, metered communications usage.">
+  <section class="pr-hero">
+    <div class="wrap stack-4">
+      {PRICING_STATUS === 'proposed' && <p class="pr-status mono" role="note">Proposed pricing — final pricing is confirmed with each founding customer.</p>}
+      <p class="label"><span class="idx">●</span>Pricing</p>
+      <h1 class="h2 pr-t">Priced for operators. Metered where it costs us.</h1>
+      <p class="lead">A platform price for the system, plus transparent usage for communications. No unlimited plans with hidden limits.</p>
+      <div class="bill" role="group" aria-label="Billing period">
+        <button aria-pressed="true" data-bill="monthly">Monthly</button>
+        <button aria-pressed="false" data-bill="annual">Annual <span class="mono">save ~16%</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pr-plans">
+    <div class="wrap plans">
+      {PLANS.map((p) => (
+        <article class:list={['plan', { 'plan--hl': p.highlight }]} aria-labelledby={`plan-${p.id}`}>
+          <header class="stack-2">
+            <div class="row" style="justify-content:space-between"><h2 class="h3" id={`plan-${p.id}`}>{p.name}</h2>{p.highlight && <span class="mono plan__badge">Most teams</span>}</div>
+            <p class="body-2 plan__tag">{p.tagline}</p>
+          </header>
+          <div class="plan__price">
+            {p.monthly ? (
+              <>
+                {p.fromPrefix && <span class="plan__from">from</span>}
+                <span class="plan__amt" data-monthly={fmt(p.monthly)} data-annual={p.annualMonthly ? fmt(p.annualMonthly) : fmt(p.monthly)}>{fmt(p.monthly)}</span>
+                <span class="plan__per">/ month</span>
+              </>
+            ) : <span class="plan__amt">Custom</span>}
+          </div>
+          {p.founding && <p class="plan__found mono">Founding: {fmt(p.founding)}/mo for {FOUNDING.lockMonths} months</p>}
+          <a class:list={['btn', p.highlight ? 'btn--primary' : 'btn--secondary']} href={p.cta.href} data-track={`pricing_cta_${p.id}`}>{p.cta.label}</a>
+          <dl class="plan__limits">
+            {rows.map((r) => <div><dt>{r.label}</dt><dd>{fmtLimit(p.limits[r.key])}</dd></div>)}
+          </dl>
+          <ul class="plan__feat">{p.features.map((f) => <li>{f}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap usage">
+      <div class="stack-3">
+        <p class="label"><span class="idx">01</span>Usage &amp; add-ons</p>
+        <h2 class="h2">Transparent usage.</h2>
+        <p class="body-2">Communications have real costs. We meter them openly instead of hiding them behind “unlimited.”</p>
+      </div>
+      <table class="utab">
+        <thead><tr><th scope="col">Add-on</th><th scope="col">Price</th></tr></thead>
+        <tbody>{USAGE.map((u) => <tr><th scope="row">{u.label}{u.note && <span class="body-2">{u.note}</span>}</th><td class="mono">{u.price}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap usage">
+      <div class="stack-3"><p class="label"><span class="idx">02</span>Questions</p><h2 class="h2">Pricing, answered</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</Base>
+<style>
+  .pr-hero { padding-block: clamp(48px, 6vw, 88px) 40px; }
+  .pr-t { max-width: 20ch; }
+  .pr-status { font-size: 0.75rem; color: var(--ink-2); padding: 8px 12px; border: 1px dashed var(--rule-strong); border-radius: var(--r-2); justify-self: start; }
+  .bill { display: inline-flex; padding: 3px; border: 1px solid var(--rule-strong); border-radius: 8px; justify-self: start; gap: 2px; }
+  .bill button { border: 0; background: none; height: 34px; padding: 0 14px; border-radius: 6px; font-weight: 550; font-size: 0.9rem; color: var(--muted); }
+  .bill button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .bill .mono { font-size: 0.7rem; opacity: 0.8; margin-left: 4px; }
+  .pr-plans { padding-bottom: var(--section-y); }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+  .plan { display: grid; grid-template-rows: auto auto auto auto auto 1fr; gap: 18px; padding: 26px; border: 1px solid var(--rule); border-radius: var(--r-4); background: #fbfaf8; align-content: start; }
+  .plan--hl { background: var(--inst); color: var(--inst-text); border-color: var(--inst); box-shadow: var(--shadow-inst); }
+  .plan--hl .body-2, .plan--hl dt { color: var(--inst-text-2); }
+  .plan--hl .btn--primary { background: var(--paper); color: var(--ink); }
+  .plan__badge { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); }
+  .plan__tag { min-height: 3em; }
+  .plan__price { display: flex; align-items: baseline; gap: 8px; }
+  .plan__amt { font-size: 2.4rem; font-weight: 560; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .plan__from, .plan__per { color: var(--muted); font-size: 0.9rem; }
+  .plan--hl .plan__from, .plan--hl .plan__per { color: var(--inst-muted); }
+  .plan__found { font-size: 0.75rem; color: var(--signal-ink); margin-top: -8px; }
+  .plan--hl .plan__found { color: #ff9a72; }
+  .plan__limits { margin: 0; display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .plan--hl .plan__limits, .plan--hl .plan__feat { border-color: var(--inst-rule-strong); }
+  .plan__limits div { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
+  .plan__limits dt { color: var(--muted); }
+  .plan__limits dd { margin: 0; font-weight: 560; font-variant-numeric: tabular-nums; }
+  .plan__feat { list-style: none; display: grid; gap: 9px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 0.92rem; align-content: start; }
+  .plan__feat li { padding-left: 20px; position: relative; }
+  .plan__feat li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 7px; height: 7px; background: var(--signal); }
+  @media (max-width: 960px) { .plans { grid-template-columns: 1fr; max-width: 520px; } }
+  .usage { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  @media (max-width: 860px) { .usage { grid-template-columns: 1fr; } }
+  .utab { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); }
+  .utab thead th { text-align: left; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .utab tbody th { text-align: left; font-weight: 560; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; }
+  .utab tbody th .body-2 { font-weight: 400; font-size: 0.85rem; }
+  .utab td { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 0.88rem; text-align: right; white-space: nowrap; vertical-align: top; }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-bill]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const mode = b.dataset.bill as 'monthly' | 'annual';
+    document.querySelectorAll<HTMLElement>('.plan__amt[data-monthly]').forEach((el) => { el.textContent = el.dataset[mode]!; });
+    document.querySelectorAll<HTMLElement>('.plan__per').forEach((el) => { el.textContent = mode === 'annual' ? '/ month, billed annually' : '/ month'; });
+  }));
+</script>

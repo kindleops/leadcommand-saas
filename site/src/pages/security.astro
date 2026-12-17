@@ -1,0 +1,20 @@
+---
+import Prose from '../layouts/Prose.astro';
+---
+<Prose title="Security" description="How LeadCommand approaches security: infrastructure, access, data handling, guardrails, and the controls in place as we onboard founding customers." label="Security" h1="Security at LeadCommand" lead="Your seller conversations and property data are the core of your business. This page describes how we protect them — what is in place today and what we are building as we onboard customers.">
+  <h2>Infrastructure</h2>
+  <p>LeadCommand runs on established cloud infrastructure with encrypted connections (TLS) for all traffic to the application. Data is stored in a managed PostgreSQL database.</p>
+  <h2>Operational guardrails</h2>
+  <ul>
+    <li><strong>Send-time enforcement.</strong> Opt-out, suppression, wrong-number, duplicate, and quiet-hour checks run immediately before every message is sent.</li>
+    <li><strong>Kill switches.</strong> Outbound messaging can be paused globally, per campaign, or per sender number.</li>
+    <li><strong>Decision records.</strong> Automated decisions and operator actions are recorded so you can see what happened and why.</li>
+    <li><strong>Human approval for offers.</strong> Offers and negotiation messages are never sent automatically.</li>
+  </ul>
+  <h2>Access and isolation for customers</h2>
+  <p>Each customer’s data, sender numbers, and credentials are kept separate from every other customer’s. That separation is a precondition for onboarding a customer, not an add-on. We walk through our isolation model, access controls, and data-handling practices in detail during onboarding.</p>
+  <h2>This website</h2>
+  <p>The product demonstrations on this website run entirely in your browser with synthetic data. They are not connected to any customer data or production system. Forms on this site are protected against abuse and store only what you submit.</p>
+  <h2>Reporting a vulnerability</h2>
+  <p>If you believe you’ve found a security issue, please <a href="/contact">contact us</a>. We appreciate responsible disclosure and will work with you to understand and resolve the issue.</p>
+</Prose>
