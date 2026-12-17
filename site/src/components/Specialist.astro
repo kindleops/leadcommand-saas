@@ -24,7 +24,7 @@ const { suggestions = ['What does it cost?', 'Do you include skip tracing?', 'Ho
 </section>
 
 <style>
-  .sp { border: 1px solid var(--rule); border-radius: var(--r-3); background: #fbfaf8; padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px; }
+  .sp { border: 1px solid var(--rule); border-radius: var(--r-3); background: rgb(255 255 255 / 0.03); padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px; }
   .sp__head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
   .sp__note { font-size: 0.86rem; color: var(--muted); max-width: 46ch; }
   .sp__form { display: flex; gap: 8px; }
@@ -52,7 +52,7 @@ const { suggestions = ['What does it cost?', 'Do you include skip tracing?', 'Ho
 
     const linkify = (text: string) => {
       const frag = document.createDocumentFragment();
-      text.split(/(\/(?:access|demo|contact|pricing|security|compliance|faq|tour|platform)\b)/).forEach((part, i) => {
+      text.split(/(\/(?:access|walkthrough|contact|pricing|security|compliance|faq|tour|platform)\b)/).forEach((part, i) => {
         if (i % 2) { const a = document.createElement('a'); a.href = part; a.textContent = part; frag.append(a); } else frag.append(part);
       });
       return frag;
@@ -65,7 +65,7 @@ const { suggestions = ['What does it cost?', 'Do you include skip tracing?', 'Ho
       submit.disabled = true;
       try {
         const res = await fetch('/api/specialist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q }) });
-        if (res.status === 429) { aEl.textContent = 'You’ve asked a lot of questions in a short time. Please try again in a few minutes, or book a walkthrough at /demo.'; return; }
+        if (res.status === 429) { aEl.textContent = 'You’ve asked a lot of questions in a short time. Please try again in a few minutes, or book a walkthrough at /walkthrough.'; return; }
         const body = await res.json();
         if (!res.ok || typeof body.answer !== 'string') throw new Error();
         aEl.replaceChildren(linkify(body.answer));

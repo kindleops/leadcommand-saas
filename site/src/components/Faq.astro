@@ -13,7 +13,7 @@ const json = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity:
 </div>
 {ld && <script type="application/ld+json" set:html={JSON.stringify(json)} />}
 <style>
-  .faq { border-top: 1px solid var(--ink); }
+  .faq { border-top: 1px solid var(--rule-strong); }
   .faq__i { border-bottom: 1px solid var(--rule); }
   .faq__i summary { list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 18px 0; cursor: pointer; font-weight: 560; letter-spacing: -0.01em; font-size: 1.04rem; }
   .faq__i summary::-webkit-details-marker { display: none; }

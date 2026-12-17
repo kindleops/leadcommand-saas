@@ -45,14 +45,14 @@ const has = (f: string) => fields.includes(f);
   .field--wide { grid-column: 1 / -1; }
   @media (max-width: 620px) { .intake__grid { grid-template-columns: 1fr; } }
   .opt { color: var(--faint); font-weight: 450; }
-  .err { color: #b1381f; font-size: 0.8rem; min-height: 0; }
+  .err { color: #fca5a5; font-size: 0.8rem; min-height: 0; }
   .err:empty { display: none; }
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .intake__foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .intake__legal { font-size: 0.8rem; color: var(--muted); max-width: 46ch; }
   .intake__status:empty { display: none; }
-  .intake__status { font-size: 0.9rem; color: #b1381f; }
-  .intake-done { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--rule); border-radius: var(--r-3); background: #fbfaf8; }
+  .intake__status { font-size: 0.9rem; color: #fca5a5; }
+  .intake-done { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--rule); border-radius: var(--r-3); background: rgb(255 255 255 / 0.03); }
   .intake-done:focus { outline: none; }
 </style>
 

@@ -1,0 +1,23 @@
+---
+import { Picture } from 'astro:assets';
+import { screen, region, crop } from '../../data/screens';
+/** A camera crop of a real screen: frames one measured region at a fixed aspect ratio. */
+interface Props { name: string; focus?: string; rect?: { x: number; y: number; w: number; h: number; label?: string }; aspect?: number; pad?: number; max?: number; sizes?: string; class?: string; alt?: string }
+const { name, focus, rect, aspect = 16 / 10, pad = 1.12, max = 2.6, sizes = '(min-width: 1100px) 900px, 92vw', class: cls, alt } = Astro.props;
+const s = screen(name);
+const r = rect ? { label: rect.label ?? 'Detail', ...rect } : region(name, focus!);
+const c = crop(r, aspect, s.width / s.height, { pad, max });
+// Request enough pixels for the zoom factor.
+const z = c.width / 100;
+const widths = [960, 1440, 2160, 2880].filter((w) => w <= s.width);
+---
+<div class:list={['crop', cls]} style={`aspect-ratio:${aspect}`}>
+  <div class="crop__img" style={`width:${c.width}%;left:${c.left}%;top:${c.top}%`}>
+    <Picture src={s.src} alt={alt ?? `${r.label}. ${s.alt}`} widths={widths} sizes={z > 1.4 ? '(min-width: 1100px) 1800px, 180vw' : sizes} formats={['avif', 'webp']} fallbackFormat="webp" quality={80} loading="lazy" />
+  </div>
+</div>
+<style>
+  .crop { position: relative; overflow: hidden; background: var(--inst-1); }
+  .crop__img { position: absolute; transition: transform 1.2s var(--ease-out); transform-origin: 50% 50%; }
+  .crop__img :global(img) { width: 100%; height: auto; display: block; }
+</style>

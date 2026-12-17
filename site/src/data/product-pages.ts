@@ -1,10 +1,10 @@
 import type { ModuleId } from '../config/capabilities';
-import type { ModuleKey } from '../demos/types';
+import type { ModuleKey } from './modules';
 
 export interface ProductPage {
   slug: string;
   module: ModuleId;
-  demo: ModuleKey;
+  view: ModuleKey;
   name: string;
   seoTitle: string;
   description: string;
@@ -16,7 +16,7 @@ export interface ProductPage {
 
 export const PRODUCT_PAGES: ProductPage[] = [
   {
-    slug: 'command-center', module: 'command-center', demo: 'command', name: 'Command center',
+    slug: 'command-center', module: 'command-center', view: 'command', name: 'Command center',
     seoTitle: 'Command center for real estate acquisitions',
     description: 'The LeadCommand command center puts replies, priorities, tasks, campaigns, and pipeline activity for your acquisition business in one operating view.',
     h1: 'The operating view of your acquisition business.',
@@ -32,7 +32,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
     ],
   },
   {
-    slug: 'inbox', module: 'inbox', demo: 'inbox', name: 'Unified inbox',
+    slug: 'inbox', module: 'inbox', view: 'inbox', name: 'Unified inbox',
     seoTitle: 'Unified seller inbox for real estate investors',
     description: 'Every seller conversation in one inbox — classified on arrival, sorted into smart inboxes, and shown beside the property, owner, and deal.',
     h1: 'Every seller conversation, triaged before you open it.',
@@ -48,7 +48,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
     ],
   },
   {
-    slug: 'pipeline', module: 'pipeline', demo: 'pipeline', name: 'Acquisition pipeline',
+    slug: 'pipeline', module: 'pipeline', view: 'pipeline', name: 'Acquisition pipeline',
     seoTitle: 'Real estate acquisition pipeline and deal management',
     description: 'A ten-stage acquisition lifecycle from ownership check to closed, with an opportunity board, saved views, and an entity graph connecting every property and owner.',
     h1: 'One lifecycle from first reply to closed deal.',
@@ -64,7 +64,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
     ],
   },
   {
-    slug: 'campaigns', module: 'campaigns', demo: 'campaigns', name: 'Campaigns',
+    slug: 'campaigns', module: 'campaigns', view: 'campaigns', name: 'Campaigns',
     seoTitle: 'Real estate SMS campaign management and sender routing',
     description: 'Build seller outreach campaigns with precise targeting, see an eligibility waterfall before launch, and send through health-gated sender routing inside local quiet hours.',
     h1: 'Know exactly who you’ll reach — before you launch.',
@@ -80,7 +80,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
     ],
   },
   {
-    slug: 'property-intelligence', module: 'property-intelligence', demo: 'map', name: 'Property intelligence',
+    slug: 'property-intelligence', module: 'property-intelligence', view: 'map', name: 'Property intelligence',
     seoTitle: 'Property intelligence, maps, and comps for acquisitions',
     description: 'An operational property map with master filters, a full property dossier, acquisition scoring, offer stack, comp intelligence, and buyer matching.',
     h1: 'See the market. Understand the property. Know the number.',
@@ -96,7 +96,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
     ],
   },
   {
-    slug: 'automation', module: 'automation', demo: 'automation', name: 'Automation',
+    slug: 'automation', module: 'automation', view: 'automation', name: 'Automation',
     seoTitle: 'Real estate acquisition automation with compliance guardrails',
     description: 'Reply-driven stage progression, follow-up timing, and guardrails that run on every send — opt-out enforcement, fail-closed quiet hours, and human review for offers.',
     h1: 'Automation that knows when to stop.',
@@ -112,7 +112,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
     ],
   },
   {
-    slug: 'analytics', module: 'analytics', demo: 'analytics', name: 'Analytics',
+    slug: 'analytics', module: 'analytics', view: 'analytics', name: 'Analytics',
     seoTitle: 'Acquisition analytics: reply rates, templates, and sender health',
     description: 'Operations analytics for acquisition teams — sends, replies, positive replies, opt-outs, cost per reply, offer funnel, template intelligence, and sender fleet health.',
     h1: 'Know what’s working — down to the template and the number.',

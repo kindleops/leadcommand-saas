@@ -27,10 +27,10 @@ const configs = VERTICALS.filter((v) => v.status !== 'planned');
         <ul class="lines">{ENTERPRISE.available.map((a) => <li>{a}</li>)}</ul>
       </div>
       <div class="col">
-        <p class="label"><span class="idx">02</span>Planned</p>
+        <p class="label"><span class="idx">02</span>On the roadmap</p>
         <h2 class="h2">For multi-industry organisations.</h2>
         <ul class="lines lines--planned">{ENTERPRISE.planned.map((a) => <li>{a}</li>)}</ul>
-        <p class="note">Planned items are on the roadmap and are not offered or contracted today.</p>
+        <p class="note">Roadmap items are not offered or contracted today.</p>
       </div>
     </div>
   </section>
@@ -42,10 +42,10 @@ const configs = VERTICALS.filter((v) => v.status !== 'planned');
           <p class="label"><span class="idx">03</span>The model we are building toward</p>
           <h2 class="h2" id="org-h">One organisation. Each business unit on its own configuration.</h2>
         </div>
-        <p class="lead">An investment group that also runs a roofing company and a property manager should not need three CRMs. The planned enterprise model puts each business unit in its own isolated workspace with its own industry configuration, under one organisation for billing, security, and reporting.</p>
+        <p class="lead">An investment group that also runs a roofing company and a property manager should not need three CRMs. The enterprise model on our roadmap puts each business unit in its own isolated workspace with its own industry configuration, under one organisation for billing, security, and reporting.</p>
       </div>
       <ol class="org" aria-label="Example organisation">
-        <li class="org__root"><span class="mono">Organisation</span><b>Single sign-on · billing · audit · cross-unit reporting</b><span class="org__tag mono">Planned</span></li>
+        <li class="org__root"><span class="mono">Organisation</span><b>Single sign-on · billing · audit · cross-unit reporting</b><span class="org__tag mono">Roadmap</span></li>
         {configs.map((v) => (
           <li><span class="mono">Workspace</span><b>{v.name}</b><span class="org__tag mono">{STATUS_META[v.status].short}</span></li>
         ))}
@@ -101,7 +101,7 @@ const configs = VERTICALS.filter((v) => v.status !== 'planned');
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
   .col { display: grid; gap: 14px; }
-  .lines { list-style: none; border-top: 1px solid var(--ink); }
+  .lines { list-style: none; border-top: 1px solid var(--rule-strong); }
   .lines li { padding: 14px 0 14px 24px; border-bottom: 1px solid var(--rule); position: relative; }
   .lines li::before { content: ''; position: absolute; left: 2px; top: 1.35em; width: 8px; height: 8px; background: var(--signal); }
   .lines--planned li::before { background: transparent; border: 1.5px solid var(--muted); }

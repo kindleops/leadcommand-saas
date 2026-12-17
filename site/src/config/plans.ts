@@ -66,7 +66,7 @@ export const PLANS: Plan[] = [
   {
     id: 'enterprise', name: 'Enterprise', tagline: 'For high-volume operators and investment companies.',
     monthly: 1200, annualMonthly: null, founding: null, fromPrefix: true,
-    cta: { label: 'Talk to us', href: '/demo?plan=enterprise' },
+    cta: { label: 'Talk to us', href: '/walkthrough?plan=enterprise' },
     limits: { seats: 'custom', markets: 'custom', senderNumbers: 'custom', segmentsIncluded: 'custom', records: 'custom' },
     features: [
       'Everything in Scale',

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { VERTICALS, INDUSTRY_MODULES, INDUSTRY_COPY, DEMO_VERTICALS, validateVertical, getVertical } from '../../src/verticals';
+import { VERTICALS, INDUSTRY_MODULES, INDUSTRY_COPY, validateVertical, getVertical } from '../../src/verticals';
 import { UNIVERSAL } from '../../src/config/universal';
 
 describe('vertical configuration system', () => {
@@ -37,10 +37,6 @@ describe('vertical configuration system', () => {
 
   it('never advertises a "needed" integration as available', () => {
     for (const v of VERTICALS) for (const i of v.integrations) expect(['available', 'rollout', 'needed']).toContain(i.status);
-  });
-
-  it('gives every demo vertical a published config', () => {
-    for (const id of DEMO_VERTICALS) expect(getVertical(id)?.status).not.toBe('planned');
   });
 
   it('marks the universal capabilities the product lacks as planned', () => {

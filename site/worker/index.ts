@@ -147,7 +147,36 @@ async function route(req: Request, env: Env): Promise<Response> {
       return json({ error: 'server_error' }, 500);
     }
   }
+  if (pathname.startsWith('/media/')) return media(req, env);
   return env.ASSETS.fetch(req);
+}
+
+/**
+ * Product film files. Serves byte ranges (Safari will not play video without them) and caches for a day.
+ * Files are small (under 2 MB), so slicing in the worker is cheap.
+ */
+async function media(req: Request, env: Env): Promise<Response> {
+  const res = await env.ASSETS.fetch(req);
+  if (res.status !== 200) return res;
+  const headers = new Headers(res.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('Cache-Control', 'public, max-age=86400');
+  const range = req.headers.get('Range');
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m || req.method !== 'GET') return new Response(res.body, { status: 200, headers });
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  let start = m[1] ? Number(m[1]) : NaN;
+  let end = m[2] ? Number(m[2]) : size - 1;
+  if (Number.isNaN(start)) { start = Math.max(0, size - end); end = size - 1; } // suffix range: bytes=-N
+  end = Math.min(end, size - 1);
+  if (start > end || start >= size) {
+    headers.set('Content-Range', `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(buf.slice(start, end + 1), { status: 206, headers });
 }
 
 export default {

@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import ProductDemo from '../../demos/ProductDemo';
+import AnnotatedShot from '../../components/product/AnnotatedShot.astro';
+import { MODULE_SCREENS } from '../../data/screens';
 import { SOLUTIONS, type Solution } from '../../data/solutions';
 export function getStaticPaths() { return SOLUTIONS.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props as { s: Solution };
@@ -22,7 +23,7 @@ const { s } = Astro.props as { s: Solution };
           <li><span class="mono flow__n">{String(i + 1).padStart(2, '0')}</span><h3 class="h3">{w.step}</h3><p class="body-2">{w.d}</p><a href={w.href} class="flow__a">Learn more →</a></li>
         ))}
       </ol>
-      <div style="margin-top:48px"><ProductDemo client:visible initial={s.demo} /></div>
+      <div style="margin-top:56px"><AnnotatedShot name={MODULE_SCREENS[s.view][0]!} /></div>
     </div>
   </section>
   <section class="section">
@@ -35,7 +36,7 @@ const { s } = Astro.props as { s: Solution };
 <style>
   .sol { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); }
   @media (max-width: 860px) { .sol { grid-template-columns: 1fr; } }
-  .pains { list-style: none; border-top: 1px solid var(--ink); }
+  .pains { list-style: none; border-top: 1px solid var(--rule-strong); }
   .pains li { padding: 18px 0 18px 28px; border-bottom: 1px solid var(--rule); position: relative; font-size: 1.05rem; }
   .pains li::before { content: '—'; position: absolute; left: 0; color: var(--faint); }
   .flow { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--inst-rule-strong); }
@@ -45,7 +46,7 @@ const { s } = Astro.props as { s: Solution };
   .flow__a { color: var(--inst-text); font-size: 0.9rem; font-weight: 540; text-decoration: none; }
   @media (max-width: 960px) { .flow { grid-template-columns: 1fr 1fr; } .flow li:nth-child(3) { padding-left: 0; border-left: 0; } .flow li { padding-bottom: 22px; } }
   @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } .flow li + li { padding-left: 0; border-left: 0; } }
-  .ticks-l { list-style: none; border-top: 1px solid var(--ink); }
+  .ticks-l { list-style: none; border-top: 1px solid var(--rule-strong); }
   .ticks-l li { padding: 18px 0 18px 26px; border-bottom: 1px solid var(--rule); position: relative; font-size: 1.05rem; }
   .ticks-l li::before { content: ''; position: absolute; left: 2px; top: 1.45em; width: 8px; height: 8px; background: var(--signal); }
 </style>

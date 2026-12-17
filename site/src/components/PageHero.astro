@@ -18,8 +18,9 @@ import { CTA } from '../config/site';
   </div>
 </section>
 <style>
-  .ph { padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 64px); }
+  .ph { position: relative; isolation: isolate; padding-block: clamp(64px, 8vw, 120px) clamp(40px, 5vw, 72px); }
+  .ph::before { content: ''; position: absolute; inset: 0 0 auto; height: 460px; z-index: -1; pointer-events: none; background: radial-gradient(45% 80% at 20% 0%, rgb(56 189 248 / 0.1), transparent 70%); }
   .ph__in { display: grid; gap: 22px; justify-items: start; }
-  .ph__t { max-width: 18ch; font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.6rem); }
+  .ph__t { max-width: 18ch; font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); }
   .ph__l { max-width: 60ch; }
 </style>

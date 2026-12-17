@@ -1,5 +1,5 @@
 ---
-/** Anatomy of a connected LeadCommand record (synthetic example). */
+/** Anatomy of a connected LeadCommand record (example). */
 const nodes = [
   { pos: 'nw', k: 'Owner', v: 'Marcus Webb', s: 'Absentee · owned 19 yrs' },
   { pos: 'n', k: 'Conversation', v: '5 messages', s: 'Last: gave asking price' },
@@ -30,7 +30,7 @@ const nodes = [
       <div class={`rd__node rd__node--${n.pos}`}><span class="label">{n.k}</span><b>{n.v}</b><span class="rd__s">{n.s}</span></div>
     ))}
   </div>
-  <figcaption class="mono rd__cap">Synthetic example record</figcaption>
+  <figcaption class="mono rd__cap">Example record</figcaption>
 </figure>
 <style>
   .rd { margin: 0; position: relative; }

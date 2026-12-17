@@ -50,12 +50,12 @@ export const FOOTER_NAV: NavGroup[] = [
   { label: 'Product', links: [{ label: 'Platform overview', href: '/platform' }, ...PRODUCT_NAV.map(({ label, href }) => ({ label, href })), { label: 'Product tour', href: '/tour' }] },
   { label: 'Industries', links: [{ label: 'All industries', href: '/industries' }, ...INDUSTRY_NAV.available, ...INDUSTRY_NAV.preview, { label: 'Enterprise', href: '/industries/enterprise' }] },
   { label: 'Real estate', links: SOLUTIONS_NAV },
-  { label: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Pricing', href: '/pricing' }, { label: 'Founding access', href: '/access' }, { label: 'Book a walkthrough', href: '/demo' }, { label: 'Contact', href: '/contact' }, { label: 'FAQ', href: '/faq' }] },
+  { label: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Pricing', href: '/pricing' }, { label: 'Founding access', href: '/access' }, { label: 'Book a walkthrough', href: '/walkthrough' }, { label: 'Contact', href: '/contact' }, { label: 'FAQ', href: '/faq' }] },
   { label: 'Trust', links: [{ label: 'Security', href: '/security' }, { label: 'Communications compliance', href: '/compliance' }, { label: 'Privacy', href: '/legal/privacy' }, { label: 'Terms', href: '/legal/terms' }, { label: 'Acceptable use', href: '/legal/acceptable-use' }] },
 ];
 
 export const CTA = {
   primary: { label: 'Request founding access', href: '/access' },
   secondary: { label: 'Take the product tour', href: '/tour' },
-  demo: { label: 'Book a walkthrough', href: '/demo' },
+  demo: { label: 'Book a walkthrough', href: '/walkthrough' },
 } as const;

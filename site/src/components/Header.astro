@@ -31,8 +31,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
                   <span class="menu__n">How every module connects into one operating record.</span>
                 </a>
                 <a href="/tour" class="menu__feature">
-                  <span class="menu__t">Interactive tour <span class="dot" aria-hidden="true"></span></span>
-                  <span class="menu__n">Operate a sandbox workspace with synthetic data. No account needed.</span>
+                  <span class="menu__t">Product tour <span class="dot" aria-hidden="true"></span></span>
+                  <span class="menu__n">Every screen of LeadCommand, from the first reply to the closing table.</span>
                 </a>
               </div>
             </div>
@@ -52,17 +52,17 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
                 </ul>
               </div>
               <div class="menu__col">
-                <p class="label"><span class="st">Preview</span></p>
+                <p class="label"><span class="st">Early access</span></p>
                 <ul>{INDUSTRY_NAV.preview.map((l) => <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span></a></li>)}</ul>
               </div>
               <div class="menu__col">
-                <p class="label"><span class="st">Planned</span></p>
+                <p class="label"><span class="st">Roadmap</span></p>
                 <ul>{INDUSTRY_NAV.planned.map((l) => <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span></a></li>)}</ul>
               </div>
               <div class="menu__aside">
                 <a href="/industries" class="menu__feature">
                   <span class="menu__t">All industries</span>
-                  <span class="menu__n">One platform, configured per industry. See what is available, in preview, and planned.</span>
+                  <span class="menu__n">One platform, configured per industry. See what is available now, in early access, and on the roadmap.</span>
                 </a>
                 <a href="/industries/enterprise" class="menu__feature">
                   <span class="menu__t">Enterprise</span>
@@ -93,13 +93,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       <ul class="mnav__list">
         <li><a href="/platform">Platform overview</a></li>
         {PRODUCT_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li><a href="/tour">Interactive tour</a></li>
+        <li><a href="/tour">Product tour</a></li>
       </ul>
       <p class="label">Industries</p>
       <ul class="mnav__list">
         <li><a href="/industries">All industries</a></li>
         {INDUSTRY_NAV.available.map((l) => <li><a href={l.href}>{l.label} <span class="mnav__st">Available</span></a></li>)}
-        {INDUSTRY_NAV.preview.map((l) => <li><a href={l.href}>{l.label} <span class="mnav__st">Preview</span></a></li>)}
+        {INDUSTRY_NAV.preview.map((l) => <li><a href={l.href}>{l.label} <span class="mnav__st">Early access</span></a></li>)}
         <li><a href="/industries/enterprise">Enterprise</a></li>
       </ul>
       <p class="label">Company</p>
@@ -118,21 +118,22 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 </header>
 
 <style>
-  .hdr { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color var(--dur-2) var(--ease); }
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgb(5 8 15 / 0.6); -webkit-backdrop-filter: saturate(150%) blur(18px); backdrop-filter: saturate(150%) blur(18px); border-bottom: 1px solid transparent; transition: border-color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease); }
+  .hdr.is-scrolled { background: rgb(5 8 15 / 0.82); }
   .hdr.is-scrolled { border-bottom-color: var(--rule); }
-  .hdr__in { height: 60px; display: flex; align-items: center; gap: var(--s-6); }
+  .hdr__in { height: 64px; display: flex; align-items: center; gap: var(--s-6); }
   .hdr__logo { text-decoration: none; flex: none; }
   .hdr__nav { flex: 1; }
   .hdr__list { list-style: none; display: flex; gap: 2px; align-items: center; }
   .hdr__item { position: relative; }
   .hdr__trigger, .hdr__a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r-2); font-size: 0.92rem; font-weight: 500; color: var(--ink-2); text-decoration: none; background: none; border: 0; }
-  .hdr__trigger:hover, .hdr__a:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgb(13 15 18 / 0.05); }
+  .hdr__trigger:hover, .hdr__a:hover, .hdr__trigger[aria-expanded='true'] { color: var(--ink); background: rgb(255 255 255 / 0.06); }
   .hdr__a.on { color: var(--ink); }
   .hdr__trigger svg { transition: transform var(--dur-2) var(--ease); }
   .hdr__trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
   .hdr__cta { display: flex; align-items: center; gap: var(--s-2); }
 
-  .menu { position: absolute; top: calc(100% + 10px); left: -12px; width: min(720px, 90vw); background: #fbfaf8; border: 1px solid var(--rule); border-radius: var(--r-3); box-shadow: var(--shadow-paper); padding: var(--s-5); animation: menu-in var(--dur-2) var(--ease-out); }
+  .menu { position: absolute; top: calc(100% + 10px); left: -12px; width: min(720px, 90vw); background: rgb(11 17 28 / 0.96); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid var(--rule-strong); border-radius: var(--r-4); box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.85); padding: var(--s-5); animation: menu-in var(--dur-2) var(--ease-out); }
   .menu--narrow { width: 260px; padding: var(--s-3); }
   .menu--ind { width: min(980px, 94vw); left: -160px; }
   .menu__ind { display: grid; grid-template-columns: 1.1fr 0.9fr 1fr 1.1fr; gap: var(--s-5); }
@@ -140,19 +141,19 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .menu__link--sub { padding-left: 18px; }
   .menu__link--sub .menu__t { font-weight: 450; color: var(--ink-2); font-size: 0.9rem; }
   .st { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .st--available { color: #1f7a55; }
+  .st--available { color: var(--ok); }
   .mnav__st { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
   @keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
   .menu__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s-5); }
   .menu ul { list-style: none; display: grid; gap: 2px; margin-top: var(--s-3); }
   .menu--narrow ul { margin: 0; }
   .menu__link, .menu__feature { display: grid; gap: 2px; padding: 9px 10px; border-radius: var(--r-2); text-decoration: none; }
-  .menu__link:hover, .menu__feature:hover { background: rgb(13 15 18 / 0.045); }
+  .menu__link:hover, .menu__feature:hover { background: rgb(255 255 255 / 0.05); }
   .menu__t { font-weight: 560; font-size: 0.93rem; display: inline-flex; align-items: center; gap: 8px; }
   .menu__n { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
   .menu__aside { border-left: 1px solid var(--rule); padding-left: var(--s-5); display: grid; align-content: start; gap: var(--s-2); }
   .menu__aside .label { margin-bottom: var(--s-1); }
-  .menu__feature { border: 1px solid var(--rule); background: var(--paper); padding: 12px; }
+  .menu__feature { border: 1px solid var(--rule); background: rgb(255 255 255 / 0.02); padding: 12px; }
 
   .hdr__burger { display: none; width: 40px; height: 40px; border: 0; background: none; position: relative; border-radius: var(--r-2); }
   .hdr__burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--ink); transition: transform var(--dur-2) var(--ease); }
@@ -160,7 +161,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .hdr__burger[aria-expanded='true'] span:first-child { transform: translateY(3.5px) rotate(45deg); }
   .hdr__burger[aria-expanded='true'] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 
-  .mnav { border-top: 1px solid var(--rule); background: var(--paper); height: calc(100dvh - 60px); overflow-y: auto; }
+  .mnav { border-top: 1px solid var(--rule); background: var(--paper); height: calc(100dvh - 64px); overflow-y: auto; }
   .mnav__in { padding-block: var(--s-5) var(--s-8); display: grid; gap: var(--s-3); }
   .mnav__list { list-style: none; display: grid; margin-bottom: var(--s-4); }
   .mnav__list a { display: block; padding: 11px 0; font-size: 1.1rem; font-weight: 540; text-decoration: none; border-bottom: 1px solid var(--rule); letter-spacing: -0.01em; }

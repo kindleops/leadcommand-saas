@@ -1,0 +1,790 @@
+{
+  "desktop": {
+    "home": {
+      "file": "desktop/home.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "nav",
+          "label": "Workspace navigation with live counts",
+          "x": 0.97,
+          "y": 1.56,
+          "w": 16.94,
+          "h": 96.89
+        },
+        {
+          "id": "brief",
+          "label": "Morning brief",
+          "x": 20.13,
+          "y": 15.33,
+          "w": 51.25,
+          "h": 20.44
+        },
+        {
+          "id": "needs-you",
+          "label": "Needs you: only the decisions that need a person",
+          "x": 72.35,
+          "y": 15.33,
+          "w": 25.14,
+          "h": 49.78
+        },
+        {
+          "id": "map",
+          "label": "Seller replies by market",
+          "x": 20.13,
+          "y": 37.33,
+          "w": 51.25,
+          "h": 42.44
+        },
+        {
+          "id": "inbox",
+          "label": "New seller replies",
+          "x": 72.35,
+          "y": 66.67,
+          "w": 25.14,
+          "h": 33.33
+        },
+        {
+          "id": "pipeline",
+          "label": "Pipeline value and movement",
+          "x": 20.13,
+          "y": 81.33,
+          "w": 25.14,
+          "h": 18.67
+        }
+      ]
+    },
+    "pipeline": {
+      "file": "desktop/pipeline.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "nav",
+          "label": "Workspace navigation with live counts",
+          "x": 0.97,
+          "y": 1.56,
+          "w": 16.94,
+          "h": 96.89
+        },
+        {
+          "id": "kpis",
+          "label": "Live deals, value, movement, who holds the next move",
+          "x": 19.58,
+          "y": 10,
+          "w": 78.47,
+          "h": 15.39
+        },
+        {
+          "id": "river",
+          "label": "Acquisition river, S1 to S10",
+          "x": 21.47,
+          "y": 25.84,
+          "w": 74.71,
+          "h": 47.6
+        },
+        {
+          "id": "moving",
+          "label": "Moving now",
+          "x": 21.47,
+          "y": 75.21,
+          "w": 39.84,
+          "h": 24.79
+        },
+        {
+          "id": "whose-move",
+          "label": "Whose move",
+          "x": 62.41,
+          "y": 75.21,
+          "w": 33.76,
+          "h": 24.79
+        }
+      ]
+    },
+    "inbox": {
+      "file": "desktop/inbox.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "nav",
+          "label": "Workspace navigation with live counts",
+          "x": 0.97,
+          "y": 1.56,
+          "w": 16.94,
+          "h": 96.89
+        },
+        {
+          "id": "queue",
+          "label": "Replies, sorted by who needs you first",
+          "x": 18.89,
+          "y": 20.46,
+          "w": 36.95,
+          "h": 77.54
+        },
+        {
+          "id": "lenses",
+          "label": "Lenses: priority, new, needs review, waiting",
+          "x": 19.44,
+          "y": 16.24,
+          "w": 30.48,
+          "h": 2.89
+        },
+        {
+          "id": "context",
+          "label": "Seller, property and stage in one line",
+          "x": 56.39,
+          "y": 8,
+          "w": 42.91,
+          "h": 12.83
+        },
+        {
+          "id": "thread",
+          "label": "The full conversation, delivery-confirmed",
+          "x": 56.39,
+          "y": 26.33,
+          "w": 42.91,
+          "h": 56.92
+        },
+        {
+          "id": "composer",
+          "label": "Reply with the numbers at hand",
+          "x": 56.39,
+          "y": 83.25,
+          "w": 42.91,
+          "h": 15.64
+        }
+      ]
+    },
+    "pipeline-deal": {
+      "file": "desktop/pipeline-deal.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "river",
+          "label": "Acquisition river",
+          "x": 21.47,
+          "y": 25.84,
+          "w": 74.71,
+          "h": 47.6
+        },
+        {
+          "id": "inspector",
+          "label": "Deal inspector: 1418 Larkspur Ln",
+          "x": 66.81,
+          "y": 11.11,
+          "w": 30.56,
+          "h": 10.08
+        },
+        {
+          "id": "next",
+          "label": "Next action, held for review",
+          "x": 68.06,
+          "y": 22.74,
+          "w": 28.06,
+          "h": 24.35
+        },
+        {
+          "id": "money",
+          "label": "Ask, value, engine offer",
+          "x": 68.06,
+          "y": 49.09,
+          "w": 28.06,
+          "h": 15.75
+        },
+        {
+          "id": "engine",
+          "label": "Engine tier, confidence, value range",
+          "x": 68.06,
+          "y": 66.84,
+          "w": 28.06,
+          "h": 15.82
+        },
+        {
+          "id": "actions",
+          "label": "Open the conversation or the full analysis",
+          "x": 66.81,
+          "y": 87,
+          "w": 30.56,
+          "h": 8.78
+        }
+      ]
+    },
+    "deal": {
+      "file": "desktop/deal.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "strip",
+          "label": "Owner, engine value, offer, ask, equity, comps",
+          "x": 18.33,
+          "y": 8,
+          "w": 80.97,
+          "h": 20.98
+        },
+        {
+          "id": "property",
+          "label": "Property and parcel",
+          "x": 19.86,
+          "y": 30.76,
+          "w": 18.75,
+          "h": 58.33
+        },
+        {
+          "id": "value",
+          "label": "Engine value and supported range",
+          "x": 41.11,
+          "y": 41.15,
+          "w": 55.14,
+          "h": 22.99
+        },
+        {
+          "id": "spectrum",
+          "label": "Valuation spectrum",
+          "x": 41.11,
+          "y": 66.37,
+          "w": 55.14,
+          "h": 20.72
+        },
+        {
+          "id": "offer-band",
+          "label": "Offer band against the seller ask",
+          "x": 41.11,
+          "y": 88.2,
+          "w": 55.14,
+          "h": 11.8
+        }
+      ]
+    },
+    "comps": {
+      "file": "desktop/comps.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "subject",
+          "label": "Subject property and engine value",
+          "x": 19.03,
+          "y": 9.11,
+          "w": 79.58,
+          "h": 19.41
+        },
+        {
+          "id": "map",
+          "label": "Comp map with distance rings",
+          "x": 19.03,
+          "y": 29.63,
+          "w": 49.44,
+          "h": 68.15
+        },
+        {
+          "id": "sets",
+          "label": "System set, your set, universe",
+          "x": 69.86,
+          "y": 35.97,
+          "w": 28.06,
+          "h": 11.31
+        },
+        {
+          "id": "comps",
+          "label": "Weighted valuation comps",
+          "x": 69.86,
+          "y": 60.02,
+          "w": 28.06,
+          "h": 39.98
+        },
+        {
+          "id": "legend",
+          "label": "Evidence legend",
+          "x": 19.86,
+          "y": 82.26,
+          "w": 19.41,
+          "h": 14.18
+        }
+      ]
+    },
+    "campaigns": {
+      "file": "desktop/campaigns.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "rail",
+          "label": "Every campaign, live",
+          "x": 18.33,
+          "y": 14.3,
+          "w": 20.28,
+          "h": 84.59
+        },
+        {
+          "id": "hero",
+          "label": "Campaign, schedule and next send",
+          "x": 39.72,
+          "y": 14.3,
+          "w": 59.31,
+          "h": 14.96
+        },
+        {
+          "id": "health",
+          "label": "Health: delivery, replies, opt-outs",
+          "x": 39.72,
+          "y": 41.5,
+          "w": 59.31,
+          "h": 12.82
+        },
+        {
+          "id": "funnel",
+          "label": "Audience to opportunity",
+          "x": 41.25,
+          "y": 58.09,
+          "w": 56.25,
+          "h": 9.18
+        },
+        {
+          "id": "gates",
+          "label": "Send gates checked before every text",
+          "x": 41.25,
+          "y": 69.05,
+          "w": 56.25,
+          "h": 10.95
+        }
+      ]
+    },
+    "analytics": {
+      "file": "desktop/analytics.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "controls",
+          "label": "Range, comparison, grain, metrics",
+          "x": 18.33,
+          "y": 8,
+          "w": 80.97,
+          "h": 13.19
+        },
+        {
+          "id": "hero",
+          "label": "Reply rate, daily, with confidence band",
+          "x": 19.72,
+          "y": 29.75,
+          "w": 50.1,
+          "h": 68.73
+        },
+        {
+          "id": "period",
+          "label": "This period against the last",
+          "x": 71.63,
+          "y": 36.87,
+          "w": 25.59,
+          "h": 38.06
+        },
+        {
+          "id": "signals",
+          "label": "What improved",
+          "x": 72.19,
+          "y": 76.49,
+          "w": 24.48,
+          "h": 12.39
+        }
+      ]
+    },
+    "workflow": {
+      "file": "desktop/workflow.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "status",
+          "label": "Automations live, executing, waiting",
+          "x": 18.33,
+          "y": 8,
+          "w": 80.97,
+          "h": 10.22
+        },
+        {
+          "id": "contact",
+          "label": "Contact check: policy and consent",
+          "x": 24.68,
+          "y": 45.78,
+          "w": 13.65,
+          "h": 5.2
+        },
+        {
+          "id": "held",
+          "label": "Held for approval",
+          "x": 39.09,
+          "y": 55.23,
+          "w": 13.87,
+          "h": 5.37
+        },
+        {
+          "id": "opt-out",
+          "label": "Opt-out and DNC applied",
+          "x": 53.61,
+          "y": 66.84,
+          "w": 13.87,
+          "h": 5.37
+        },
+        {
+          "id": "queue",
+          "label": "Guarded send queue",
+          "x": 68.23,
+          "y": 45.78,
+          "w": 28.06,
+          "h": 5.2
+        }
+      ]
+    },
+    "map": {
+      "file": "desktop/map.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "map",
+          "label": "Every property, colored by stage",
+          "x": 18.33,
+          "y": 8,
+          "w": 80.97,
+          "h": 92
+        },
+        {
+          "id": "radar",
+          "label": "Acquisition Radar: what is in view",
+          "x": 22.5,
+          "y": 13.56,
+          "w": 16.53,
+          "h": 3.56
+        },
+        {
+          "id": "card",
+          "label": "Property card: 1418 Larkspur Ln",
+          "x": 71.25,
+          "y": 30.22,
+          "w": 26.11,
+          "h": 14.42
+        },
+        {
+          "id": "tiles",
+          "label": "Value, equity, liens, contactability",
+          "x": 71.25,
+          "y": 60.65,
+          "w": 26.11,
+          "h": 19.85
+        },
+        {
+          "id": "next",
+          "label": "Next move",
+          "x": 71.25,
+          "y": 82.05,
+          "w": 26.11,
+          "h": 6.49
+        }
+      ]
+    },
+    "calendar": {
+      "file": "desktop/calendar.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "today",
+          "label": "Today at a glance",
+          "x": 19.44,
+          "y": 9.33,
+          "w": 78.75,
+          "h": 14.51
+        },
+        {
+          "id": "windows",
+          "label": "Campaign send windows",
+          "x": 19.44,
+          "y": 37.62,
+          "w": 53.33,
+          "h": 14.67
+        },
+        {
+          "id": "lanes",
+          "label": "Sellers, workflows, deals, closings on one clock",
+          "x": 19.44,
+          "y": 37.62,
+          "w": 53.33,
+          "h": 37.78
+        },
+        {
+          "id": "load",
+          "label": "Load through the day",
+          "x": 19.44,
+          "y": 76.07,
+          "w": 53.33,
+          "h": 9.67
+        },
+        {
+          "id": "brief",
+          "label": "Today brief and what is next",
+          "x": 74.86,
+          "y": 32.07,
+          "w": 23.33,
+          "h": 65.05
+        }
+      ]
+    },
+    "closing": {
+      "file": "desktop/closing.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": "1440x900 @2x",
+      "regions": [
+        {
+          "id": "portfolio",
+          "label": "Every closing, by urgency",
+          "x": 19.72,
+          "y": 21.11,
+          "w": 24.17,
+          "h": 76
+        },
+        {
+          "id": "next",
+          "label": "Next closing and who has the ball",
+          "x": 46.25,
+          "y": 23.33,
+          "w": 50.28,
+          "h": 19.97
+        },
+        {
+          "id": "attention",
+          "label": "Due soon and decisions",
+          "x": 46.25,
+          "y": 45.08,
+          "w": 50.28,
+          "h": 27.76
+        },
+        {
+          "id": "system",
+          "label": "Handled by automation",
+          "x": 46.25,
+          "y": 74.63,
+          "w": 50.28,
+          "h": 12.61
+        },
+        {
+          "id": "history",
+          "label": "Recently closed",
+          "x": 46.25,
+          "y": 89.01,
+          "w": 50.28,
+          "h": 10.99
+        }
+      ]
+    }
+  },
+  "mobile": {
+    "home": {
+      "file": "mobile/home.png",
+      "width": 1179,
+      "height": 1977,
+      "viewport": "iPhone 15 Pro 393x659 @3x",
+      "regions": [
+        {
+          "id": "island",
+          "label": "Command island",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 8.35
+        },
+        {
+          "id": "hello",
+          "label": "Greeting and system status",
+          "x": 4.07,
+          "y": 8.65,
+          "w": 91.86,
+          "h": 41.78
+        },
+        {
+          "id": "sent",
+          "label": "Sent today",
+          "x": 11.83,
+          "y": 55.9,
+          "w": 76.34,
+          "h": 44.1
+        },
+        {
+          "id": "automation",
+          "label": "Automation",
+          "x": 4.07,
+          "y": 53.17,
+          "w": 91.86,
+          "h": 46.83
+        }
+      ]
+    },
+    "inbox": {
+      "file": "mobile/inbox.png",
+      "width": 1179,
+      "height": 1977,
+      "viewport": "iPhone 15 Pro 393x659 @3x",
+      "regions": [
+        {
+          "id": "context",
+          "label": "Seller, property, value",
+          "x": 0,
+          "y": 8.04,
+          "w": 100,
+          "h": 20.18
+        },
+        {
+          "id": "thread",
+          "label": "Conversation",
+          "x": 0,
+          "y": 35.66,
+          "w": 100,
+          "h": 40.25
+        },
+        {
+          "id": "owner",
+          "label": "Verified owner",
+          "x": 0,
+          "y": 75.91,
+          "w": 100,
+          "h": 11.34
+        },
+        {
+          "id": "composer",
+          "label": "Reply",
+          "x": 0,
+          "y": 87.25,
+          "w": 100,
+          "h": 9.41
+        }
+      ]
+    },
+    "pipeline": {
+      "file": "mobile/pipeline.png",
+      "width": 1179,
+      "height": 1977,
+      "viewport": "iPhone 15 Pro 393x659 @3x",
+      "regions": [
+        {
+          "id": "hero",
+          "label": "34 live deals",
+          "x": 0,
+          "y": 0,
+          "w": 100,
+          "h": 47.6
+        },
+        {
+          "id": "pills",
+          "label": "Moved, exceptions, stalled, dormant",
+          "x": 4.07,
+          "y": 28.86,
+          "w": 91.86,
+          "h": 10.51
+        },
+        {
+          "id": "flow",
+          "label": "Deals by stage",
+          "x": 3.05,
+          "y": 49.72,
+          "w": 93.89,
+          "h": 30.42
+        },
+        {
+          "id": "whose-move",
+          "label": "Whose move",
+          "x": 3.05,
+          "y": 81.97,
+          "w": 93.89,
+          "h": 18.03
+        }
+      ]
+    },
+    "deal": {
+      "file": "mobile/deal.png",
+      "width": 1179,
+      "height": 1977,
+      "viewport": "iPhone 15 Pro 393x659 @3x",
+      "regions": [
+        {
+          "id": "header",
+          "label": "Seller and actions",
+          "x": 3.05,
+          "y": 9.86,
+          "w": 93.89,
+          "h": 21.83
+        },
+        {
+          "id": "property",
+          "label": "Parcel and property",
+          "x": 7.12,
+          "y": 34.12,
+          "w": 85.75,
+          "h": 40.67
+        },
+        {
+          "id": "value",
+          "label": "Engine value and supported range",
+          "x": 9.16,
+          "y": 74.73,
+          "w": 81.68,
+          "h": 25.27
+        },
+        {
+          "id": "tiles",
+          "label": "Offer, ask, equity, confidence",
+          "x": 12.98,
+          "y": 93.88,
+          "w": 74.05,
+          "h": 6.12
+        }
+      ]
+    },
+    "map": {
+      "file": "mobile/map.png",
+      "width": 1179,
+      "height": 1977,
+      "viewport": "iPhone 15 Pro 393x659 @3x",
+      "regions": [
+        {
+          "id": "map",
+          "label": "Every property, colored by stage",
+          "x": 0,
+          "y": 8.04,
+          "w": 100,
+          "h": 91.96
+        },
+        {
+          "id": "radar",
+          "label": "Acquisition Radar and local time",
+          "x": 2.54,
+          "y": 17.45,
+          "w": 79.13,
+          "h": 16.73
+        },
+        {
+          "id": "legend",
+          "label": "Stage legend",
+          "x": 2.54,
+          "y": 75.11,
+          "w": 76.34,
+          "h": 12.9
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
-import type { ModuleKey } from '../demos/types';
+import type { ModuleKey } from './modules';
 
 export interface Solution {
-  slug: string; name: string; seoTitle: string; description: string; h1: string; lead: string; demo: ModuleKey;
+  slug: string; name: string; seoTitle: string; description: string; h1: string; lead: string; view: ModuleKey;
   pains: string[];
   workflow: { step: string; d: string; href: string }[];
   fit: string[];
@@ -9,7 +9,7 @@ export interface Solution {
 
 export const SOLUTIONS: Solution[] = [
   {
-    slug: 'wholesalers', name: 'Wholesalers', demo: 'pipeline',
+    slug: 'wholesalers', name: 'Wholesalers', view: 'pipeline',
     seoTitle: 'Wholesaling CRM and acquisition platform',
     description: 'LeadCommand runs the full wholesaling cycle — seller outreach, reply triage, offer math, contracts, and buyer matching — in one acquisition operating system.',
     h1: 'The whole assignment cycle, in one system.',
@@ -28,7 +28,7 @@ export const SOLUTIONS: Solution[] = [
     fit: ['Direct-to-seller SMS outreach', 'One to a few markets', 'Assignment and double-close exits'],
   },
   {
-    slug: 'acquisition-teams', name: 'Acquisition teams', demo: 'command',
+    slug: 'acquisition-teams', name: 'Acquisition teams', view: 'command',
     seoTitle: 'Acquisition team CRM for real estate investment companies',
     description: 'Shared inboxes, a single acquisition pipeline, focus lists, and analytics for real estate acquisition teams and investment companies.',
     h1: 'One operating picture for the whole acquisition team.',
@@ -47,7 +47,7 @@ export const SOLUTIONS: Solution[] = [
     fit: ['Two to fifteen acquisition operators', 'Multiple markets', 'Managers who need real reporting'],
   },
   {
-    slug: 'high-volume-operators', name: 'High-volume operators', demo: 'campaigns',
+    slug: 'high-volume-operators', name: 'High-volume operators', view: 'campaigns',
     seoTitle: 'High-volume real estate SMS outreach with compliance guardrails',
     description: 'Multi-market sender routing with health gating, eligibility waterfalls before every launch, and compliance enforced at send time for high-volume acquisition operators.',
     h1: 'Volume without losing control.',

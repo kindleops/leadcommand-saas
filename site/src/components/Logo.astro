@@ -1,18 +1,20 @@
 ---
-/** Provisional LeadCommand mark — a reticle (corner brackets) locked on a single node.
-    Proposal pending founder review; see docs/brand/identity-proposal.md. */
+/** LeadCommand mark: the product's own L-mark (the same mark the app's sidebar uses), with the signal node. */
 interface Props { tone?: 'ink' | 'paper'; size?: number; wordmark?: boolean; class?: string }
-const { tone = 'ink', size = 22, wordmark = true, class: cls } = Astro.props;
-const stroke = tone === 'ink' ? 'var(--ink)' : 'var(--inst-text)';
+const { size = 24, wordmark = true, class: cls } = Astro.props;
 ---
-<span class:list={['logo', cls]} style={`--logo-color:${stroke}`}>
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M2 8V2h6M16 2h6v6M22 16v6h-6M8 22H2v-6" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
-    <rect x="9" y="9" width="6" height="6" fill="var(--signal)" />
-  </svg>
+<span class:list={['logo', cls]}>
+  <span class="logo__tile" style={`--sz:${size + 8}px`}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7 5.5v11.5h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M11 9.2a6.3 6.3 0 0 1 5.9 5.9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <circle cx="17.2" cy="6.8" r="1.5" fill="var(--signal)" />
+    </svg>
+  </span>
   {wordmark && <span class="logo__word">LeadCommand</span>}
 </span>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--logo-color); }
-  .logo__word { font-weight: 620; font-size: 1.06rem; letter-spacing: -0.03em; line-height: 1; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+  .logo__tile { width: var(--sz); height: var(--sz); display: grid; place-items: center; border-radius: 9px; background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03)); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1) inset, 0 6px 18px -8px rgb(56 189 248 / 0.45); }
+  .logo__word { font-weight: 620; font-size: 1.08rem; letter-spacing: -0.03em; line-height: 1; }
 </style>

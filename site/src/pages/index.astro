@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroCommand from '../demos/HeroCommand';
-import ProductDemo from '../demos/ProductDemo';
-import AutomationDemo from '../demos/AutomationDemo';
-import RecordDiagram from '../components/RecordDiagram.astro';
-import Lifecycle from '../components/Lifecycle.astro';
+import ProductShot from '../components/product/ProductShot.astro';
+import PhoneShot from '../components/product/PhoneShot.astro';
+import ShotCrop from '../components/product/ShotCrop.astro';
+import Film from '../components/product/Film.astro';
+import StoryScroll from '../components/product/StoryScroll.astro';
 import { CTA, SITE, SOLUTIONS_NAV } from '../config/site';
-import { VERTICALS, STATUS_META } from '../verticals';
+import { VERTICALS } from '../verticals';
 import { PLANS, PRICING_STATUS, FOUNDING } from '../config/plans';
 
 const ld = {
@@ -19,311 +19,448 @@ const ld = {
   url: SITE.url,
 };
 
-const fragments = [
-  ['Where the conversation lives', 'A texting tool, disconnected from the record', 'The inbox, beside the contact, the record, and the deal'],
-  ['What the lead actually said', 'Read and interpreted by hand', 'Classified on arrival: interest, price, condition, opt-out'],
-  ['Which number may be texted', 'Checked manually, if at all', 'Enforced at the moment of sending, every time'],
-  ['What stage the deal is in', 'A spreadsheet column someone forgot to update', 'One lifecycle, shared by every view'],
-  ['Who to call next', 'Whoever replied most recently', 'A prioritized focus list and smart inboxes'],
-  ['Whether the campaign is working', 'An export, a pivot table, a guess', 'Reply, positive, and opt-out rates by template and number'],
+const modules = ['Inbox', 'Deal Intelligence', 'Comp Intelligence', 'Pipeline', 'Map', 'Campaign Command', 'Workflow Studio', 'Buyer Match', 'Entity Graph', 'Calendar', 'Closing Desk', 'Analytics'];
+
+const inboxSteps = [
+  { focus: 'queue', kicker: 'Triage', title: 'The sellers who need you, first.', body: 'Every reply is read on arrival and sorted by intent: a price named, a question asked, a call requested. Priority rises to the top. Wrong numbers and opt-outs never reach you.', max: 1.9 },
+  { focus: 'context', kicker: 'Context', title: 'The whole deal in one line.', body: 'Seller, property, value, equity and stage sit above every conversation, so no one ever replies without the numbers in front of them.', max: 2.1 },
+  { focus: 'thread', kicker: 'Conversation', title: 'Every message, delivery-confirmed.', body: 'The full history on one thread, tied to the property and the owner, with a delivery receipt on everything that leaves.', max: 1.9 },
+  { focus: 'composer', kicker: 'Reply', title: 'Answer in seconds. Commit with care.', body: 'Write it yourself or start from a drafted reply. Anything that commits you to a price waits for a person to approve it.', max: 2.1 },
+];
+
+const dealSteps = [
+  { focus: 'strip', kicker: 'At a glance', title: 'The six numbers that decide a deal.', body: 'Owner, engine value, offer, seller ask, equity and comps, each labelled for where it came from: on record, seller said, or modeled.', max: 1.5 },
+  { focus: 'value', kicker: 'Valuation', title: '$268,000, and exactly why.', body: 'A weighted value from qualified comparable sales, with the supported range and a confidence score you can open and check line by line.', max: 1.8 },
+  { focus: 'spectrum', kicker: 'Spectrum', title: 'Every number on one scale.', body: 'Engine offer, seller ask, buyer ceiling, AVM and after-repair value on a single line, so the gap between them is obvious at a glance.', max: 1.8 },
+  { focus: 'offer-band', kicker: 'Offer band', title: 'Know how far you can go.', body: 'The authorized range shows where you keep your margin, where you clear your minimum, and where the seller’s ask actually sits.', max: 1.8 },
+];
+
+const guardrails = [
+  { t: 'Opt-outs are final', d: 'STOP and plain-language opt-outs are detected, pending messages are cancelled, and the number is suppressed across every campaign.' },
+  { t: 'Quiet hours, fail-closed', d: 'Texts send only between 8 AM and 9 PM in the recipient’s local time. If a time zone can’t be resolved, the message waits.' },
+  { t: 'Checked at the last moment', d: 'Suppression, wrong-number, duplicate and quiet-hour checks run again immediately before each message leaves the queue.' },
+  { t: 'Commitments stay human', d: 'LeadCommand prepares offers and deal math. A person approves before any offer or commitment is sent.' },
 ];
 
 const available = VERTICALS.filter((v) => v.status === 'available');
-const preview = VERTICALS.filter((v) => v.status === 'preview');
-const planned = VERTICALS.filter((v) => v.status === 'planned');
-
-const trust = [
-  { t: 'Opt-outs are final', d: 'STOP and plain-language opt-outs are detected, pending messages are cancelled, and the number is suppressed across every campaign.' },
-  { t: 'Quiet hours, fail-closed', d: 'Messages only send between 8 AM and 9 PM in the recipient’s local time (for real estate, the property’s). If a time zone can’t be resolved, the message waits.' },
-  { t: 'Checked at the last moment', d: 'Suppression, wrong-number, duplicate, and quiet-hour checks run again immediately before each message leaves the queue.' },
-  { t: 'Commitments stay human', d: 'LeadCommand prepares offers and deal math. A person always approves before an offer or other commitment is sent.' },
-];
+const early = VERTICALS.filter((v) => v.status === 'preview');
+const roadmap = VERTICALS.filter((v) => v.status === 'planned');
 const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
 ---
 <Base title="LeadCommand" jsonLd={ld}>
-  <!-- 00 HERO -->
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="label"><span class="idx">●</span>Intelligent CRM and revenue operations</p>
-        <h1 class="display">Command every lead.</h1>
-        <p class="lead">Contacts, conversations, campaigns, pipelines, and automation in one command center, from first contact to closed deal, with compliance enforced on every send. In production for real estate acquisitions today, and opening to more industries in stages.</p>
-        <div class="row hero__cta">
-          <a class="btn btn--primary" href={CTA.primary.href} data-track="cta_hero_access">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--secondary" href="#product" data-track="cta_hero_explore">Explore the product</a>
-        </div>
-        <dl class="hero__facts">
-          <div><dt class="mono">1</dt><dd>record behind every view</dd></div>
-          <div><dt class="mono">8a–9p</dt><dd>local send window, fail-closed</dd></div>
-          <div><dt class="mono">4</dt><dd>industry setups to explore below</dd></div>
-        </dl>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__sky" aria-hidden="true"></div>
+    <div class="wrap hero__copy">
+      <a class="hero__pill" href={CTA.primary.href} data-track="cta_hero_pill">
+        <span class="dot dot--live" aria-hidden="true"></span>
+        <span>Founding access is open</span>
+        <span class="hero__pill-go" aria-hidden="true">→</span>
+      </a>
+      <h1 class="hero__h" id="hero-h">
+        <span class="ln"><span>Command</span></span>
+        <span class="ln"><span class="grad-text">every lead.</span></span>
+      </h1>
+      <p class="hero__lead">The command center for teams that run on leads. Conversations, campaigns, pipeline, valuation and automation in one system that does the work and brings you only the decisions. Running real estate acquisitions in production today.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href={CTA.primary.href} data-track="cta_hero_access">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--lg" href="#film" data-track="cta_hero_film">
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg>
+          Watch it work
+        </a>
       </div>
-      <div class="hero__visual">
-        <HeroCommand client:idle />
+    </div>
+    <div class="wrap hero__stage">
+      <div class="hero__beam" aria-hidden="true"></div>
+      <div class="hero__tilt">
+        <ProductShot name="desktop/home" priority sizes="(min-width: 1376px) 1280px, 94vw" />
       </div>
     </div>
   </section>
 
-  <!-- 01 INTERACTIVE PRODUCT -->
-  <section class="section band-inst product" id="product" aria-labelledby="product-h">
-    <div class="wrap">
-      <div class="sh sh--split">
-        <div class="stack-3">
-          <p class="label"><span class="idx">01</span>Operate it</p>
-          <h2 class="h2" id="product-h">Don’t read about it. Run it.</h2>
-        </div>
-        <p class="lead">A sandbox workspace with fictional data. Reply to a lead, move a deal, build a campaign, filter the map, then switch industries to see the pipeline, records, and rules change. Everything happens in your browser. Nothing is sent.</p>
-      </div>
-      <ProductDemo client:idle initial="command" switcher />
-      <p class="product__hint mono">Tip: press ⌘K inside the workspace · Arrow keys switch modules</p>
-    </div>
-  </section>
-
-  <!-- 02 FRAGMENTATION -->
-  <section class="section" aria-labelledby="frag-h">
-    <div class="wrap">
-      <div class="sh sh--split">
-        <div class="stack-3">
-          <p class="label"><span class="idx">02</span>The problem</p>
-          <h2 class="h2" id="frag-h">Most lead-driven teams run on a stack of tools that don’t talk.</h2>
-        </div>
-        <p class="lead">A texting tool, a CRM, a spreadsheet, a data source, a map, and someone’s memory. Every handoff between them is where leads go cold and mistakes get made.</p>
-      </div>
-      <div class="frag" role="table" aria-label="Fragmented stack compared with LeadCommand">
-        <div class="frag__row frag__row--head" role="row">
-          <span role="columnheader" class="label">The question</span>
-          <span role="columnheader" class="label">Fragmented stack</span>
-          <span role="columnheader" class="label"><span class="idx">■</span>In LeadCommand</span>
-        </div>
-        {fragments.map(([q, a, b]) => (
-          <div class="frag__row" role="row">
-            <span role="cell" class="frag__q">{q}</span>
-            <span role="cell" class="frag__a">{a}</span>
-            <span role="cell" class="frag__b">{b}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 ONE RECORD -->
-  <section class="section" aria-labelledby="rec-h">
-    <div class="wrap rec">
-      <div class="rec__copy stack-4">
-        <p class="label"><span class="idx">03</span>One connected record</p>
-        <h2 class="h2" id="rec-h">Record, contact, phone, conversation, deal. Connected.</h2>
-        <p class="lead">LeadCommand models your business as a graph, not a contact list. In real estate, a property knows its owners and an owner knows every phone and conversation. Every view (inbox, pipeline, map, analytics) reads the same record.</p>
-        <ul class="ticks">
-          <li>Search and move across records, people, phones, organizations, markets, and ZIP codes.</li>
-          <li>A wrong number doesn’t end the opportunity — LeadCommand moves to the next eligible contact.</li>
-          <li>Every phone carries a contactability state that blocks sending when it should.</li>
+  <!-- MODULE STRIP -->
+  <div class="strip" aria-label="Modules in LeadCommand">
+    <div class="strip__track">
+      {[0, 1].map((k) => (
+        <ul class="strip__list" aria-hidden={k === 1 ? 'true' : undefined}>
+          {modules.map((m) => <li>{m}</li>)}
         </ul>
-        <a class="link-arrow" href="/platform">See how the platform connects <span aria-hidden="true">→</span></a>
-      </div>
-      <RecordDiagram />
+      ))}
+    </div>
+  </div>
+
+  <!-- FILM -->
+  <section class="section film-sec" aria-labelledby="film-h">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <p class="eyebrow">The product</p>
+        <h2 class="h2" id="film-h">Watch it work.</h2>
+        <p class="lead">Recorded in LeadCommand itself. A seller names a price, the deal moves, the property is found on the map, and the offer is priced, all in under forty seconds.</p>
+      </header>
+      <div data-reveal><Film id="film" /></div>
     </div>
   </section>
 
-  <!-- 04 LIFECYCLE -->
-  <section class="section band-inst" aria-labelledby="life-h">
+  <!-- INBOX STORY -->
+  <section class="section" aria-labelledby="inbox-h">
     <div class="wrap">
-      <div class="sh sh--split">
-        <div class="stack-3">
-          <p class="label"><span class="idx">04</span>From first contact to closed deal</p>
-          <h2 class="h2" id="life-h">One lifecycle, no gaps.</h2>
-        </div>
-        <p class="lead">The same stage model drives the inbox, the pipeline, the map, and analytics, so every reply, offer, and closing lands in exactly one place. Shown here: the ten-stage real estate lifecycle that runs in production. Other industries define their own stages.</p>
-      </div>
-      <Lifecycle />
+      <header class="head head--left" data-reveal>
+        <p class="eyebrow">Inbox</p>
+        <h2 class="h2" id="inbox-h">Every reply, already understood.</h2>
+      </header>
+      <StoryScroll name="desktop/inbox" steps={inboxSteps} />
     </div>
   </section>
 
-  <!-- 05 AUTOMATION -->
-  <section class="section" aria-labelledby="auto-h">
+  <!-- DEAL STORY -->
+  <section class="section" aria-labelledby="deal-h">
     <div class="wrap">
-      <div class="auto">
-        <div class="stack-4 auto__copy">
-          <p class="label"><span class="idx">05</span>Automation with judgment</p>
-          <h2 class="h2" id="auto-h">Automate the repetitive. Keep judgment where it belongs.</h2>
-          <p class="lead">Every inbound reply is classified, checked against your guardrails, and turned into the right next step. Deterministic and explainable — you can see why every decision was made.</p>
-          <p class="body-2">Pick an event to see what LeadCommand does with it.</p>
-        </div>
-        <div class="auto__demo"><AutomationDemo client:visible /></div>
-      </div>
+      <header class="head head--right" data-reveal>
+        <p class="eyebrow">Deal Intelligence</p>
+        <h2 class="h2" id="deal-h">An offer you can defend.</h2>
+      </header>
+      <StoryScroll name="desktop/deal" steps={dealSteps} flip />
     </div>
   </section>
 
-  <!-- 06 TRUST -->
-  <section class="section" aria-labelledby="trust-h">
+  <!-- PIPELINE -->
+  <section class="section pipe" aria-labelledby="pipe-h">
     <div class="wrap">
-      <div class="sh sh--split">
-        <div class="stack-3">
-          <p class="label"><span class="idx">06</span>Compliance by construction</p>
-          <h2 class="h2" id="trust-h">Guardrails that run on every message, not just in the policy.</h2>
-        </div>
-        <p class="lead">Outreach at volume only works if the rules are enforced by the system. LeadCommand enforces them in the send path itself.</p>
-      </div>
-      <div class="cols4">
-        {trust.map((x, i) => (
-          <div class="col4">
-            <span class="mono col4__n">0{i + 1}</span>
-            <h3 class="h3">{x.t}</h3>
-            <p class="body-2">{x.d}</p>
-          </div>
-        ))}
-      </div>
-      <p class="trust__links"><a class="link-arrow" href="/compliance">Communications compliance <span aria-hidden="true">→</span></a> <a class="link-arrow" href="/security">Security <span aria-hidden="true">→</span></a></p>
+      <header class="head" data-reveal>
+        <p class="eyebrow">Pipeline</p>
+        <h2 class="h2" id="pipe-h">Every deal. One river.</h2>
+        <p class="lead">Ten stages from ownership check to closed. See what moved today, what is stuck, and who holds the next move: you, the seller, or automation.</p>
+      </header>
     </div>
-  </section>
-
-  <!-- 07 INDUSTRIES -->
-  <section class="section" aria-labelledby="who-h">
+    <div class="pipe__wide" data-reveal>
+      <ProductShot name="desktop/pipeline-deal" sizes="(min-width: 1560px) 1480px, 96vw" />
+    </div>
     <div class="wrap">
-      <div class="sh sh--split">
-        <div class="stack-3">
-          <p class="label"><span class="idx">07</span>Industries</p>
-          <h2 class="h2" id="who-h">Built for any team that runs on leads. Proven first in real estate.</h2>
-        </div>
-        <p class="lead">One platform with a configuration per industry: its own vocabulary, pipeline, records, automations, and reports. We call an industry available only once it runs in production.</p>
-      </div>
-      <ul class="who">
-        {available.map((v) => (
-          <li>
-            <a href={`/industries/${v.id}`} class="who__row">
-              <span class="who__name"><span class="h3">{v.name}</span><span class="st st--available">{STATUS_META[v.status].short}</span></span>
-              <span class="body-2">{v.summary}</span>
-              <span class="who__go" aria-hidden="true">→</span>
-            </a>
-            <ul class="who__subs">{SOLUTIONS_NAV.map((l) => <li><a class="link-arrow" href={l.href}>{l.label} <span aria-hidden="true">→</span></a></li>)}</ul>
-          </li>
-        ))}
-        {preview.map((v) => (
-          <li>
-            <a href={`/industries/${v.id}`} class="who__row">
-              <span class="who__name"><span class="h3">{v.name}</span><span class="st">{STATUS_META[v.status].short}</span></span>
-              <span class="body-2">{v.summary}</span>
-              <span class="who__go" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-        <li>
-          <a href="/industries" class="who__row">
-            <span class="who__name"><span class="h3">Planned</span><span class="st">{planned.length} industries</span></span>
-            <span class="body-2">{planned.map((v) => v.name).join(', ')}, and Enterprise configurations.</span>
-            <span class="who__go" aria-hidden="true">→</span>
-          </a>
-        </li>
+      <ul class="facts" data-reveal>
+        <li><b>Whose move</b><span>Every live deal is held by someone: you, the seller, an outside party, or automation. Nothing sits unowned.</span></li>
+        <li><b>Exceptions, not noise</b><span>Stalled deals, failed sends and blocked actions surface on their own. Everything else keeps moving.</span></li>
+        <li><b>Inspect without leaving</b><span>Open any deal in place: next action, the money, the engine’s offer, and the conversation one click away.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- 08 ACCESS & PRICING -->
-  <section class="section access" aria-labelledby="access-h">
-    <div class="wrap access__grid">
-      <div class="stack-4">
-        <p class="label"><span class="idx">08</span>Founding access</p>
-        <h2 class="h2" id="access-h">Join the first {FOUNDING.seats} teams on LeadCommand.</h2>
-        <p class="lead">We’re onboarding a limited group of real estate acquisition teams personally: migration, configuration, and a direct line to the people building the product. In another industry? <a href="/access?industry=other">Join early access</a> and help shape your configuration.</p>
-        <ul class="ticks">{FOUNDING.includes.map((i) => <li>{i}</li>)}</ul>
-        <div class="row">
-          <a class="btn btn--primary" href={CTA.primary.href} data-track="cta_access_section">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--secondary" href={CTA.demo.href} data-track="cta_demo_section">{CTA.demo.label}</a>
-        </div>
+  <!-- PLATFORM BENTO -->
+  <section class="section" aria-labelledby="plat-h">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <p class="eyebrow">The platform</p>
+        <h2 class="h2" id="plat-h">Everything an acquisition team runs on.</h2>
+        <p class="lead">One record behind every screen. The property knows its owners, the owner knows every phone and conversation, and every view reads the same truth.</p>
+      </header>
+      <div class="bento">
+        <a class="card card--6" href="/product/campaigns" data-reveal>
+          <div class="card__copy"><p class="card__k mono">Campaign Command</p><h3 class="card__t">Campaigns that police themselves.</h3><p class="card__d">Eligibility, consent, quiet hours and sender health are checked before every text. You see the funnel from audience to opportunity, live.</p></div>
+          <ShotCrop name="desktop/campaigns" rect={{ x: 39.5, y: 13.5, w: 60, h: 68, label: 'A live campaign with health, funnel and send gates' }} aspect={1.9} max={1.6} />
+        </a>
+        <a class="card card--3" href="/product/property-intelligence" data-reveal style="--d:80ms">
+          <div class="card__copy"><p class="card__k mono">Map</p><h3 class="card__t">The market, colored by stage.</h3></div>
+          <ShotCrop name="desktop/map" rect={{ x: 30, y: 8, w: 68, h: 60, label: 'Properties on the map with the property card' }} aspect={1.25} max={1.6} />
+        </a>
+        <a class="card card--3" href="/product/property-intelligence" data-reveal style="--d:140ms">
+          <div class="card__copy"><p class="card__k mono">Comp Intelligence</p><h3 class="card__t">Comps with receipts.</h3></div>
+          <ShotCrop name="desktop/comps" focus="comps" aspect={1.25} max={1.9} />
+        </a>
+        <a class="card card--4" href="/product/analytics" data-reveal>
+          <div class="card__copy"><p class="card__k mono">Analytics</p><h3 class="card__t">Performance you can trust.</h3><p class="card__d">Reply rates with confidence bands, compared period over period, down to the template and the sending number.</p></div>
+          <ShotCrop name="desktop/analytics" rect={{ x: 19, y: 28, w: 80, h: 62, label: 'Reply rate with confidence band against the previous period' }} aspect={1.7} max={1.6} />
+        </a>
+        <a class="card card--2" href="/product/command-center" data-reveal style="--d:80ms">
+          <div class="card__copy"><p class="card__k mono">Closing Desk</p><h3 class="card__t">Close without chasing.</h3></div>
+          <ShotCrop name="desktop/closing" focus="next" aspect={0.95} max={2.2} />
+        </a>
+        <a class="card card--6 card--row" href="/product/automation" data-reveal>
+          <div class="card__copy"><p class="card__k mono">Calendar</p><h3 class="card__t">One clock for the whole operation.</h3><p class="card__d">Campaign send windows, seller callbacks, workflow runs, deal deadlines and closings on a single timeline, with what needs you next.</p></div>
+          <ShotCrop name="desktop/calendar" rect={{ x: 19, y: 9, w: 80, h: 70, label: 'Calendar lanes and today brief' }} aspect={2} max={1.5} />
+        </a>
       </div>
-      <div class="plans-mini" aria-label="Plans overview">
-        {PLANS.map((p) => (
-          <a href="/pricing" class:list={['pm', { 'pm--hl': p.highlight }]}>
-            <span class="pm__name">{p.name}</span>
-            <span class="pm__tag body-2">{p.tagline}</span>
-            <span class="pm__price">{p.monthly ? <>{p.fromPrefix && <small>from </small>}{fmt(p.monthly)}<small>/mo</small></> : 'Custom'}</span>
+    </div>
+  </section>
+
+  <!-- GUARDRAILS -->
+  <section class="section guard" aria-labelledby="guard-h">
+    <div class="wrap guard__grid">
+      <div class="guard__copy">
+        <header class="head head--left" data-reveal>
+          <p class="eyebrow">Compliance by construction</p>
+          <h2 class="h2" id="guard-h">Guardrails in the send path, not in a policy.</h2>
+          <p class="lead">Outreach at volume only works when the rules are enforced by the system. In LeadCommand they run on every message, every time.</p>
+        </header>
+        <ol class="rails">
+          {guardrails.map((g, i) => (
+            <li data-reveal style={`--d:${i * 70}ms`}><span class="mono rails__n">0{i + 1}</span><div><h3>{g.t}</h3><p>{g.d}</p></div></li>
+          ))}
+        </ol>
+        <p class="guard__links"><a class="link-arrow" href="/compliance">Communications compliance <span aria-hidden="true">→</span></a><a class="link-arrow" href="/security">Security <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="guard__visual" data-reveal>
+        <ShotCrop name="desktop/campaigns" rect={{ x: 39.6, y: 40.8, w: 59.6, h: 39.6, label: 'Campaign health, the audience funnel, and the send gates checked before every text' }} aspect={1.45} max={1.7} class="guard__crop" />
+        <p class="guard__cap mono">Campaign Command · eleven gates checked before every text</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE -->
+  <section class="section mobile" aria-labelledby="mob-h">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <p class="eyebrow">iPhone and Android</p>
+        <h2 class="h2" id="mob-h">The command center, in your pocket.</h2>
+        <p class="lead">Reply to a seller, check the numbers and move the deal from anywhere. Designed for the phone, not shrunk onto it.</p>
+      </header>
+      <div class="phones">
+        <PhoneShot name="mobile/inbox" class="phones__a" />
+        <PhoneShot name="mobile/deal" class="phones__b" />
+        <PhoneShot name="mobile/pipeline" class="phones__c" />
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section ind" aria-labelledby="ind-h">
+    <div class="wrap">
+      <header class="head head--left" data-reveal>
+        <p class="eyebrow">Industries</p>
+        <h2 class="h2" id="ind-h">Proven in real estate. Built for every team that runs on leads.</h2>
+        <p class="lead">One platform with a configuration per industry: its own vocabulary, pipeline, records, automations and reports. An industry is listed as available only once it runs in production.</p>
+      </header>
+      <div class="ind__grid">
+        {available.map((v) => (
+          <a class="ind__main" href={`/industries/${v.id}`} data-reveal>
+            <span class="ind__st ind__st--ok mono"><span class="dot" aria-hidden="true"></span>Available now</span>
+            <span class="ind__name">{v.name}</span>
+            <span class="ind__sum">{v.summary}</span>
+            <span class="ind__subs">{SOLUTIONS_NAV.map((l) => <span>{l.label}</span>)}</span>
+            <span class="ind__go" aria-hidden="true">→</span>
           </a>
         ))}
-        <p class="mono pm__note">{PRICING_STATUS === 'proposed' ? 'Proposed pricing · ' : ''}<a href="/pricing">Compare plans →</a></p>
+        <div class="ind__side" data-reveal style="--d:90ms">
+          <div class="ind__group">
+            <p class="ind__st mono">Early access</p>
+            <ul>{early.map((v) => <li><a href={`/industries/${v.id}`}>{v.name}<span aria-hidden="true">→</span></a></li>)}</ul>
+          </div>
+          <div class="ind__group">
+            <p class="ind__st mono">On the roadmap</p>
+            <p class="ind__road">{roadmap.map((v) => v.name).join(' · ')}</p>
+            <a class="link-arrow" href="/industries">All industries <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESS -->
+  <section class="section access" aria-labelledby="access-h">
+    <div class="wrap access__grid">
+      <div class="access__copy" data-reveal>
+        <p class="eyebrow">Founding access</p>
+        <h2 class="h2" id="access-h">Join the first {FOUNDING.seats} teams on LeadCommand.</h2>
+        <p class="lead">We onboard a limited group of real estate acquisition teams personally: migration, configuration, and a direct line to the people building the product. In another industry? <a href="/access?industry=other">Join early access</a>.</p>
+        <ul class="ticks">{FOUNDING.includes.map((i) => <li>{i}</li>)}</ul>
+        <div class="row">
+          <a class="btn btn--primary btn--lg" href={CTA.primary.href} data-track="cta_access_section">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--secondary btn--lg" href={CTA.demo.href} data-track="cta_demo_section">{CTA.demo.label}</a>
+        </div>
+      </div>
+      <div class="plans" aria-label="Plans overview" data-reveal style="--d:90ms">
+        {PLANS.map((p) => (
+          <a href="/pricing" class:list={['plan', { 'plan--hl': p.highlight }]}>
+            <span class="plan__name">{p.name}{p.highlight && <span class="plan__tag mono">Most teams</span>}</span>
+            <span class="plan__line">{p.tagline}</span>
+            <span class="plan__price">{p.monthly ? <>{p.fromPrefix && <small>from </small>}{fmt(p.monthly)}<small>/mo</small></> : 'Custom'}</span>
+          </a>
+        ))}
+        <p class="plans__note mono">{PRICING_STATUS === 'proposed' ? 'Founding pricing is confirmed at onboarding · ' : ''}<a href="/pricing">Compare plans →</a></p>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  /* Hero */
-  .hero { padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 96px); overflow: hidden; }
-  .hero__grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero__copy { display: grid; gap: 22px; }
-  .hero__copy .display { max-width: 13ch; }
-  .hero__cta { margin-top: 6px; }
-  .hero__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; margin: 18px 0 0; padding-top: 22px; border-top: 1px solid var(--rule); }
-  .hero__facts div { display: grid; gap: 2px; }
-  .hero__facts dt { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; }
-  .hero__facts dd { margin: 0; font-size: 0.82rem; color: var(--muted); max-width: 16ch; line-height: 1.35; }
-  @media (max-width: 1020px) { .hero__grid { grid-template-columns: 1fr; } .hero__copy .display { max-width: 16ch; } }
-  @media (max-width: 520px) { .hero__facts { grid-template-columns: 1fr 1fr 1fr; gap: 14px; } }
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding-top: clamp(56px, 8vw, 120px); overflow: clip; isolation: isolate; }
+  .hero__sky {
+    position: absolute; inset: -10% 0 auto; height: 110vh; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgb(56 189 248 / 0.13), transparent 70%),
+      radial-gradient(40% 30% at 50% 8%, rgb(125 211 252 / 0.08), transparent 70%);
+  }
+  .hero__sky::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 72px 72px; background-position: center top;
+    -webkit-mask-image: radial-gradient(55% 45% at 50% 18%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(55% 45% at 50% 18%, #000 0%, transparent 100%);
+  }
+  .hero__copy { display: grid; justify-items: center; text-align: center; gap: 26px; }
+  .hero__pill { display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px 0 12px; border-radius: 999px; font-size: 0.86rem; color: var(--ink-2); text-decoration: none; background: rgb(255 255 255 / 0.04); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); transition: background var(--dur-2), color var(--dur-2); animation: rise 900ms var(--ease-out) both; }
+  .hero__pill:hover { background: rgb(255 255 255 / 0.07); color: var(--ink); }
+  .hero__pill-go { color: var(--signal-ink); transition: transform var(--dur-2) var(--ease); }
+  .hero__pill:hover .hero__pill-go { transform: translateX(3px); }
+  .hero__h { font-size: var(--t-hero); font-weight: 560; letter-spacing: -0.055em; line-height: 0.96; display: grid; justify-items: center; }
+  .hero__h .ln { display: block; overflow: hidden; padding: 0.02em 0.06em 0.1em; margin-bottom: -0.08em; }
+  .hero__h .ln > span { display: inline-block; animation: lineup 1.15s var(--ease-out) both; }
+  .hero__h .ln:nth-child(2) > span { animation-delay: 110ms; }
+  .hero__lead { max-width: 60ch; font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); animation: rise 1s 260ms var(--ease-out) both; }
+  .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 4px; animation: rise 1s 360ms var(--ease-out) both; }
+  @keyframes lineup { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  /* Product */
-  .product__hint { margin-top: 14px; font-size: 0.72rem; color: var(--inst-faint); text-align: right; }
-  @media (max-width: 820px) { .product__hint { display: none; } }
+  .hero__stage { position: relative; margin-top: clamp(56px, 7vw, 96px); perspective: 2200px; }
+  .hero__beam { position: absolute; left: 8%; right: 8%; top: -1px; height: 1px; z-index: 2; background: linear-gradient(90deg, transparent, rgb(125 211 252 / 0.9) 50%, transparent); }
+  .hero__beam::after { content: ''; position: absolute; left: 15%; right: 15%; top: 0; height: 140px; background: radial-gradient(50% 100% at 50% 0%, rgb(56 189 248 / 0.22), transparent 80%); filter: blur(6px); }
+  .hero__tilt { transform-origin: 50% 0%; animation: settle 1.6s 200ms var(--ease-out) both; }
+  @keyframes settle { from { opacity: 0; transform: rotateX(18deg) translateY(60px) scale(0.94); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: view()) {
+    .hero__tilt { animation: fadein 1s 200ms var(--ease-out) both, flatten linear both; animation-timeline: auto, view(); animation-range: normal, entry 0% cover 42%; }
+    @keyframes flatten { from { transform: rotateX(20deg) scale(0.93) translateY(30px); } to { transform: none; } }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  }
+  .hero__stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 32%; pointer-events: none; background: linear-gradient(transparent, var(--paper)); }
 
-  /* Fragmentation table */
-  .frag { border-top: 1px solid var(--ink); }
-  .frag__row { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: var(--s-5); padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-  .frag__row--head { padding: 12px 0; }
-  .frag__q { font-weight: 560; letter-spacing: -0.01em; }
-  .frag__a { color: var(--muted); text-decoration: line-through; text-decoration-color: rgb(13 15 18 / 0.25); text-decoration-thickness: 1px; }
-  .frag__b { color: var(--ink); padding-left: 14px; border-left: 2px solid var(--signal); }
-  @media (max-width: 760px) {
-    .frag__row { grid-template-columns: 1fr; gap: 6px; }
-    .frag__row--head { display: none; }
-    .frag__a::before { content: 'Today: '; text-decoration: none; display: inline; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__h .ln > span, .hero__lead, .hero__cta, .hero__pill, .hero__tilt { animation: none !important; }
   }
 
-  /* Record */
-  .rec { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .rec__copy .lead { max-width: 52ch; }
-  @media (max-width: 960px) { .rec { grid-template-columns: 1fr; } }
+  :global(.btn--lg) { --h: 50px; padding: 0 22px; font-size: 1rem; border-radius: 10px; }
+  :global(.btn--ghost) { color: var(--ink); background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+  :global(.btn--ghost:hover) { background: rgb(255 255 255 / 0.09); }
+
+  /* ---------- Module strip ---------- */
+  .strip { position: relative; overflow: hidden; padding-block: 18px 26px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .strip__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+  .strip:hover .strip__track { animation-play-state: paused; }
+  .strip__list { list-style: none; display: flex; }
+  .strip__list li { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); padding: 0 28px; white-space: nowrap; position: relative; }
+  .strip__list li::after { content: ''; position: absolute; right: -2px; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: var(--signal); opacity: 0.6; transform: translateY(-50%); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .strip__track { animation: none; width: auto; }
+    .strip__list { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+    .strip__list[aria-hidden] { display: none; }
+  }
+
+  /* ---------- Section heads ---------- */
+  .head { display: grid; gap: 18px; justify-items: center; text-align: center; margin-bottom: clamp(40px, 5vw, 72px); }
+  .head .h2 { max-width: 18ch; }
+  .head .lead { max-width: 58ch; }
+  .head--left { justify-items: start; text-align: left; }
+  .head--right { justify-items: end; text-align: right; }
+  .head--left .h2, .head--right .h2 { max-width: 16ch; }
+  @media (max-width: 960px) { .head--right { justify-items: start; text-align: left; } }
+
+  .film-sec { padding-top: clamp(56px, 6vw, 96px); }
+
+  /* ---------- Pipeline ---------- */
+  .pipe__wide { width: min(1480px, 96vw); margin-inline: auto; }
+  .facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: clamp(36px, 4vw, 56px); }
+  .facts li { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--rule-strong); }
+  .facts b { font-weight: 580; letter-spacing: -0.01em; font-size: 1.05rem; }
+  .facts span { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+  @media (max-width: 800px) { .facts { grid-template-columns: 1fr; } }
+
+  /* ---------- Bento ---------- */
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .card { position: relative; display: grid; grid-template-rows: auto 1fr; align-content: start; overflow: hidden; border-radius: var(--r-4); text-decoration: none; color: inherit; background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)); box-shadow: inset 0 0 0 1px var(--rule); transition: box-shadow var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
+  .card:hover { box-shadow: inset 0 0 0 1px rgb(125 211 252 / 0.35), 0 30px 60px -30px rgb(56 189 248 / 0.25); }
+  .card:hover :global(.crop__img) { transform: scale(1.025); }
+  .card--6 { grid-column: span 6; } .card--4 { grid-column: span 4; } .card--3 { grid-column: span 3; } .card--2 { grid-column: span 2; }
+  .card__copy { display: grid; gap: 8px; padding: clamp(22px, 2.4vw, 32px); padding-bottom: 22px; }
+  .card__k { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal-ink); }
+  .card__t { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); letter-spacing: -0.028em; line-height: 1.12; font-weight: 550; }
+  .card__d { color: var(--muted); max-width: 52ch; font-size: 0.96rem; line-height: 1.55; }
+  .card :global(.crop) { margin: 0 clamp(14px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px); border-radius: 12px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 20px 50px -20px rgb(0 0 0 / 0.8); align-self: end; }
+  .card--row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); grid-template-rows: 1fr; align-items: center; }
+  .card--row .card__copy { padding-bottom: clamp(22px, 2.4vw, 32px); }
+  .card--row :global(.crop) { margin: clamp(14px, 1.6vw, 22px); margin-left: 0; }
+  @media (max-width: 960px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .card--6, .card--4 { grid-column: span 2; } .card--3, .card--2 { grid-column: span 1; }
+    .card--row { grid-template-columns: 1fr; }
+    .card--row :global(.crop) { margin: 0 14px 14px; }
+  }
+  @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } .card--6, .card--4, .card--3, .card--2 { grid-column: span 1; } }
+
+  /* ---------- Guardrails ---------- */
+  .guard__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .rails { list-style: none; display: grid; }
+  .rails li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 20px 0; border-top: 1px solid var(--rule); }
+  .rails li:last-child { border-bottom: 1px solid var(--rule); }
+  .rails__n { font-size: 0.74rem; color: var(--signal-ink); padding-top: 4px; }
+  .rails h3 { font-size: 1.08rem; font-weight: 580; letter-spacing: -0.012em; margin-bottom: 4px; }
+  .rails p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+  .guard__links { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
+  .guard__visual { display: grid; gap: 14px; }
+  .guard__visual :global(.guard__crop) { border-radius: var(--r-4); box-shadow: var(--shadow-inst); }
+  .guard__cap { font-size: 0.74rem; color: var(--faint); letter-spacing: 0.04em; }
+  @media (max-width: 960px) { .guard__grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Mobile ---------- */
+  .mobile { overflow: clip; }
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: clamp(16px, 3vw, 48px); align-items: start; }
+  .phones :global(.phones__a) { transform: translateY(48px) rotate(-2deg); }
+  .phones :global(.phones__c) { transform: translateY(48px) rotate(2deg); }
+  @supports (animation-timeline: view()) {
+    .phones :global(.phones__a) { animation: phone-l linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+    .phones :global(.phones__c) { animation: phone-r linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+    .phones :global(.phones__b) { animation: phone-m linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+    @keyframes phone-l { from { transform: translate(40px, 140px) rotate(-6deg); } to { transform: translateY(48px) rotate(-2deg); } }
+    @keyframes phone-r { from { transform: translate(-40px, 140px) rotate(6deg); } to { transform: translateY(48px) rotate(2deg); } }
+    @keyframes phone-m { from { transform: translateY(80px); } to { transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .phones :global(.phone) { animation: none !important; } }
+  @media (max-width: 760px) {
+    .phones { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .phones :global(.phones__c) { display: none; }
+    .phones :global(.phones__a), .phones :global(.phones__b) { transform: none !important; animation: none !important; }
+  }
+
+  /* ---------- Industries ---------- */
+  .ind__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+  .ind__main { position: relative; display: grid; gap: 14px; grid-template-rows: auto auto auto 1fr; align-content: stretch; padding: clamp(28px, 3vw, 44px); border-radius: var(--r-4); text-decoration: none; background: radial-gradient(80% 120% at 0% 0%, rgb(56 189 248 / 0.1), transparent 60%), rgb(255 255 255 / 0.02); box-shadow: inset 0 0 0 1px rgb(125 211 252 / 0.22); transition: box-shadow var(--dur-2); }
+  .ind__main:hover { box-shadow: inset 0 0 0 1px rgb(125 211 252 / 0.5); }
+  .ind__name { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); font-weight: 550; letter-spacing: -0.035em; line-height: 1.05; }
+  .ind__sum { color: var(--ink-2); max-width: 48ch; line-height: 1.55; }
+  .ind__subs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; align-self: end; }
+  .ind__subs span { font-size: 0.84rem; padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.05); color: var(--ink-2); }
+  .ind__go { position: absolute; right: 28px; top: 28px; font-size: 1.3rem; color: var(--signal-ink); transition: transform var(--dur-2) var(--ease); }
+  .ind__main:hover .ind__go { transform: translateX(4px); }
+  .ind__st { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+  .ind__st--ok { color: var(--ok); }
+  .ind__st--ok .dot { background: var(--ok); }
+  .ind__side { display: grid; gap: 16px; }
+  .ind__group { padding: 24px 26px; border-radius: var(--r-4); box-shadow: inset 0 0 0 1px var(--rule); display: grid; gap: 12px; align-content: start; }
+  .ind__group ul { list-style: none; display: grid; }
+  .ind__group li a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-weight: 520; }
+  .ind__group li:last-child a { border-bottom: 0; }
+  .ind__group li a span { color: var(--faint); transition: transform var(--dur-2), color var(--dur-2); }
+  .ind__group li a:hover span { color: var(--signal-ink); transform: translateX(3px); }
+  .ind__road { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+  @media (max-width: 900px) { .ind__grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Access ---------- */
+  .access { position: relative; }
+  .access::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 60% at 80% 50%, rgb(56 189 248 / 0.07), transparent 70%); }
+  .access__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .access__copy { display: grid; gap: 22px; justify-items: start; }
+  .access__copy .lead a { color: var(--ink); }
   .ticks { list-style: none; display: grid; gap: 10px; }
-  .ticks li { position: relative; padding-left: 22px; color: var(--ink-2); }
-  .ticks li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; background: var(--signal); }
-  .band-inst .ticks li { color: var(--inst-text-2); }
-
-  /* Automation */
-  .auto { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-  @media (max-width: 1020px) { .auto { grid-template-columns: 1fr; } }
-
-  /* Trust */
-  .cols4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-  .col4 { padding: 22px 22px 8px 0; display: grid; gap: 10px; align-content: start; }
-  .col4 + .col4 { padding-left: 22px; border-left: 1px solid var(--rule); }
-  .col4__n { font-size: 0.75rem; color: var(--signal-ink); }
-  .trust__links { display: flex; gap: 24px; margin-top: 36px; flex-wrap: wrap; }
-  @media (max-width: 960px) { .cols4 { grid-template-columns: 1fr 1fr; } .col4:nth-child(3) { padding-left: 0; border-left: 0; } .col4 { border-bottom: 1px solid var(--rule); padding-bottom: 22px; } }
-  @media (max-width: 560px) { .cols4 { grid-template-columns: 1fr; } .col4 + .col4 { padding-left: 0; border-left: 0; } }
-
-  /* Who */
-  .who { list-style: none; border-top: 1px solid var(--ink); }
-  .who > li { border-bottom: 1px solid var(--rule); }
-  .who__name { display: flex; flex-direction: column; gap: 4px; }
-  .who__subs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0 0 20px calc(260px + var(--s-5)); margin-top: -8px; font-size: 0.92rem; }
-  .st { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .st--available { color: #1f7a55; }
-  .access .lead a { color: var(--ink); }
-  @media (max-width: 760px) { .who__subs { padding-left: 0; margin-top: -12px; } }
-  .who__row { display: grid; grid-template-columns: 260px 1fr 32px; gap: var(--s-5); align-items: baseline; padding: 24px 0; text-decoration: none; transition: padding var(--dur-2) var(--ease); }
-  .who__row:hover { padding-left: 10px; }
-  .who__row:hover .who__go { color: var(--signal-ink); transform: translateX(4px); }
-  .who__go { font-size: 1.2rem; color: var(--faint); transition: transform var(--dur-2) var(--ease), color var(--dur-2); justify-self: end; }
-  @media (max-width: 760px) { .who__row { grid-template-columns: 1fr 24px; } .who__row .body-2 { grid-column: 1; grid-row: 2; } .who__go { grid-row: 1 / 3; grid-column: 2; align-self: center; } }
-
-  /* Access */
-  .access { background: var(--paper-2); }
-  .access__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .plans-mini { display: grid; gap: 8px; }
-  .pm { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-3); text-decoration: none; transition: border-color var(--dur-1); }
-  .pm:hover { border-color: var(--rule-strong); }
-  .pm--hl { border-color: var(--ink); }
-  .pm__name { font-weight: 600; letter-spacing: -0.01em; }
-  .pm__tag { grid-column: 1; font-size: 0.87rem; }
-  .pm__price { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 1.35rem; font-weight: 560; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .pm__price small { font-size: 0.8rem; color: var(--muted); font-weight: 450; }
-  .pm__note { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
-  .pm__note a { color: var(--ink); }
+  .ticks li { position: relative; padding-left: 26px; color: var(--ink-2); }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 12px; height: 7px; border-left: 1.5px solid var(--signal); border-bottom: 1.5px solid var(--signal); transform: rotate(-45deg); }
+  .plans { display: grid; gap: 10px; }
+  .plan { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 22px 24px; border-radius: var(--r-3); text-decoration: none; background: rgb(255 255 255 / 0.025); box-shadow: inset 0 0 0 1px var(--rule); transition: box-shadow var(--dur-2); }
+  .plan:hover { box-shadow: inset 0 0 0 1px var(--rule-strong); }
+  .plan--hl { background: rgb(56 189 248 / 0.06); box-shadow: inset 0 0 0 1px rgb(125 211 252 / 0.4); }
+  .plan__name { font-weight: 600; letter-spacing: -0.01em; display: inline-flex; gap: 10px; align-items: center; }
+  .plan__tag { font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal-ink); padding: 3px 8px; border-radius: 999px; background: var(--signal-wash); }
+  .plan__line { grid-column: 1; font-size: 0.88rem; color: var(--muted); }
+  .plan__price { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 1.5rem; font-weight: 560; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .plan__price small { font-size: 0.8rem; color: var(--muted); font-weight: 450; letter-spacing: 0; }
+  .plans__note { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+  .plans__note a { color: var(--ink); }
   @media (max-width: 960px) { .access__grid { grid-template-columns: 1fr; } }
 </style>

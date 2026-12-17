@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
-import ProductDemo from '../../demos/ProductDemo';
+import AnnotatedShot from '../../components/product/AnnotatedShot.astro';
+import { MODULE_SCREENS } from '../../data/screens';
 import { PRODUCT_PAGES, type ProductPage } from '../../data/product-pages';
 import { publicCapabilities } from '../../config/capabilities';
 
@@ -20,12 +21,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemLi
 <Base title={page.seoTitle} description={page.description} jsonLd={ld}>
   <PageHero label={page.name} title={page.h1} lead={page.lead} />
 
-  <section class="section band-inst" aria-label={`${page.name} interactive demonstration`}>
-    <div class="wrap">
-      <div class="row demo-head">
-        <p class="label"><span class="idx">●</span>Live sandbox · synthetic data</p>
-      </div>
-      <ProductDemo client:idle initial={page.demo} />
+  <section class="section shots" aria-label={`${page.name} in LeadCommand`}>
+    <div class="wrap shots__in">
+      {MODULE_SCREENS[page.view].map((name, i) => <AnnotatedShot name={name} priority={i === 0} />)}
     </div>
   </section>
 
@@ -78,15 +76,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemLi
   </section>
 </Base>
 <style>
-  .demo-head { margin-bottom: 18px; }
-  .pts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .shots { padding-top: 0; }
+  .shots__in { display: grid; gap: clamp(64px, 8vw, 120px); }
+  .pts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); }
   .pt { display: grid; gap: 10px; padding: 24px 24px 0 0; align-content: start; }
   .pt + .pt { padding-left: 24px; border-left: 1px solid var(--rule); }
   .pt__n { font-size: 0.75rem; color: var(--signal-ink); }
   @media (max-width: 860px) { .pts { grid-template-columns: 1fr; } .pt + .pt { padding-left: 0; border-left: 0; } .pt { padding-bottom: 24px; border-bottom: 1px solid var(--rule); } }
   .caps { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 860px) { .caps { grid-template-columns: 1fr; } }
-  .caps__list { list-style: none; border-top: 1px solid var(--ink); }
+  .caps__list { list-style: none; border-top: 1px solid var(--rule-strong); }
   .caps__list li { padding: 18px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
   .caps__t { font-size: 1.05rem; font-weight: 580; letter-spacing: -0.01em; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .tag { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; padding: 2px 6px; border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--muted); }

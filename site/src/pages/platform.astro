@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import RecordDiagram from '../components/RecordDiagram.astro';
+import AnnotatedShot from '../components/product/AnnotatedShot.astro';
+import PhoneShot from '../components/product/PhoneShot.astro';
 import Lifecycle from '../components/Lifecycle.astro';
 import { PRODUCT_PAGES } from '../data/product-pages';
 import { INTEGRATIONS } from '../config/capabilities';
@@ -41,13 +42,15 @@ const shown = INTEGRATIONS;
   </section>
 
   <section class="section">
-    <div class="wrap arch">
-      <div class="stack-4">
-        <p class="label"><span class="idx">02</span>The record</p>
-        <h2 class="h2">Everything about a property, in one place.</h2>
-        <p class="lead">Owners, phones and their contactability, conversations, pipeline stage, valuation, campaign history, comps, and matched buyers.</p>
+    <div class="wrap">
+      <div class="sh sh--split">
+        <div class="stack-3">
+          <p class="label"><span class="idx">02</span>The record</p>
+          <h2 class="h2">Everything about a property, in one place.</h2>
+        </div>
+        <p class="lead">Owners, phones and their contactability, conversations, pipeline stage, valuation, campaign history, comps, and matched buyers. Select a property anywhere and the whole record opens beside it.</p>
       </div>
-      <RecordDiagram />
+      <AnnotatedShot name="desktop/map" />
     </div>
   </section>
 
@@ -74,7 +77,7 @@ const shown = INTEGRATIONS;
       <div class="stack-4">
         <p class="label"><span class="idx">05</span>Integrations</p>
         <h2 class="h2">Works with the services acquisitions run on.</h2>
-        <p class="body-2">Integrations available today and rolling out. More are planned with founding customers.</p>
+        <p class="body-2">Integrations available today and rolling out. More are on the roadmap with founding customers.</p>
       </div>
       <ul class="ints">
         {shown.map((i) => (
@@ -98,7 +101,7 @@ const shown = INTEGRATIONS;
           <p class="label">Universal core, today</p>
           <ul class="cfg__list">{core.map((u) => <li><b>{u.name}</b>{u.status === 'rollout' && <span class="mono cfg__st">Rolling out</span>}</li>)}</ul>
           <p class="label cfg__sub">On the roadmap</p>
-          <ul class="cfg__list cfg__list--planned">{roadmap.map((u) => <li><b>{u.name}</b><span class="mono cfg__st">Planned</span></li>)}</ul>
+          <ul class="cfg__list cfg__list--planned">{roadmap.map((u) => <li><b>{u.name}</b><span class="mono cfg__st">Roadmap</span></li>)}</ul>
         </div>
         <div>
           <p class="label">Industry configurations</p>
@@ -115,15 +118,9 @@ const shown = INTEGRATIONS;
         <h2 class="h2">The command center in your pocket.</h2>
         <p class="lead">An installable mobile app with a home briefing, a pinned app dock, swipeable conversation cards, and dedicated mobile views for deal intelligence, the pipeline, campaigns, and the calendar.</p>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="phone__in">
-          <div class="phone__bar"><span>Home</span><span class="dot"></span></div>
-          <div class="phone__k"><div><b>184</b><span>Replies</span></div><div><b>23</b><span>Hot</span></div></div>
-          <div class="phone__row"><b>Marcus Webb</b><span>Gave asking price · S3</span></div>
-          <div class="phone__row"><b>Denise Carter</b><span>Condition disclosed · S4</span></div>
-          <div class="phone__row"><b>Gordon Hale</b><span>Contract request · S6</span></div>
-          <div class="phone__dock"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
+      <div class="phones2">
+        <PhoneShot name="mobile/home" sizes="(min-width: 900px) 260px, 44vw" />
+        <PhoneShot name="mobile/deal" sizes="(min-width: 900px) 260px, 44vw" />
       </div>
     </div>
   </section>
@@ -132,41 +129,32 @@ const shown = INTEGRATIONS;
   .arch { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
   @media (max-width: 900px) { .arch { grid-template-columns: 1fr; } }
   .layers { list-style: none; display: grid; gap: 6px; }
-  .layer { display: grid; grid-template-columns: 40px 130px 1fr; gap: 16px; align-items: baseline; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r-2); background: #fbfaf8; }
+  .layer { display: grid; grid-template-columns: 40px 130px 1fr; gap: 16px; align-items: baseline; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r-2); background: rgb(255 255 255 / 0.02); }
   .layer--core { background: var(--inst); color: var(--inst-text); border-color: var(--inst); }
   .layer--core .body-2 { color: var(--inst-text-2); }
   .layer__n { font-size: 0.72rem; color: var(--signal-ink); }
   .layer--core .layer__n { color: var(--signal); }
   .layer__name { font-weight: 600; }
   @media (max-width: 560px) { .layer { grid-template-columns: 32px 1fr; } .layer .body-2 { grid-column: 2; } }
-  .mods { list-style: none; border-top: 1px solid var(--ink); }
+  .mods { list-style: none; border-top: 1px solid var(--rule-strong); }
   .mods a { display: grid; grid-template-columns: 240px 1fr 24px; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); text-decoration: none; align-items: baseline; }
   .mods__n { font-weight: 580; font-size: 1.08rem; }
   .mods a:hover .mods__go { color: var(--signal-ink); }
   .mods__go { color: var(--faint); }
   @media (max-width: 760px) { .mods a { grid-template-columns: 1fr 20px; } .mods a .body-2 { grid-row: 2; } }
-  .ints { list-style: none; border-top: 1px solid var(--ink); }
+  .ints { list-style: none; border-top: 1px solid var(--rule-strong); }
   .ints li { display: grid; grid-template-columns: 180px 1fr auto; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
   .ints__n { font-weight: 580; }
   .tag { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--muted); }
-  .phone { justify-self: center; width: 270px; padding: 10px; border-radius: 38px; background: #1a1d22; box-shadow: var(--shadow-inst); }
-  .phone__in { border-radius: 30px; background: var(--inst); color: var(--inst-text); padding: 26px 16px 16px; display: grid; gap: 10px; min-height: 480px; align-content: start; }
-  .phone__bar { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.05rem; }
-  .phone__k { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .phone__k div { background: var(--inst-2); border-radius: 12px; padding: 12px; display: grid; }
-  .phone__k b { font-size: 1.4rem; font-weight: 560; }
-  .phone__k span, .phone__row span { font-size: 0.75rem; color: var(--inst-muted); }
-  .phone__row { display: grid; padding: 12px; background: var(--inst-1); border: 1px solid var(--inst-rule); border-radius: 12px; font-size: 0.9rem; }
-  .phone__dock { margin-top: 56px; display: flex; justify-content: space-around; padding: 10px; border-radius: 16px; background: var(--inst-2); }
-  .phone__dock i { width: 26px; height: 26px; border-radius: 8px; background: var(--inst-4); }
-  .phone__dock i:first-child { background: var(--signal); }
+  .phones2 { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 20px; justify-content: center; }
+  .phones2 > :global(*:nth-child(2)) { transform: translateY(40px); }
   .cfg { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
   @media (max-width: 860px) { .cfg { grid-template-columns: 1fr; } }
-  .cfg__list { list-style: none; border-top: 1px solid var(--ink); margin-top: 10px; }
+  .cfg__list { list-style: none; border-top: 1px solid var(--rule-strong); margin-top: 10px; }
   .cfg__list li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
   .cfg__list a { color: var(--ink); }
   .cfg__list--planned b { font-weight: 450; color: var(--muted); }
   .cfg__sub { margin-top: 28px; }
   .cfg__st { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .cfg__st--ok { color: #1f7a55; }
+  .cfg__st--ok { color: var(--ok); }
 </style>

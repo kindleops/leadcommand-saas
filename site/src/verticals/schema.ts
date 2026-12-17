@@ -21,13 +21,13 @@ export const STATUS_META: Record<VerticalStatus, { label: string; short: string;
     note: 'Verified in production use and open to founding customers.',
   },
   preview: {
-    label: 'Preview',
-    short: 'Preview',
-    note: 'Configuration designed and published for feedback. Not yet available for production use.',
+    label: 'Early access',
+    short: 'Early access',
+    note: 'Configuration designed and opening to early-access teams. Not yet in general availability.',
   },
   planned: {
-    label: 'Planned',
-    short: 'Planned',
+    label: 'Roadmap',
+    short: 'Roadmap',
     note: 'Researched and on the roadmap. Not yet available.',
   },
 };

@@ -6,10 +6,10 @@ import { CTA } from '../../config/site';
 
 const groups: { status: VerticalStatus; heading: string; intro: string }[] = [
   { status: 'available', heading: 'Available now', intro: 'In production use and open to founding customers.' },
-  { status: 'preview', heading: 'Preview configurations', intro: 'Pipelines, fields, automations, and templates designed and published for feedback. Explore them in the interactive demo. Not yet available for production use.' },
-  { status: 'planned', heading: 'Planned', intro: 'On the roadmap. Each one has a draft configuration; none is available yet.' },
+  { status: 'preview', heading: 'Early access', intro: 'Pipelines, fields, automations, and templates designed and opening to early-access teams. Not yet in general availability.' },
+  { status: 'planned', heading: 'On the roadmap', intro: 'On the roadmap. Each one has a draft configuration; none is available yet.' },
 ];
-const uStatus = { available: 'Available', rollout: 'Rolling out', planned: 'Planned' } as const;
+const uStatus = { available: 'Available', rollout: 'Rolling out', planned: 'Roadmap' } as const;
 const modules = Object.entries(INDUSTRY_MODULES);
 const ld = {
   '@context': 'https://schema.org',
@@ -19,7 +19,7 @@ const ld = {
   hasPart: VERTICALS.map((v) => ({ '@type': 'WebPage', name: `LeadCommand for ${inlineName(v.name)}`, url: `https://leadcommand.ai/industries/${v.id}` })),
 };
 ---
-<Base title="Industries" description="One platform for every lead, configured per industry. Real estate is available now; home services, roofing, solar, and B2B sales are in preview; more industries are planned." jsonLd={ld}>
+<Base title="Industries" description="One platform for every lead, configured per industry. Real estate is available now; home services, roofing, solar, and B2B sales are in early access; more industries are on the roadmap." jsonLd={ld}>
   <section class="ih">
     <div class="wrap ih__in">
       <p class="label">Industries</p>
@@ -27,7 +27,7 @@ const ld = {
       <p class="lead ih__l">The core of LeadCommand (contacts, conversations, campaigns, pipeline, automation, analytics, and compliance safeguards) is the same everywhere. What changes per industry is the vocabulary, the pipeline, the records and fields, the automations, the templates, and the reports. We open industries one at a time, and only call one available once it is proven in production.</p>
       <div class="row">
         <a class="btn btn--primary" href="/industries/real-estate" data-track="cta_industries_re">Real estate, available now <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--secondary" href="/#product" data-track="cta_industries_demo">Compare industries in the demo</a>
+        <a class="btn btn--secondary" href="/tour" data-track="cta_industries_tour">Take the product tour</a>
       </div>
     </div>
   </section>
@@ -56,7 +56,7 @@ const ld = {
               <li>
                 <a class="vcard vcard--ent" href="/industries/enterprise">
                   <span class="vcard__top"><b class="h3">Enterprise</b><span class="st">Deployment</span></span>
-                  <span class="vcard__sum">Custom volume, migration, and onboarding today for real estate operators; multi-business-unit configurations are planned.</span>
+                  <span class="vcard__sum">Custom volume, migration, and onboarding today for real estate operators; multi-business-unit configurations are on the roadmap.</span>
                   <span class="mono vcard__meta">Across industries</span>
                 </a>
               </li>
@@ -96,7 +96,7 @@ const ld = {
           <p class="label"><span class="idx">05</span>The universal platform</p>
           <h2 class="h2" id="uni-h">What every industry shares, and where it stands today.</h2>
         </div>
-        <p class="lead">This is the honest state of the platform underneath every configuration. Items marked planned are on the roadmap and are not offered yet.</p>
+        <p class="lead">This is the honest state of the platform underneath every configuration. Items marked roadmap are not offered yet.</p>
       </div>
       <div class="tbl-wrap">
         <table class="tbl">
@@ -178,7 +178,7 @@ const ld = {
   .vcard__sum { color: var(--ink-2); font-size: 0.95rem; }
   .vcard__meta { font-size: 0.7rem; color: var(--muted); }
   .st { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-  .st--available { color: #1f7a55; }
+  .st--available { color: var(--ok); }
   .st--preview { color: var(--signal-ink); }
 
   .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 28px; margin: 0; border-top: 1px solid var(--inst-rule-strong); }
@@ -194,12 +194,12 @@ const ld = {
   .tbl td:nth-child(2) { width: 9%; }
   .tbl td { color: var(--ink-2); }
   .pill { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; color: var(--muted); }
-  .pill--available { color: #1f7a55; }
+  .pill--available { color: var(--ok); }
   .pill--rollout { color: var(--signal-ink); }
 
   .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .mods { list-style: none; border-top: 1px solid var(--ink); }
+  .mods { list-style: none; border-top: 1px solid var(--rule-strong); }
   .mods li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .mods__n { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
   .ov { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }

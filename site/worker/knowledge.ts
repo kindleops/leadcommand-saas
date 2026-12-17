@@ -87,8 +87,8 @@ export function buildKb(): KbEntry[] {
     const text = v.status === 'available'
       ? `LeadCommand for ${name} is available and in production use today. ${v.summary} See /industries/${v.id}.`
       : v.status === 'preview'
-        ? `LeadCommand for ${name} is a preview configuration: its pipeline, records, automations, and templates are published for feedback and can be explored in the demo, but it is not yet available for production use. Teams can join early access at /access?industry=${v.id}. See /industries/${v.id}.`
-        : `LeadCommand for ${name} is planned and not available today. Teams can register interest through early access at /access?industry=${v.id}. See /industries/${v.id}.`;
+        ? `LeadCommand for ${name} is in early access: its pipeline, records, automations, and templates are designed and opening to early-access teams, but it is not yet in general availability. Teams can join early access at /access?industry=${v.id}. See /industries/${v.id}.`
+        : `LeadCommand for ${name} is on the roadmap and not available today. Teams can register interest through early access at /access?industry=${v.id}. See /industries/${v.id}.`;
     kb.push({ id: `industry:${v.id}`, title: `LeadCommand for ${name} (${STATUS_META[v.status].short.toLowerCase()})`, url: `/industries/${v.id}`, text,
       keywords: [v.id, v.name, ...(INDUSTRY_ALIASES[v.id] ?? [])] });
   }
@@ -130,7 +130,7 @@ export interface SpecialistAnswer {
   mode: 'retrieval' | 'llm';
 }
 
-export const HANDOFF = 'I don’t have a verified answer to that, and I won’t guess. A member of the LeadCommand team can answer it directly — book a walkthrough at /demo or write to us at /contact.';
+export const HANDOFF = 'I don’t have a verified answer to that, and I won’t guess. A member of the LeadCommand team can answer it directly — book a walkthrough at /walkthrough or write to us at /contact.';
 
 /** Deterministic answer: returns the best-matching verified passage(s) verbatim. */
 export function answerDeterministic(kb: KbEntry[], question: string): SpecialistAnswer {

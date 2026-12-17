@@ -1,0 +1,126 @@
+---
+import { FILM } from '../../data/screens';
+/** The product film: four real recordings of LeadCommand, played as chapters. */
+interface Props { id?: string }
+const { id = 'film' } = Astro.props;
+---
+<div class="film" data-film id={id}>
+  <div class="film__stage" id={`${id}-stage`} role="tabpanel" aria-live="off">
+    {FILM.map((c, i) => (
+      <video
+        class:list={['film__v', { 'is-on': i === 0 }]}
+        data-ch={i}
+        muted
+        playsinline
+        preload={i === 0 ? 'metadata' : 'none'}
+        poster={c.poster}
+        aria-label={`${c.title}: ${c.line}`}
+        width="1440"
+        height="900"
+      >
+        <source media="(max-width: 900px)" src={`/media/${c.id}-960.webm`} type="video/webm" />
+        <source media="(max-width: 900px)" src={`/media/${c.id}-960.mp4`} type="video/mp4" />
+        <source src={`/media/${c.id}.webm`} type="video/webm" />
+        <source src={`/media/${c.id}.mp4`} type="video/mp4" />
+      </video>
+    ))}
+    <button class="film__pp" type="button" data-pp aria-label="Pause the product film">
+      <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+      <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="film__tabs" role="tablist" aria-label="Product film chapters">
+    {FILM.map((c, i) => (
+      <button class="film__tab" role="tab" type="button" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`${id}-stage`} data-tab={i}>
+        <span class="film__bar"><span class="film__fill"></span></span>
+        <span class="film__n mono">0{i + 1}</span>
+        <span class="film__t">{c.title}</span>
+        <span class="film__l">{c.line}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .film { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+  .film__stage {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    border-radius: clamp(12px, 1.3vw, 20px); background: var(--inst-1); box-shadow: var(--shadow-inst);
+  }
+  .film__stage::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 0 0 1px rgb(255 255 255 / 0.05); }
+  .film__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.015); transition: opacity 700ms var(--ease-out), transform 1200ms var(--ease-out); }
+  .film__v.is-on { opacity: 1; transform: none; }
+  .film__pp { position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 0.16); background: rgb(5 8 15 / 0.62); color: var(--ink); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0.85; transition: opacity var(--dur-2), transform var(--dur-1); }
+  .film__pp:hover { opacity: 1; }
+  .film__pp .i-play { display: none; }
+  .film.is-paused .film__pp .i-play { display: block; }
+  .film.is-paused .film__pp .i-pause { display: none; }
+
+  .film__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
+  .film__tab { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-content: start; text-align: left; padding: 0 0 6px; background: none; border: 0; color: var(--muted); transition: color var(--dur-2) var(--ease); }
+  .film__tab:hover, .film__tab[aria-selected='true'] { color: var(--ink); }
+  .film__bar { grid-column: 1 / -1; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.1); overflow: hidden; margin-bottom: 12px; }
+  .film__fill { display: block; height: 100%; width: 100%; background: var(--signal); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .film__tab[aria-selected='true'] .film__fill { box-shadow: 0 0 12px rgb(56 189 248 / 0.8); }
+  .film__n { font-size: 0.72rem; color: var(--faint); padding-top: 3px; }
+  .film__tab[aria-selected='true'] .film__n { color: var(--signal-ink); }
+  .film__t { font-weight: 580; letter-spacing: -0.01em; font-size: 1.02rem; }
+  .film__l { grid-column: 2; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+  @media (max-width: 860px) {
+    .film__tabs { grid-template-columns: 1fr 1fr; }
+    .film__l { display: none; }
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-film]').forEach((root) => {
+    const vids = Array.from(root.querySelectorAll<HTMLVideoElement>('video[data-ch]'));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+    const pp = root.querySelector<HTMLButtonElement>('[data-pp]')!;
+    let cur = 0;
+    let visible = false;
+    let userPaused = reduce.matches;
+    const setPaused = (p: boolean) => {
+      root.classList.toggle('is-paused', p);
+      pp.setAttribute('aria-label', p ? 'Play the product film' : 'Pause the product film');
+    };
+    setPaused(userPaused);
+
+    const sync = () => {
+      const v = vids[cur];
+      if (visible && !userPaused) { v.play().catch(() => setPaused(true)); setPaused(false); }
+      else { v.pause(); setPaused(true); }
+    };
+    const go = (i: number, restart = true) => {
+      vids[cur].pause();
+      tabs[cur].style.setProperty('--p', '0');
+      cur = (i + vids.length) % vids.length;
+      vids.forEach((v, k) => v.classList.toggle('is-on', k === cur));
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === cur)));
+      const v = vids[cur];
+      if (v.preload === 'none') v.preload = 'auto';
+      if (restart) { try { v.currentTime = 0; } catch { /* not loaded yet */ } }
+      // Warm the next chapter so the cut is seamless.
+      const next = vids[(cur + 1) % vids.length];
+      if (next.preload === 'none') next.preload = 'metadata';
+      sync();
+    };
+    vids.forEach((v, i) => {
+      v.addEventListener('timeupdate', () => { if (i === cur && v.duration) tabs[i].style.setProperty('--p', String(v.currentTime / v.duration)); });
+      v.addEventListener('ended', () => { if (i === cur) { tabs[i].style.setProperty('--p', '1'); go(cur + 1); } });
+    });
+    tabs.forEach((t, i) => t.addEventListener('click', () => { userPaused = false; go(i); }));
+    root.querySelector('[role="tablist"]')!.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
+      e.preventDefault();
+      const n = (cur + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[n].focus();
+      userPaused = false;
+      go(n);
+    });
+    pp.addEventListener('click', () => { userPaused = !root.classList.contains('is-paused'); sync(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);
+  });
+</script>

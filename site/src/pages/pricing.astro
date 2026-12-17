@@ -16,8 +16,8 @@ const rows: { label: string; key: keyof (typeof PLANS)[number]['limits']; unit?:
 const faq = [
   { q: 'Are messages unlimited?', a: 'No. Each plan includes a monthly allowance of SMS segments. Additional segments are billed per segment, and carrier and registration fees are passed through at cost — so pricing stays predictable and honest.' },
   { q: 'What is founding access?', a: `A limited program for the first ${FOUNDING.seats} teams: founding pricing locked for ${FOUNDING.lockMonths} months, guided onboarding and data migration, and a direct line to the product team.` },
-  { q: 'Can I start with a trial?', a: 'Founding customers start with a guided onboarding instead of a self-serve trial, because setup includes sender numbers, carrier registration, and data migration. You can explore the full product today in the interactive tour.' },
-  { q: 'How are other industries priced?', a: 'The plans cover the universal platform for every industry. Industry modules beyond property intelligence are planned and will be priced when they are available. Preview industries can join early access now, with no charge to join.' },
+  { q: 'Can I start with a trial?', a: 'Founding customers start with a guided onboarding instead of a self-serve trial, because setup includes sender numbers, carrier registration, and data migration. You can see every screen of the product today in the product tour.' },
+  { q: 'How are other industries priced?', a: 'The plans cover the universal platform for every industry. Industry modules beyond property intelligence are on the roadmap and will be priced when they are available. Early-access industries can join now, with no charge to join.' },
   { q: 'Is there annual billing?', a: 'Yes. Annual billing reduces the monthly price on Professional and Scale.' },
   { q: 'Can you migrate our existing data?', a: 'Yes. Migration from your current CRM or spreadsheets is included for Enterprise and founding customers, and available as a one-time service otherwise.' },
 ];
@@ -25,7 +25,7 @@ const faq = [
 <Base title="Pricing" description="LeadCommand plans for operators, teams, and high-volume organisations, with transparent, metered communications usage and industry modules.">
   <section class="pr-hero">
     <div class="wrap stack-4">
-      {PRICING_STATUS === 'proposed' && <p class="pr-status mono" role="note">Proposed pricing — final pricing is confirmed with each founding customer.</p>}
+      {PRICING_STATUS === 'proposed' && <p class="pr-status mono" role="note">Founding pricing is confirmed with each customer at onboarding.</p>}
       <p class="label"><span class="idx">●</span>Pricing</p>
       <h1 class="h2 pr-t">Priced for operators. Metered where it costs us.</h1>
       <p class="lead">A platform price for the system, plus transparent usage for communications. No unlimited plans with hidden limits.</p>
@@ -83,7 +83,7 @@ const faq = [
       <div class="stack-3">
         <p class="label"><span class="idx">02</span>Industry modules</p>
         <h2 class="h2" id="mods-h">One platform price. Industry capability as modules.</h2>
-        <p class="body-2">Every plan includes the universal platform. Industry-specific capability is packaged as modules. Property intelligence is included for real estate customers today. Other modules are planned, and will be priced when they are available.</p>
+        <p class="body-2">Every plan includes the universal platform. Industry-specific capability is packaged as modules. Property intelligence is included for real estate customers today. Other modules are on the roadmap, and will be priced when they are available.</p>
         <a class="link-arrow" href="/industries">See all industries <span aria-hidden="true">→</span></a>
       </div>
       <table class="utab">
@@ -110,10 +110,9 @@ const faq = [
   .bill .mono { font-size: 0.7rem; margin-left: 4px; }
   .pr-plans { padding-bottom: var(--section-y); }
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-  .plan { display: grid; grid-template-rows: auto auto auto auto auto 1fr; gap: 18px; padding: 26px; border: 1px solid var(--rule); border-radius: var(--r-4); background: #fbfaf8; align-content: start; }
-  .plan--hl { background: var(--inst); color: var(--inst-text); border-color: var(--inst); box-shadow: var(--shadow-inst); }
+  .plan { display: grid; grid-template-rows: auto auto auto auto auto 1fr; gap: 18px; padding: 26px; border: 1px solid var(--rule); border-radius: var(--r-4); background: rgb(255 255 255 / 0.025); align-content: start; }
+  .plan--hl { background: radial-gradient(120% 80% at 50% 0%, rgb(56 189 248 / 0.12), transparent 70%), var(--inst-1); color: var(--inst-text); border-color: rgb(125 211 252 / 0.45); box-shadow: var(--shadow-inst); }
   .plan--hl .body-2, .plan--hl dl dt { color: var(--inst-text-2); }
-  .plan--hl .btn--primary { background: var(--paper); color: var(--ink); }
   .plan__badge { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal); }
   .plan__tag { min-height: 3em; }
   .plan__price { display: flex; align-items: baseline; gap: 8px; }
@@ -121,7 +120,7 @@ const faq = [
   .plan__from, .plan__per { color: var(--muted); font-size: 0.9rem; }
   .plan--hl .plan__from, .plan--hl .plan__per { color: var(--inst-muted); }
   .plan__found { font-size: 0.75rem; color: var(--signal-ink); margin-top: -8px; }
-  .plan--hl .plan__found { color: #ff9a72; }
+  .plan--hl .plan__found { color: var(--signal-ink); }
   .plan__limits { margin: 0; display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--rule); }
   .plan--hl .plan__limits, .plan--hl .plan__feat { border-color: var(--inst-rule-strong); }
   .plan__limits div { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
@@ -133,7 +132,7 @@ const faq = [
   @media (max-width: 960px) { .plans { grid-template-columns: 1fr; max-width: 520px; } }
   .usage { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 860px) { .usage { grid-template-columns: 1fr; } }
-  .utab { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); }
+  .utab { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule-strong); }
   .utab thead th { text-align: left; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .utab tbody th { text-align: left; font-weight: 560; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; }
   .utab tbody th .body-2 { font-weight: 400; font-size: 0.85rem; }

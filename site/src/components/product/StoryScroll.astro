@@ -1,0 +1,111 @@
+---
+import { Picture } from 'astro:assets';
+import { screen, region, frame } from '../../data/screens';
+
+/** Scroll-told story over one real screen. A sticky camera frames each measured region in turn. */
+interface Step { focus: string; kicker: string; title: string; body: string; pad?: number; max?: number }
+interface Props { name: string; steps: Step[]; flip?: boolean; id?: string }
+const { name, steps, flip = false, id } = Astro.props;
+const s = screen(name);
+const framed = steps.map((st) => {
+  const r = region(name, st.focus);
+  return { ...st, r, f: frame(r, { pad: st.pad ?? 1.22, max: st.max ?? 2.2 }) };
+});
+---
+<div class:list={['story', { 'story--flip': flip }]} data-story id={id}>
+  <div class="story__steps">
+    {framed.map((st, i) => (
+      <article class="story__step" data-step={i} data-s={st.f.s} data-tx={st.f.tx} data-ty={st.f.ty} data-x={st.r.x} data-y={st.r.y} data-w={st.r.w} data-h={st.r.h}>
+        <p class="story__k mono"><span>{String(i + 1).padStart(2, '0')}</span>{st.kicker}</p>
+        <h3 class="story__t">{st.title}</h3>
+        <p class="story__b">{st.body}</p>
+      </article>
+    ))}
+  </div>
+  <div class="story__stick">
+    <div class="story__stage">
+      <div class="story__cam" data-cam>
+        <Picture src={s.src} alt={s.alt} widths={[1080, 1440, 2160, 2880]} sizes="(min-width: 1100px) 1600px, 180vw" formats={['avif', 'webp']} fallbackFormat="webp" quality={80} loading="lazy" />
+        <span class="story__spot" data-spot aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .story { position: relative; display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: clamp(32px, 5vw, 80px); }
+  .story--flip { grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr); }
+  .story--flip .story__steps { order: 2; }
+  .story__steps { display: grid; padding-block: 18vh 30vh; }
+  .story__step { min-height: 72vh; display: grid; align-content: center; gap: 14px; opacity: 0.6; transition: opacity 600ms var(--ease-out); }
+  .story__step.is-on { opacity: 1; }
+  .story__k { display: flex; gap: 12px; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal-ink); }
+  .story__k span { color: var(--ink-2); }
+  .story__t { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); letter-spacing: -0.032em; line-height: 1.08; font-weight: 540; max-width: 16ch; }
+  .story__b { color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; max-width: 40ch; }
+
+  .story__stick { position: sticky; top: calc(50vh - min(28vw, 38vh) + 20px); height: max-content; align-self: start; }
+  .story__stage {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: clamp(12px, 1.3vw, 20px);
+    background: var(--inst-1); box-shadow: var(--shadow-inst);
+  }
+  .story__stage::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 0 0 1px rgb(255 255 255 / 0.05); }
+  .story__cam { position: absolute; inset: 0; transform-origin: 0 0; transform: translate(var(--tx, 0%), var(--ty, 0%)) scale(var(--s, 1)); transition: transform var(--dur-4) var(--ease-film); will-change: transform; }
+  .story__cam :global(img) { width: 100%; height: 100%; display: block; }
+  .story__spot {
+    position: absolute; left: var(--x, 0%); top: var(--y, 0%); width: var(--w, 100%); height: var(--h, 100%);
+    border-radius: calc(10px / var(--s, 1)); pointer-events: none;
+    box-shadow: 0 0 0 calc(1.5px / var(--s, 1)) rgb(56 189 248 / 0.75), 0 0 0 200vmax rgb(3 5 11 / var(--dim, 0));
+    opacity: var(--spot, 0);
+    transition: left var(--dur-4) var(--ease-film), top var(--dur-4) var(--ease-film), width var(--dur-4) var(--ease-film), height var(--dur-4) var(--ease-film), opacity 500ms var(--ease-out), box-shadow var(--dur-4) var(--ease-film);
+  }
+
+  @media (max-width: 960px) {
+    .story, .story--flip { grid-template-columns: 1fr; gap: 0; }
+    .story--flip .story__steps { order: 0; }
+    .story__stick { order: -1; top: 76px; z-index: 2; padding-bottom: 12px; background: linear-gradient(var(--paper) 85%, transparent); }
+    .story__steps { padding-block: 4vh 10vh; }
+    .story__step { min-height: 62vh; align-content: start; padding-top: 8vh; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach((root) => {
+    const cam = root.querySelector<HTMLElement>('[data-cam]')!;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    let active = -1;
+    const set = (i: number) => {
+      if (i === active) return;
+      active = i;
+      steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      const d = i >= 0 ? steps[i].dataset : null;
+      const v = (k: string, unit = '') => (d ? `${d[k]}${unit}` : '');
+      cam.style.setProperty('--s', d ? v('s') : '1');
+      cam.style.setProperty('--tx', d ? v('tx', '%') : '0%');
+      cam.style.setProperty('--ty', d ? v('ty', '%') : '0%');
+      if (d) {
+        cam.style.setProperty('--x', v('x', '%'));
+        cam.style.setProperty('--y', v('y', '%'));
+        cam.style.setProperty('--w', v('w', '%'));
+        cam.style.setProperty('--h', v('h', '%'));
+      }
+      cam.style.setProperty('--spot', d ? '1' : '0');
+      cam.style.setProperty('--dim', d ? '0.5' : '0');
+    };
+    const mq = window.matchMedia('(max-width: 960px)');
+    let io: IntersectionObserver | null = null;
+    const observe = () => {
+      io?.disconnect();
+      io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          const i = Number((e.target as HTMLElement).dataset.step);
+          if (e.isIntersecting) set(i);
+          else if (i === 0 && e.boundingClientRect.top > 0 && active === 0) set(-1);
+        }
+      }, { rootMargin: mq.matches ? '-58% 0px -30% 0px' : '-46% 0px -46% 0px' });
+      steps.forEach((s) => io!.observe(s));
+    };
+    observe();
+    mq.addEventListener('change', observe);
+  });
+</script>

@@ -1,5 +1,4 @@
-/* LeadCommand design tokens — single source for color, type, space, motion.
-   Two surfaces: "paper" (editorial, light) and "instrument" (product, dark). */
+/* LeadCommand design tokens: the single source for color, type, space and motion. */
 @font-face {
   font-family: 'Instrument Sans';
   src: url('/fonts/instrument-sans-var.woff2') format('woff2-variations'), url('/fonts/instrument-sans-var.woff2') format('woff2');
@@ -28,43 +27,49 @@
   descent-override: 25%;
 }
 
+/* One surface family, matched to the product itself: deep navy, cool ink, one cyan signal.
+   Variable names are kept from the earlier paper/instrument system so every component inherits the change. */
 :root {
-  /* Paper — editorial surfaces */
-  --paper: #f5f4f0;
-  --paper-2: #edebe5;
-  --paper-3: #e3e0d8;
-  --ink: #0d0f12;
-  --ink-2: #2b2f36;
-  --muted: #5f6570;
-  --faint: #646a73;
-  --rule: rgb(13 15 18 / 0.11);
-  --rule-strong: rgb(13 15 18 / 0.22);
+  color-scheme: dark;
 
-  /* Instrument — product surfaces */
-  --inst: #0b0d10;
-  --inst-1: #101318;
-  --inst-2: #151920;
-  --inst-3: #1c212a;
-  --inst-4: #262c37;
+  /* Page surfaces */
+  --paper: #05080f;
+  --paper-2: #090e18;
+  --paper-3: #0f1622;
+  --ink: #f2f5fa;
+  --ink-2: #c4ccd8;
+  --muted: #8f9aac;
+  --faint: #76818f;
+  --rule: rgb(255 255 255 / 0.075);
+  --rule-strong: rgb(255 255 255 / 0.15);
+
+  /* Instrument: deeper surfaces that frame the product */
+  --inst: #03050b;
+  --inst-1: #070b14;
+  --inst-2: #0b111c;
+  --inst-3: #111a28;
+  --inst-4: #1a2434;
   --inst-rule: rgb(255 255 255 / 0.07);
-  --inst-rule-strong: rgb(255 255 255 / 0.13);
-  --inst-text: #e9ebee;
-  --inst-text-2: #b8bec7;
-  --inst-muted: #a0a6b0;
-  --inst-faint: #868d98;
+  --inst-rule-strong: rgb(255 255 255 / 0.14);
+  --inst-text: #f2f5fa;
+  --inst-text-2: #c4ccd8;
+  --inst-muted: #9aa5b6;
+  --inst-faint: #808b9b;
 
-  /* Signal — the single brand accent. Used for live state & focus, never decoration. */
-  --signal: #ff5b1f;
-  --signal-ink: #b5380a;           /* accessible on paper and paper-2 (≥4.98:1) */
-  --signal-wash: rgb(255 91 31 / 0.12);
+  /* Signal: the product's own accent. Live state, focus and emphasis, never decoration. */
+  --signal: #38bdf8;
+  --signal-ink: #7dd3fc;           /* text-weight accent on dark surfaces (≥ 11:1 on --paper) */
+  --signal-deep: #0ea5e9;
+  --signal-wash: rgb(56 189 248 / 0.12);
+  --ok: #4ade80;
+  --warn: #fbbf24;
 
-  /* Data — muted, distinguishable, colorblind-considered */
+  /* Data: muted, distinguishable, colorblind-considered */
   --d-steel: #6f93c4;
   --d-sage: #4fa883;
   --d-amber: #d6a23f;
-  --d-clay: #d0634a;
+  --d-clay: #e0765d;
   --d-slate: #8a94a6;
-  /* Validated categorical slots for charts/maps on instrument surfaces (dataviz validator: all-pairs pass, dark #0d1015) */
   --s1: #338ced; --s2: #e76624; --s3: #00a888;
   --d-steel-wash: rgb(111 147 196 / 0.16);
   --d-sage-wash: rgb(79 168 131 / 0.16);
@@ -74,31 +79,33 @@
   /* Type */
   --font-sans: 'Instrument Sans', 'Instrument Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --t-display: clamp(2.45rem, 1.6rem + 3.3vw, 4.1rem);
-  --t-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.55rem);
+  --t-hero: clamp(3rem, 1.2rem + 6.4vw, 7.25rem);
+  --t-display: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem);
+  --t-h2: clamp(2rem, 1.3rem + 2.4vw, 3.4rem);
   --t-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
-  --t-lead: clamp(1.06rem, 1rem + 0.25vw, 1.2rem);
+  --t-lead: clamp(1.06rem, 1rem + 0.3vw, 1.24rem);
   --t-body: 1rem;
   --t-small: 0.875rem;
   --t-micro: 0.72rem;
 
   /* Space & layout */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
-  --section-y: clamp(64px, 7vw, 112px);
-  --max: 1240px;
-  --gutter: clamp(20px, 4vw, 40px);
-  --r-1: 4px; --r-2: 6px; --r-3: 10px; --r-4: 14px;
+  --section-y: clamp(88px, 10vw, 168px);
+  --max: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --r-1: 4px; --r-2: 8px; --r-3: 12px; --r-4: 18px;
 
-  /* Elevation (instrument) */
-  --shadow-inst: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(10 12 16 / 0.55), 0 12px 24px -12px rgb(10 12 16 / 0.35);
-  --shadow-paper: 0 1px 2px rgb(13 15 18 / 0.06), 0 8px 24px -12px rgb(13 15 18 / 0.18);
+  /* Elevation */
+  --shadow-inst: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 40px 120px -40px rgb(0 0 0 / 0.9), 0 18px 40px -20px rgb(0 0 0 / 0.7);
+  --shadow-paper: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 60px -24px rgb(0 0 0 / 0.8);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 420ms;
+  --ease-film: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 140ms; --dur-2: 260ms; --dur-3: 520ms; --dur-4: 1100ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
 }

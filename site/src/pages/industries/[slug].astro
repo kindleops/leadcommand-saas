@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProductDemo from '../../demos/ProductDemo';
-import { VERTICALS, INDUSTRY_COPY, INDUSTRY_MODULES, STATUS_META, STAGE_GROUPS, DEMO_VERTICALS, inlineName, type VerticalConfig, type DemoVerticalId } from '../../verticals';
+import Film from '../../components/product/Film.astro';
+import { VERTICALS, INDUSTRY_COPY, INDUSTRY_MODULES, STATUS_META, STAGE_GROUPS, inlineName, type VerticalConfig } from '../../verticals';
 import { SOLUTIONS_NAV, CTA } from '../../config/site';
 import { UNIVERSAL } from '../../config/universal';
 
@@ -11,7 +11,6 @@ export function getStaticPaths() {
 const { v } = Astro.props as { v: VerticalConfig };
 const copy = INDUSTRY_COPY[v.id]!;
 const meta = STATUS_META[v.status];
-const hasDemo = (DEMO_VERTICALS as readonly string[]).includes(v.id);
 const available = v.status === 'available';
 const T = v.terminology;
 const groups = ([0, 1, 2, 3] as const).map((g) => ({ name: STAGE_GROUPS[g], stages: v.stages.filter((s) => s.group === g) }));
@@ -50,9 +49,7 @@ const ld = {
         ) : (
           <>
             <a class="btn btn--primary" href={`/access?industry=${v.id}`} data-track={`cta_industry_${v.id}_early`}>Join early access <span class="arrow" aria-hidden="true">→</span></a>
-            {hasDemo
-              ? <a class="btn btn--secondary" href="#configuration-demo" data-track={`cta_industry_${v.id}_demo`}>Explore the preview</a>
-              : <a class="btn btn--secondary" href="/platform" data-track={`cta_industry_${v.id}_platform`}>See the platform</a>}
+            <a class="btn btn--secondary" href="/platform" data-track={`cta_industry_${v.id}_platform`}>See the platform</a>
           </>
         )}
       </div>
@@ -93,17 +90,17 @@ const ld = {
     </div>
   </section>
 
-  {hasDemo && (
-    <section class="section band-inst demo-band" id="configuration-demo" aria-labelledby="demo-h">
+  {available && (
+    <section class="section film-band" aria-labelledby="film-h">
       <div class="wrap">
         <div class="sh sh--split">
           <div class="stack-3">
-            <p class="label"><span class="idx">●</span>{available ? 'Operate it' : 'Preview'}</p>
-            <h2 class="h2" id="demo-h">{available ? 'Run the workspace.' : `Explore the ${inlineName(v.name)} configuration.`}</h2>
+            <p class="eyebrow">In production</p>
+            <h2 class="h2" id="film-h">Watch it work.</h2>
           </div>
-          <p class="lead">A sandbox workspace with fictional data, configured for {inlineName(v.name)}. Switch industries to compare. Nothing is sent.</p>
+          <p class="lead">Recorded in LeadCommand: a seller names a price, the deal moves through the pipeline, the property is found on the map, and the offer is priced with evidence.</p>
         </div>
-        <ProductDemo client:visible vertical={v.id as DemoVerticalId} switcher initial="pipeline" />
+        <Film id="industry-film" />
       </div>
     </section>
   )}
@@ -250,11 +247,11 @@ const ld = {
   .crumbs { font-size: 0.75rem; color: var(--muted); }
   .crumbs a { color: var(--muted); }
   .badge { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; border: 1px solid var(--rule-strong); margin-right: 10px; color: var(--ink-2); }
-  .badge--available { color: #1f7a55; border-color: rgb(31 122 85 / 0.4); }
+  .badge--available { color: var(--ok); border-color: rgb(74 222 128 / 0.4); }
   .section--tight { padding-block: clamp(40px, 5vw, 72px); }
   .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
-  .lines { list-style: none; border-top: 1px solid var(--ink); }
+  .lines { list-style: none; border-top: 1px solid var(--rule-strong); }
   .lines li { padding: 16px 0 16px 26px; border-bottom: 1px solid var(--rule); position: relative; }
   .lines li::before { content: ''; position: absolute; left: 2px; top: 1.45em; width: 8px; height: 8px; background: var(--signal); }
 
@@ -267,7 +264,7 @@ const ld = {
   .phase__stages .mono { font-size: 0.72rem; color: var(--inst-muted); min-width: 2.6em; }
   @media (max-width: 860px) { .phases { grid-template-columns: 1fr 1fr; } .phase:nth-child(3) { padding-left: 0; border-left: 0; } .phase { padding-bottom: 18px; } }
   @media (max-width: 520px) { .phases { grid-template-columns: 1fr; } .phase + .phase { padding-left: 0; border-left: 0; } }
-  .demo-band { padding-top: 0; }
+  .film-band { padding-top: clamp(48px, 6vw, 88px); }
 
   .recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   .rec { border: 1px solid var(--rule); border-radius: var(--r-3); padding: 16px 18px; background: var(--paper); }
@@ -279,7 +276,7 @@ const ld = {
   .rec__fields dd { margin: 0; color: var(--muted); font-size: 0.72rem; text-align: right; }
   .note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
 
-  .autos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .autos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border-top: 1px solid var(--rule-strong); }
   .auto { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--rule); }
   .auto h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
   .auto__hr { font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal-ink); border: 1px solid currentColor; padding: 1px 6px; border-radius: 3px; }
@@ -287,7 +284,7 @@ const ld = {
   .auto dt { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; padding-top: 3px; }
   .auto dd { margin: 0; color: var(--ink-2); }
 
-  .tpls { list-style: none; border-top: 1px solid var(--ink); }
+  .tpls { list-style: none; border-top: 1px solid var(--rule-strong); }
   .tpls li { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
   .tpls__h { display: flex; justify-content: space-between; gap: 10px; }
   .tpls__h .mono { font-size: 0.7rem; color: var(--muted); }
@@ -302,13 +299,13 @@ const ld = {
   .tbl tbody th { font-weight: 560; }
   .tbl__sub { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
   .pill { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; color: var(--muted); }
-  .pill--available { color: #1f7a55; }
+  .pill--available { color: var(--ok); }
   .pill--rollout { color: var(--signal-ink); }
   .onb { list-style: none; display: grid; gap: 12px; }
   .onb li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; }
   .onb .mono { color: var(--signal-ink); font-size: 0.75rem; padding-top: 3px; }
 
-  .caps { list-style: none; border-top: 1px solid var(--ink); }
+  .caps { list-style: none; border-top: 1px solid var(--rule-strong); }
   .caps li { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 0.92rem; }
   .caps span { color: var(--ink-2); }
   @media (max-width: 620px) { .caps li { grid-template-columns: 1fr; gap: 4px; } }
