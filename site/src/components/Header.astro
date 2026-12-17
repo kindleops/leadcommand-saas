@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { PRODUCT_NAV, SOLUTIONS_NAV, CTA } from '../config/site';
+import { PRODUCT_NAV, SOLUTIONS_NAV, INDUSTRY_NAV, CTA } from '../config/site';
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
@@ -39,13 +39,37 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           </div>
         </li>
         <li class="hdr__item" data-menu>
-          <button class="hdr__trigger" aria-expanded="false" aria-controls="menu-solutions" data-menu-btn>
-            Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          <button class="hdr__trigger" aria-expanded="false" aria-controls="menu-industries" data-menu-btn>
+            Industries <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
           </button>
-          <div class="menu menu--narrow" id="menu-solutions" hidden data-menu-panel>
-            <ul>
-              {SOLUTIONS_NAV.map((l) => <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span></a></li>)}
-            </ul>
+          <div class="menu menu--ind" id="menu-industries" hidden data-menu-panel>
+            <div class="menu__ind">
+              <div class="menu__col">
+                <p class="label"><span class="st st--available">Available</span></p>
+                <ul>
+                  {INDUSTRY_NAV.available.map((l) => <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span><span class="menu__n">In production today</span></a></li>)}
+                  {SOLUTIONS_NAV.map((l) => <li><a href={l.href} class="menu__link menu__link--sub"><span class="menu__t">{l.label}</span></a></li>)}
+                </ul>
+              </div>
+              <div class="menu__col">
+                <p class="label"><span class="st">Preview</span></p>
+                <ul>{INDUSTRY_NAV.preview.map((l) => <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span></a></li>)}</ul>
+              </div>
+              <div class="menu__col">
+                <p class="label"><span class="st">Planned</span></p>
+                <ul>{INDUSTRY_NAV.planned.map((l) => <li><a href={l.href} class="menu__link"><span class="menu__t">{l.label}</span></a></li>)}</ul>
+              </div>
+              <div class="menu__aside">
+                <a href="/industries" class="menu__feature">
+                  <span class="menu__t">All industries</span>
+                  <span class="menu__n">One platform, configured per industry. See what is available, in preview, and planned.</span>
+                </a>
+                <a href="/industries/enterprise" class="menu__feature">
+                  <span class="menu__t">Enterprise</span>
+                  <span class="menu__n">Custom volume, migration, and configuration.</span>
+                </a>
+              </div>
+            </div>
           </div>
         </li>
         <li><a href="/platform" class:list={['hdr__a', { on: isActive('/platform') }]}>Platform</a></li>
@@ -71,9 +95,12 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
         {PRODUCT_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         <li><a href="/tour">Interactive tour</a></li>
       </ul>
-      <p class="label">Solutions</p>
+      <p class="label">Industries</p>
       <ul class="mnav__list">
-        {SOLUTIONS_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/industries">All industries</a></li>
+        {INDUSTRY_NAV.available.map((l) => <li><a href={l.href}>{l.label} <span class="mnav__st">Available</span></a></li>)}
+        {INDUSTRY_NAV.preview.map((l) => <li><a href={l.href}>{l.label} <span class="mnav__st">Preview</span></a></li>)}
+        <li><a href="/industries/enterprise">Enterprise</a></li>
       </ul>
       <p class="label">Company</p>
       <ul class="mnav__list">
@@ -107,6 +134,14 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
   .menu { position: absolute; top: calc(100% + 10px); left: -12px; width: min(720px, 90vw); background: #fbfaf8; border: 1px solid var(--rule); border-radius: var(--r-3); box-shadow: var(--shadow-paper); padding: var(--s-5); animation: menu-in var(--dur-2) var(--ease-out); }
   .menu--narrow { width: 260px; padding: var(--s-3); }
+  .menu--ind { width: min(980px, 94vw); left: -160px; }
+  .menu__ind { display: grid; grid-template-columns: 1.1fr 0.9fr 1fr 1.1fr; gap: var(--s-5); }
+  .menu__ind ul { list-style: none; margin: 0; }
+  .menu__link--sub { padding-left: 18px; }
+  .menu__link--sub .menu__t { font-weight: 450; color: var(--ink-2); font-size: 0.9rem; }
+  .st { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .st--available { color: #1f7a55; }
+  .mnav__st { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
   @keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
   .menu__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s-5); }
   .menu ul { list-style: none; display: grid; gap: 2px; margin-top: var(--s-3); }
@@ -155,9 +190,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     const btn = it.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
     const panel = it.querySelector<HTMLElement>('[data-menu-panel]')!;
     let t: number | undefined;
-    const open = () => { closeAll(it); btn.setAttribute('aria-expanded', 'true'); panel.hidden = false; };
+    let openedAt = 0;
+    const open = () => { if (panel.hidden) openedAt = Date.now(); closeAll(it); btn.setAttribute('aria-expanded', 'true'); panel.hidden = false; };
     const close = () => { btn.setAttribute('aria-expanded', 'false'); panel.hidden = true; };
-    btn.addEventListener('click', () => (panel.hidden ? open() : close()));
+    // A click right after hover-open is the same intent: keep the menu open instead of toggling it shut.
+    btn.addEventListener('click', () => (panel.hidden ? open() : Date.now() - openedAt < 500 ? undefined : close()));
     it.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') { clearTimeout(t); open(); } });
     it.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') t = window.setTimeout(close, 140); });
     it.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); btn.focus(); } });

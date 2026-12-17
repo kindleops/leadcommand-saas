@@ -8,6 +8,7 @@ export interface IntakeInput {
   email: string;
   company?: string;
   role?: string;
+  industry?: string;
   team_size?: string;
   monthly_volume?: string;
   markets?: string;
@@ -17,11 +18,18 @@ export interface IntakeInput {
 }
 
 const LIMITS: Record<keyof Omit<IntakeInput, 'kind'>, number> = {
-  name: 120, email: 254, company: 160, role: 80, team_size: 40, monthly_volume: 40,
+  name: 120, email: 254, company: 160, role: 80, industry: 40, team_size: 40, monthly_volume: 40,
   markets: 300, current_stack: 400, message: 4000, source_path: 200,
 };
 
+/** Vertical ids from the site's vertical registry, plus 'other'. Kept in sync by a unit test. */
+export const INDUSTRY_OPTIONS = [
+  'real-estate', 'home-services', 'roofing', 'solar', 'b2b-sales', 'marketing-agencies', 'automotive',
+  'mortgage', 'insurance', 'recruiting', 'professional-services', 'other',
+] as const;
+
 const OPTIONS: Partial<Record<keyof IntakeInput, readonly string[]>> = {
+  industry: INDUSTRY_OPTIONS,
   team_size: ['Just me', '2–5', '6–15', '16–50', '50+'],
   monthly_volume: ['Under 5,000', '5,000–25,000', '25,000–100,000', '100,000+', 'Not sure yet'],
 };

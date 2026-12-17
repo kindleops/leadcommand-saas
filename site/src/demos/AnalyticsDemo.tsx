@@ -1,26 +1,25 @@
 import { useMemo, useState } from 'react';
-import { FUNNEL_SERIES, NUMBER_PERF, TEMPLATE_PERF, WEEKS } from '../data/demo';
+import { WEEKS } from './data';
 import { LineChart } from './LineChart';
-import { WithDemo } from './store';
+import { WithDemo, useDemo } from './store';
 
-const METRICS = [
-  { key: 'sent', label: 'Messages sent' },
-  { key: 'replies', label: 'Replies' },
-  { key: 'qualified', label: 'Qualified leads' },
-  { key: 'offers', label: 'Offers made' },
-] as const;
-type MetricKey = (typeof METRICS)[number]['key'];
+type MetricKey = 'sent' | 'replies' | 'qualified' | 'offers';
 type TplKey = 'sent' | 'reply' | 'positive' | 'optout';
 
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
 
 function Analytics() {
+  const { data } = useDemo();
+  const A = data.analytics;
+  const METRICS = A.metrics as { key: MetricKey; label: string }[];
+  const TEMPLATE_PERF = A.templates;
+  const NUMBER_PERF = A.senders;
   const [metric, setMetric] = useState<MetricKey>('replies');
   const [tab, setTab] = useState<'templates' | 'senders'>('templates');
   const [sort, setSort] = useState<{ key: TplKey; dir: 1 | -1 }>({ key: 'positive', dir: -1 });
-  const s = FUNNEL_SERIES;
+  const s = A.series as Record<MetricKey, number[]>;
   const totals = { sent: sum(s.sent), replies: sum(s.replies), qualified: sum(s.qualified), offers: sum(s.offers) };
-  const rows = useMemo(() => [...TEMPLATE_PERF].sort((a, b) => (a[sort.key] - b[sort.key]) * sort.dir), [sort]);
+  const rows = useMemo(() => [...TEMPLATE_PERF].sort((a, b) => (a[sort.key] - b[sort.key]) * sort.dir), [sort, TEMPLATE_PERF]);
   const th = (key: TplKey, label: string) => (
     <th className="r" aria-sort={sort.key === key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
       <button onClick={() => setSort((p) => ({ key, dir: p.key === key ? ((-p.dir) as 1 | -1) : -1 }))}>{label}{sort.key === key ? (sort.dir === 1 ? ' ↑' : ' ↓') : ''}</button>
@@ -35,7 +34,7 @@ function Analytics() {
             <span className="ix-cap">{m.label}</span>
             <span className="ix-kpi__v">{totals[m.key].toLocaleString()}</span>
             <span className="ix-kpi__d" style={{ color: 'var(--mu)' }}>
-              {m.key === 'sent' ? '8 weeks' : `${((totals[m.key] / totals.sent) * 100).toFixed(m.key === 'offers' ? 2 : 1)}% of sent`}
+              {m.key === 'sent' ? '8 weeks' : `${((totals[m.key] / totals.sent) * 100).toFixed(m.key === 'offers' ? 2 : 1)}% of ${METRICS[0]!.label.toLowerCase()}`}
             </span>
           </button>
         ))}
@@ -51,7 +50,7 @@ function Analytics() {
           <div className="ix-pane__head">
             <div className="ix-seg" role="group" aria-label="Breakdown">
               <button aria-pressed={tab === 'templates'} onClick={() => setTab('templates')}>Templates</button>
-              <button aria-pressed={tab === 'senders'} onClick={() => setTab('senders')}>Sender numbers</button>
+              <button aria-pressed={tab === 'senders'} onClick={() => setTab('senders')}>{A.senderTab}</button>
             </div>
           </div>
           <div className="ix-pane__body" style={{ overflowX: 'auto' }}>
@@ -64,7 +63,7 @@ function Analytics() {
               </table>
             ) : (
               <table className="ix-table">
-                <thead><tr><th>Number</th><th>Market</th><th className="r">Delivered %</th><th className="r">Reply %</th><th>Health</th></tr></thead>
+                <thead><tr><th>Sender</th><th>Group</th><th className="r">Delivered %</th><th className="r">Reply %</th><th>Health</th></tr></thead>
                 <tbody>{NUMBER_PERF.map((n) => (
                   <tr key={n.number}>
                     <td className="ix-mono">{n.number}</td><td>{n.market}</td><td className="r">{n.delivered.toFixed(1)}</td><td className="r">{n.reply.toFixed(1)}</td>
@@ -75,7 +74,7 @@ function Analytics() {
             )}
           </div>
           <p className="ix-muted" style={{ padding: '10px 12px', fontSize: 12, borderTop: '1px solid var(--ln)' }}>
-            {tab === 'templates' ? 'Sort by any column. Templates with high opt-out and low positive rates are flagged for retirement.' : 'Paused numbers stop sending automatically; a market never borrows another market’s numbers.'}
+            {tab === 'templates' ? 'Sort by any column. Templates with high opt-out and low positive rates are flagged for retirement.' : A.senderNote}
           </p>
         </section>
       </div>

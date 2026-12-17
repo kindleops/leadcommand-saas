@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { STAGES, STATUS_LABEL, fmtUSD, type Lead } from '../data/demo';
-import { useDemo, WithDemo, stageIndex } from './store';
+import type { DemoRecord as Lead } from './data';
+import { useDemo, WithDemo, statusLabel, fill } from './store';
 import { IconBan, IconClock, IconSend, IconShield } from './icons';
 
 const BUCKETS = [
@@ -13,19 +13,12 @@ const BUCKETS = [
 export const tempChip = (t: Lead['temp']) =>
   t === 'hot' ? 'ix-chip ix-chip--hot' : t === 'warm' ? 'ix-chip ix-chip--warm' : t === 'cold' ? 'ix-chip ix-chip--cold' : 'ix-chip';
 
-function suggestions(l: Lead): string[] {
-  switch (l.stage) {
-    case 'asking_price': return [`Thanks ${l.seller.split(' ')[0]}. Is the house in move-in condition, or does it need work?`, 'That’s helpful. When would you ideally like to close?'];
-    case 'property_condition': return ['Could I walk through the property this week? Thursday or Friday work?', 'Do you know roughly how old the roof and HVAC are?'];
-    case 'offer_interest': return ['Not an agent — I buy directly, as-is, no fees or commissions. What would you need to make it worthwhile?'];
-    case 'offer': return ['No rush at all. I’ll check back tomorrow morning — any questions in the meantime, just text me.'];
-    case 'formal_contract': return ['Great — I’ll send the agreement over for review today.'];
-    default: return ['Thanks for the update. I’ll follow up soon.'];
-  }
-}
-
 function Inbox() {
-  const { leads, selected, select, reply } = useDemo();
+  const { leads, selected, select, reply, data, stageIndex } = useDemo();
+  const STAGES = data.vertical.stages;
+  const T = data.vertical.terminology;
+  const first = selected.name.split(' ')[0]!;
+  const suggestions = (data.suggestions[selected.stage] ?? ['Thanks for the update. I’ll follow up soon.']).map((x) => fill(x, { first }));
   const [bucket, setBucket] = useState<(typeof BUCKETS)[number]['id']>('priority');
   const [draft, setDraft] = useState('');
   const [mobileView, setMobileView] = useState<'list' | 'thread'>('list');
@@ -55,7 +48,7 @@ function Inbox() {
                 onClick={() => { select(l.id); setMobileView('thread'); }}>
                 <span className="ix-row__top">
                   {l.status === 'new_reply' && <span className="ix-dot" aria-label="Unread" />}
-                  <span className="ix-row__name">{l.seller}</span>
+                  <span className="ix-row__name">{l.name}</span>
                   <span className="ix-row__time">{l.lastTouch}</span>
                 </span>
                 <span className="ix-row__msg">{last?.body}</span>
@@ -75,10 +68,10 @@ function Inbox() {
         <div className="ix-pane__head">
           <button className="ix-btn ix-inbox__back" onClick={() => setMobileView('list')} aria-label="Back to conversations">←</button>
           <div style={{ minWidth: 0 }}>
-            <div className="ix-strong">{selected.seller}</div>
-            <div className="ix-mono ix-muted">{selected.phone} · {selected.address}</div>
+            <div className="ix-strong">{selected.name}</div>
+            <div className="ix-mono ix-muted">{selected.phone} · {selected.title}</div>
           </div>
-          <span className="ix-chip ix-chip--ghost" style={{ marginLeft: 'auto' }}>{STATUS_LABEL[selected.status]}</span>
+          <span className="ix-chip ix-chip--ghost" style={{ marginLeft: 'auto' }}>{statusLabel(selected.status, T.contact)}</span>
         </div>
         <div className="ix-pane__body">
           <div className="ix-thread" aria-live="polite">
@@ -100,7 +93,7 @@ function Inbox() {
           ) : (
             <div className="stack-2" style={{ display: 'grid', gap: 8 }}>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {suggestions(selected).map((s) => (
+                {suggestions.map((s) => (
                   <button key={s} className="ix-chip ix-chip--ghost" style={{ height: 'auto', padding: '5px 8px', whiteSpace: 'normal', textAlign: 'left' }} onClick={() => setDraft(s)}>
                     {s.length > 64 ? s.slice(0, 62) + '…' : s}
                   </button>
@@ -108,21 +101,21 @@ function Inbox() {
               </div>
               <form onSubmit={(e) => { e.preventDefault(); send(draft); }} style={{ display: 'flex', gap: 8, alignItems: 'flex-end' }}>
                 <label className="sr-only" htmlFor="ix-draft">Reply</label>
-                <textarea id="ix-draft" className="ix-textarea" rows={2} placeholder={`Reply to ${selected.seller.split(' ')[0]}…`} value={draft} onChange={(e) => setDraft(e.target.value)} />
+                <textarea id="ix-draft" className="ix-textarea" rows={2} placeholder={`Reply to ${first}…`} value={draft} onChange={(e) => setDraft(e.target.value)} />
                 <button type="submit" className="ix-btn ix-btn--primary" disabled={!draft.trim()}><IconSend size={14} /> Queue</button>
               </form>
-              <div className="ix-row__top ix-mono ix-faint"><IconClock size={12} /> Sends inside the seller’s 8 AM–9 PM local window</div>
+              <div className="ix-row__top ix-mono ix-faint"><IconClock size={12} /> {data.labels.windowNote}</div>
             </div>
           )}
         </div>
       </div>
 
       <div className="ix-pane ix-inbox__ctx">
-        <div className="ix-pane__head"><span className="ix-cap">Property context</span></div>
+        <div className="ix-pane__head"><span className="ix-cap">{data.labels.context}</span></div>
         <div className="ix-pane__body">
           <div className="ix-section">
-            <div className="ix-strong" style={{ fontSize: 14 }}>{selected.address}</div>
-            <div className="ix-muted">{selected.city}, {selected.state} · {selected.type}</div>
+            <div className="ix-strong" style={{ fontSize: 14 }}>{selected.title}</div>
+            <div className="ix-muted">{selected.place} · {selected.kind}</div>
             <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 8 }}>
               {selected.signals.map((s) => <span key={s} className="ix-chip">{s}</span>)}
             </div>
@@ -136,11 +129,7 @@ function Inbox() {
           </div>
           <div className="ix-section">
             <dl className="ix-kv">
-              <dt>Est. value</dt><dd>{fmtUSD(selected.value)}</dd>
-              <dt>Equity</dt><dd>{selected.equity}%</dd>
-              <dt>Owned</dt><dd>{selected.owned} yrs</dd>
-              {selected.asking && <><dt>Asking</dt><dd>{fmtUSD(selected.asking)}</dd></>}
-              {selected.sqft > 0 && <><dt>Beds / baths</dt><dd>{selected.beds} / {selected.baths} · {selected.sqft.toLocaleString()} sf</dd></>}
+              {selected.facts.flatMap((f) => [<dt key={`t-${f.label}`}>{f.label}</dt>, <dd key={`d-${f.label}`}>{f.value}</dd>])}
             </dl>
           </div>
           <div className="ix-section">

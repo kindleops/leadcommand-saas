@@ -33,7 +33,7 @@
 .hc__tag { font-family: var(--font-mono); font-size: 10.5px; padding: 3px 7px; border-radius: 4px; background: rgb(255 91 31 / 0.14); color: #ffa27d; }
 .hc__ext { font-family: var(--font-mono); font-size: 10.5px; color: var(--inst-text-2); }
 
-.hc__rail { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 14px 12px 10px; }
+.hc__rail { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 14px 12px 10px; }
 .hc__rail span { height: 5px; border-radius: 3px; background: var(--inst-4); transition: background var(--dur-3) var(--ease); }
 .hc__rail span.on { background: var(--inst-text-2); }
 .hc__rail span.cur { background: var(--signal); }

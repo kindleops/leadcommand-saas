@@ -82,11 +82,11 @@ async function handleIntake(req: Request, env: Env): Promise<Response> {
   const ref = 'LC-' + id.slice(0, 8).toUpperCase();
   const i = v.value;
   await env.DB.prepare(
-    `INSERT INTO intake (id, kind, name, email, company, role, team_size, monthly_volume, markets, current_stack, message, source_path, ip_hash, user_agent)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)`,
+    `INSERT INTO intake (id, kind, name, email, company, role, team_size, monthly_volume, markets, current_stack, message, source_path, ip_hash, user_agent, industry)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)`,
   ).bind(id, i.kind, i.name, i.email, i.company ?? null, i.role ?? null, i.team_size ?? null, i.monthly_volume ?? null,
     i.markets ?? null, i.current_stack ?? null, i.message ?? null, i.source_path ?? null, ipHash,
-    (req.headers.get('user-agent') ?? '').slice(0, 200)).run();
+    (req.headers.get('user-agent') ?? '').slice(0, 200), i.industry || null).run();
   return json({ ok: true, ref });
 }
 

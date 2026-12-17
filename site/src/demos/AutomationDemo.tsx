@@ -2,60 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useDemo, WithDemo } from './store';
 import { IconBolt, IconCheck, IconPlay, IconShield, IconSpark, IconArrowRight } from './icons';
 
-type Node = { k: 'event' | 'classify' | 'guards' | 'decision' | 'outcome'; title: string; lines: string[]; tone?: 'ok' | 'warn' | 'stop' };
-type Scenario = { id: string; label: string; inbound: string; at: string; nodes: Node[] };
-
-const SCENARIOS: Scenario[] = [
-  { id: 'price', label: 'Seller names a price', inbound: 'I was thinking around 175 but open to talk', at: '9:03 AM local',
-    nodes: [
-      { k: 'event', title: 'Inbound SMS', lines: ['From (555) 010-2041 · thread L-2041', 'Delivered via sender (555) 010-0101'] },
-      { k: 'classify', title: 'Intent: Gives asking price', lines: ['Extracted asking price: $175,000', 'Sentiment: open · Language: English'] },
-      { k: 'guards', title: 'Guards passed', lines: ['Not suppressed · Not opted out', 'Inside 8 AM–9 PM local window'], tone: 'ok' },
-      { k: 'decision', title: 'Advance S2 → S3 Asking price', lines: ['Temperature → Hot', 'Recommend condition question template'] },
-      { k: 'outcome', title: 'Operator notified, follow-up staged', lines: ['Thread moved to Priority', 'Reply drafted for review'] },
-    ] },
-  { id: 'stop', label: 'Seller opts out', inbound: 'STOP', at: '6:20 AM local',
-    nodes: [
-      { k: 'event', title: 'Inbound SMS', lines: ['From (555) 010-1998 · thread L-1998'] },
-      { k: 'classify', title: 'Intent: Opt-out', lines: ['Binding opt-out detected', 'Covers STOP and plain-language requests'] },
-      { k: 'guards', title: 'Suppression enforced', lines: ['Number added to suppression list', '2 pending messages cancelled'], tone: 'stop' },
-      { k: 'decision', title: 'No reply — ever', lines: ['Contactability → Opted out', 'All future sends blocked at queue'] },
-      { k: 'outcome', title: 'Thread moved to Suppressed', lines: ['Audit trail recorded', 'Excluded from every campaign'] },
-    ] },
-  { id: 'wrong', label: 'Wrong number', inbound: 'Wrong number, I don’t own any house', at: '11:15 AM local',
-    nodes: [
-      { k: 'event', title: 'Inbound SMS', lines: ['From (555) 010-2033 · property 55 Cobble Creek Ct'] },
-      { k: 'classify', title: 'Intent: Wrong number', lines: ['Phone marked wrong for this owner'] },
-      { k: 'guards', title: 'Phone retired', lines: ['Number excluded from future targeting'], tone: 'warn' },
-      { k: 'decision', title: 'Contact resolution waterfall', lines: ['Property stays active', 'Next eligible contact selected'] },
-      { k: 'outcome', title: 'Ownership check queued to next contact', lines: ['Scheduled inside local window', 'Same sender for continuity'] },
-    ] },
-  { id: 'late', label: 'Reply after hours', inbound: 'Yes I’d sell if the price is right', at: '10:47 PM local',
-    nodes: [
-      { k: 'event', title: 'Inbound SMS', lines: ['From (555) 010-2029 · thread L-2029'] },
-      { k: 'classify', title: 'Intent: Interested', lines: ['Conditional interest · Language: English'] },
-      { k: 'guards', title: 'Quiet hours — deferred', lines: ['10:47 PM is outside 8 AM–9 PM local', 'Reply held until 8:00 AM'], tone: 'warn' },
-      { k: 'decision', title: 'Advance S1 → S2 Interest probe', lines: ['Temperature → Warm'] },
-      { k: 'outcome', title: 'Reply queued for 8:00 AM', lines: ['Operator sees it first in New replies'] },
-    ] },
-  { id: 'offer', label: 'Seller asks for an offer', inbound: 'What would you pay for it?', at: '2:30 PM local',
-    nodes: [
-      { k: 'event', title: 'Inbound SMS', lines: ['From (555) 010-2038 · thread L-2038'] },
-      { k: 'classify', title: 'Intent: Requests offer', lines: ['Condition and asking price already captured'] },
-      { k: 'guards', title: 'Guards passed', lines: ['Contactable · Inside local window'], tone: 'ok' },
-      { k: 'decision', title: 'Offer prepared — human review required', lines: ['Offers are never sent automatically', 'Deal math attached for the operator'] },
-      { k: 'outcome', title: 'Review task created', lines: ['Appears in Needs review', 'Operator approves, edits, or declines'] },
-    ] },
-];
-
 const ICON = { event: IconBolt, classify: IconSpark, guards: IconShield, decision: IconArrowRight, outcome: IconCheck };
 
 function Automation() {
-  const { log } = useDemo();
+  const { log, data } = useDemo();
+  const SCENARIOS = data.scenarios;
   const [sid, setSid] = useState(SCENARIOS[0]!.id);
   const [step, setStep] = useState(5);
   const timer = useRef<number | undefined>(undefined);
-  const sc = SCENARIOS.find((s) => s.id === sid)!;
+  const sc = SCENARIOS.find((s) => s.id === sid) ?? SCENARIOS[0]!;
 
   const run = (id: string) => {
     window.clearInterval(timer.current);
@@ -69,7 +24,7 @@ function Automation() {
       if (i >= 5) window.clearInterval(timer.current);
     }, 280);
     const s = SCENARIOS.find((x) => x.id === id)!;
-    log(`Automation: “${s.label}” → ${s.nodes[3]!.title}`, s.id === 'stop' ? 'guard' : 'stage');
+    log(`Automation: “${s.label}” → ${s.nodes[3]!.title}`, s.guard ? 'guard' : 'stage');
   };
   useEffect(() => () => window.clearInterval(timer.current), []);
 

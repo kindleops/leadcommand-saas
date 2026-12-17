@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import IntakeForm from '../components/IntakeForm.astro';
 import { FOUNDING } from '../config/plans';
 ---
-<Base title="Request founding access" description="Apply for founding access to LeadCommand — the operating system for real estate acquisitions. Guided onboarding, data migration, and founding pricing.">
+<Base title="Request founding access" description="Apply for founding access to LeadCommand, the command center for every lead. Real estate teams are onboarded now; teams in other industries can join early access.">
   <section class="section">
     <div class="wrap split">
       <div class="stack-5">
         <p class="label"><span class="idx">●</span>Founding access</p>
         <h1 class="h2">Apply to be one of the first {FOUNDING.seats} teams on LeadCommand.</h1>
         <p class="lead">Founding customers are onboarded personally. Tell us about your operation and we’ll reply by email.</p>
+        <p class="body-2 early">Founding access is open to real estate acquisition teams, where LeadCommand runs in production. In another industry? Choose it in the form to join early access. We’ll review your configuration with you before it ships, with no commitment.</p>
         <ul class="ticks">{FOUNDING.includes.map((i) => <li>{i}</li>)}</ul>
         <div class="how">
           <p class="label">What happens next</p>
@@ -21,7 +22,7 @@ import { FOUNDING } from '../config/plans';
         </div>
       </div>
       <div class="card">
-        <IntakeForm kind="access" submitLabel="Submit application" fields={['name', 'email', 'company', 'role', 'team_size', 'monthly_volume', 'markets', 'current_stack', 'message']} />
+        <IntakeForm kind="access" submitLabel="Submit application" fields={['name', 'email', 'company', 'industry', 'role', 'team_size', 'monthly_volume', 'markets', 'current_stack', 'message']} />
       </div>
     </div>
   </section>
@@ -33,6 +34,7 @@ import { FOUNDING } from '../config/plans';
   .ticks { list-style: none; display: grid; gap: 10px; }
   .ticks li { position: relative; padding-left: 22px; color: var(--ink-2); }
   .ticks li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; background: var(--signal); }
+  .early { padding: 12px 14px; background: var(--paper-2); border-left: 2px solid var(--rule-strong); }
   .how { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--rule); }
   .how ol { list-style: none; display: grid; gap: 14px; counter-reset: s; }
   .how li { display: grid; gap: 2px; padding-left: 34px; position: relative; counter-increment: s; }

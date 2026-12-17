@@ -1,0 +1,200 @@
+/**
+ * SYNTHETIC DEMONSTRATION DATA: B2B sales (preview configuration).
+ * Every person, company, phone number, and figure is fictional. Phone numbers use the
+ * 555-01xx range reserved for fiction; email domains use example.com.
+ */
+import { b2bSales } from '../../verticals/configs/b2b-sales';
+import { fmtUSD, type DemoDataset } from './types';
+
+export const B2B_SALES: DemoDataset = {
+  vertical: b2bSales,
+  workspace: 'Brightline Software',
+  tagline: 'Preview',
+  labels: {
+    context: 'Account context', amount: 'ACV', worksheet: 'Opportunity', search: 'Search prospects, accounts, apps…',
+    windowNote: 'Email sends in the prospect’s business hours; SMS only to prospects who opted in',
+  },
+  records: [
+    {
+      id: 'O-3304', name: 'Rachel Kim', phone: '(555) 010-3304', title: 'Harborline Logistics', place: 'VP Operations · 420 employees', kind: 'Mid-market',
+      facts: [{ label: 'Fit score', value: '91' }, { label: 'Contacts engaged', value: '3 of 5' }, { label: 'Industry', value: 'Logistics' }, { label: 'Territory', value: 'West' }],
+      worksheet: [{ label: 'Annual value', value: fmtUSD(48000), strong: true }, { label: 'Expected close', value: 'Mar 28' }, { label: 'Champion', value: 'Rachel Kim', tone: 'good' }, { label: 'Economic buyer', value: 'Identified', tone: 'good' }, { label: 'Competitor', value: 'Incumbent spreadsheet' }],
+      signals: ['3 contacts engaged', 'Champion', 'Budget confirmed'], stage: 'proposal', status: 'new_reply', temp: 'hot', contact: 'contactable', score: 90, amount: 48000,
+      attrs: { range: 91, a: true, b: true }, lastTouch: '6m', x: 22, y: 40,
+      thread: [
+        { dir: 'out', body: 'Hi Rachel, attached is the proposal we discussed, with the rollout plan for both warehouses.', at: 'Mon 3:20' },
+        { dir: 'in', body: 'Thanks. Our CFO wants to see the security review before Friday. Can you send it?', at: 'Today 10:14', intent: 'Requests documents' },
+      ],
+      next: 'Send security pack; book CFO call',
+    },
+    {
+      id: 'O-3297', name: 'Tom Alvarez', phone: '(555) 010-3297', title: 'Copperleaf Foods', place: 'Director of Sales Ops · 180 employees', kind: 'SMB',
+      facts: [{ label: 'Fit score', value: '78' }, { label: 'Contacts engaged', value: '1 of 4' }, { label: 'Industry', value: 'Food distribution' }],
+      worksheet: [{ label: 'Annual value', value: fmtUSD(21600), strong: true }, { label: 'Expected close', value: 'Apr 15' }, { label: 'Economic buyer', value: 'Not identified', tone: 'bad' }],
+      signals: ['Single-threaded', 'Demo done'], stage: 'demo', status: 'needs_review', temp: 'warm', contact: 'contactable', score: 72, amount: 21600,
+      attrs: { range: 78, a: false, b: true }, lastTouch: '1d', x: 48, y: 30,
+      thread: [{ dir: 'in', body: 'Great demo. I need to bring this to my boss before next steps.', at: 'Yesterday', intent: 'Needs approval' }],
+      next: 'Multi-thread: add VP Sales and CFO',
+    },
+    {
+      id: 'O-3290', name: 'Nadia Petrov', phone: '(555) 010-3290', title: 'Northwind Clinics', place: 'COO · 950 employees', kind: 'Enterprise',
+      facts: [{ label: 'Fit score', value: '84' }, { label: 'Contacts engaged', value: '4 of 7' }, { label: 'Industry', value: 'Healthcare services' }],
+      worksheet: [{ label: 'Annual value', value: fmtUSD(126000), strong: true }, { label: 'Expected close', value: 'Mar 31' }, { label: 'Redlines', value: '2 open' }],
+      signals: ['Legal review', 'Multi-threaded'], stage: 'negotiation', status: 'active_communication', temp: 'hot', contact: 'contactable', score: 86, amount: 126000,
+      attrs: { range: 84, a: true, b: true }, lastTouch: '2h', x: 70, y: 52,
+      thread: [{ dir: 'in', body: 'Legal returned two redlines on liability. Can your counsel join a call Thursday?', at: 'Today 8:45', intent: 'Contract question' }],
+      next: 'Counsel call Thursday',
+    },
+    {
+      id: 'O-3285', name: 'Greg Holt', phone: '(555) 010-3285', title: 'Ironbridge Manufacturing', place: 'Plant Manager · 310 employees', kind: 'Mid-market',
+      facts: [{ label: 'Fit score', value: '69' }, { label: 'Contacts engaged', value: '1 of 3' }],
+      worksheet: [{ label: 'Annual value', value: fmtUSD(30000), strong: true }, { label: 'Meeting', value: 'Tue 2 PM' }],
+      signals: ['Meeting booked'], stage: 'discovery', status: 'scheduled', temp: 'warm', contact: 'contactable', score: 64, amount: 30000,
+      attrs: { range: 69, a: false, b: false }, lastTouch: '4h', x: 36, y: 68,
+      thread: [{ dir: 'in', body: 'Tuesday at 2 works. Send an invite.', at: 'Today 7:58', intent: 'Accepts meeting' }],
+      next: 'Discovery Tuesday 2 PM',
+    },
+    {
+      id: 'O-3279', name: 'Ines Duarte', phone: '(555) 010-3279', title: 'Lumen Property Group', place: 'Head of Leasing · 90 employees', kind: 'SMB',
+      facts: [{ label: 'Fit score', value: '73' }, { label: 'Sequence', value: 'Step 3 of 5' }],
+      worksheet: [{ label: 'Potential value', value: fmtUSD(14400) }],
+      signals: ['Opened 4 times'], stage: 'engaged', status: 'follow_up_due', temp: 'warm', contact: 'contactable', score: 58,
+      attrs: { range: 73, a: false, b: false }, lastTouch: '2d', x: 82, y: 30,
+      thread: [{ dir: 'in', body: 'Not this quarter, maybe Q3.', at: 'Mon', intent: 'Timing objection' }],
+      next: 'Pause sequence; reminder for June',
+    },
+    {
+      id: 'O-3271', name: 'Wes Turner', phone: '(555) 010-3271', title: 'Meridian Freight', place: 'Ops Lead · 260 employees', kind: 'Mid-market',
+      facts: [{ label: 'Fit score', value: '81' }],
+      worksheet: [{ label: 'Closed', value: fmtUSD(36000), strong: true, tone: 'good' }],
+      signals: ['Customer'], stage: 'won', status: 'scheduled', temp: 'hot', contact: 'contactable', score: 80, amount: 36000,
+      attrs: { range: 81, a: true, b: false }, lastTouch: '5d', x: 56, y: 78,
+      thread: [{ dir: 'in', body: 'Signed. Looking forward to kickoff.', at: 'Fri', intent: 'Closed won' }],
+      next: 'Kickoff with customer success',
+    },
+    {
+      id: 'O-3266', name: 'Jon Pryor', phone: '(555) 010-3266', title: 'Ashgrove Retail', place: 'IT Manager · 140 employees', kind: 'SMB',
+      facts: [{ label: 'Fit score', value: '52' }],
+      worksheet: [{ label: 'Status', value: 'Unsubscribed', tone: 'bad' }],
+      signals: ['Unsubscribed'], stage: 'prospecting', status: 'needs_review', temp: 'unscored', contact: 'opted_out', score: 0,
+      attrs: { range: 52, a: false, b: false }, lastTouch: '3h', x: 64, y: 18,
+      thread: [
+        { dir: 'out', body: 'Hi Jon, noticed Ashgrove is opening two new stores. Worth 20 minutes next week?', at: 'Today 9:00', auto: true },
+        { dir: 'in', body: 'Please remove me from your list', at: 'Today 9:20', intent: 'Opt-out' },
+      ],
+      next: 'Suppressed. No further outreach.',
+    },
+  ],
+  tasks: [
+    { id: 't1', title: 'Send security pack — Harborline Logistics', due: '11:00', lead: 'O-3304', done: false },
+    { id: 't2', title: 'Map org chart — Copperleaf Foods', due: '1:30', lead: 'O-3297', done: false },
+    { id: 't3', title: 'Redline review with counsel — Northwind Clinics', due: 'Thu', lead: 'O-3290', done: false },
+    { id: 't4', title: 'Kickoff deck — Meridian Freight', due: 'Done', lead: 'O-3271', done: true },
+  ],
+  notifications: [
+    { id: 'n1', text: 'Rachel Kim requested the security review', at: '6m' },
+    { id: 'n2', text: 'Copperleaf Foods is single-threaded at Demo', at: '1d' },
+    { id: 'n3', text: 'Unsubscribe recorded for Jon Pryor. Suppressed.', at: '3h' },
+    { id: 'n4', text: 'Meridian Freight closed won · $36,000', at: '5d' },
+  ],
+  kpis: [
+    { key: 'meetings', label: 'Meetings booked', value: '19', delta: '+4', series: [11, 12, 14, 13, 15, 17, 19] },
+    { key: 'pipeline', label: 'Pipeline value', value: '$1.24M', delta: '+$180k', series: [880, 940, 1010, 1060, 1120, 1180, 1240] },
+    { key: 'coverage', label: 'Pipeline coverage', value: '3.1×', delta: '+0.4', series: [2.2, 2.4, 2.5, 2.7, 2.8, 2.9, 3.1] },
+    { key: 'won', label: 'Won this quarter', value: '$212k', delta: '+$36k', series: [96, 120, 132, 150, 176, 176, 212] },
+  ],
+  suggestions: {
+    proposal: ['Sending the security review now, {first}. Would a 20-minute call with your CFO on Thursday help?'],
+    demo: ['Happy to help make the case. Who else should be in the next conversation?', 'I can send a one-page summary for your boss today.'],
+    negotiation: ['Our counsel can join Thursday at 11 or 3. Which works?'],
+    discovery: ['Invite sent for Tuesday at 2. Anything you’d like us to prepare?'],
+    engaged: ['Understood. I’ll check back in June. Anything that would change the timing?'],
+  },
+  campaign: {
+    channel: 'Email',
+    audiences: [
+      { id: 'a1', name: 'Logistics · 200–1,000 employees · West', count: 1240, filters: ['Industry: logistics', '200–1,000 employees', 'Territory: West'] },
+      { id: 'a2', name: 'Ops leaders · recent funding', count: 380, filters: ['Title: operations', 'Funding ≤ 12 months'] },
+      { id: 'a3', name: 'Closed-lost · revisit', count: 210, filters: ['Lost ≥ 6 months ago', 'Fit ≥ 70'] },
+    ],
+    sample: { first_name: 'Rachel', company: 'Harborline', trigger_event: 'opening a second warehouse', peer_company: 'Meridian Freight', outcome: 'cut dispatch time by a third', meeting_slot: 'Tuesday at 10' },
+    exclusions: [
+      { reason: 'Unsubscribed or suppressed', pct: 0.034 },
+      { reason: 'Existing customer', pct: 0.021 },
+      { reason: 'Account owned by another rep', pct: 0.058 },
+      { reason: 'Unverified email address', pct: 0.091 },
+      { reason: 'Another contact at the account already in a sequence', pct: 0.112 },
+    ],
+    capacityLabel: 'Daily cap per mailbox',
+    sendersLabel: 'Warmed mailboxes',
+    windowNote: 'Email sends in each prospect’s business hours; a reply from anyone at the account pauses the whole account.',
+  },
+  map: {
+    towns: [{ label: 'WEST', x: 16, y: 12 }, { label: 'CENTRAL', x: 48, y: 12 }, { label: 'EAST', x: 80, y: 12 }],
+    range: { label: 'Fit score', unit: '', max: 90, step: 10 },
+    flagA: 'Multi-threaded (2+ contacts)',
+    flagB: 'Budget confirmed',
+    background: 'Show target accounts',
+    heat: 'Heat reflects fit score density by territory.',
+    seed: 3,
+    note: 'Synthetic territories · fictional accounts',
+  },
+  scenarios: [
+    { id: 'meeting', label: 'Prospect accepts a meeting', inbound: 'Tuesday at 2 works. Send an invite.', at: '7:58 AM local',
+      nodes: [
+        { k: 'event', title: 'Inbound email', lines: ['Greg Holt · Ironbridge Manufacturing'] },
+        { k: 'classify', title: 'Intent: Accepts meeting', lines: ['Proposed time: Tuesday 2 PM'] },
+        { k: 'guards', title: 'Account-level stop', lines: ['Sequence paused for all 3 contacts at Ironbridge'], tone: 'ok' },
+        { k: 'decision', title: 'Create opportunity at Discovery', lines: ['Owner: account rep'] },
+        { k: 'outcome', title: 'Invite drafted for the rep', lines: ['Discovery prep task created'] },
+      ] },
+    { id: 'stop', label: 'Prospect unsubscribes', inbound: 'Please remove me from your list', at: '9:20 AM local', guard: true,
+      nodes: [
+        { k: 'event', title: 'Inbound email', lines: ['Jon Pryor · Ashgrove Retail'] },
+        { k: 'classify', title: 'Intent: Opt-out', lines: ['Plain-language unsubscribe detected'] },
+        { k: 'guards', title: 'Suppression enforced', lines: ['Email and phone suppressed', 'Pending steps cancelled'], tone: 'stop' },
+        { k: 'decision', title: 'No reply — ever', lines: ['Other contacts at the account are unaffected'] },
+        { k: 'outcome', title: 'Audit trail recorded', lines: ['Excluded from every sequence'] },
+      ] },
+    { id: 'single', label: 'Deal is single-threaded', inbound: '(rule: one contact at Demo stage)', at: 'Daily 8:00 AM',
+      nodes: [
+        { k: 'event', title: 'Daily pipeline check', lines: ['Copperleaf Foods at Demo with 1 contact'] },
+        { k: 'classify', title: 'Rule: multi-thread the account', lines: ['No economic buyer identified'] },
+        { k: 'guards', title: 'Guards passed', lines: ['Rep owns the account'], tone: 'ok' },
+        { k: 'decision', title: 'Suggest two more contacts', lines: ['VP Sales and CFO from the account record'] },
+        { k: 'outcome', title: 'Task for the rep', lines: ['Due today 1:30 PM'] },
+      ] },
+    { id: 'stalled', label: 'Opportunity stalls', inbound: '(no activity for 14 days)', at: 'Mon 9:00 AM',
+      nodes: [
+        { k: 'event', title: 'Timer: 14 days idle', lines: ['Proposal stage · $30,000'] },
+        { k: 'classify', title: 'Rule: stalled opportunity', lines: ['Close date in 21 days'] },
+        { k: 'guards', title: 'Guards passed', lines: ['Not marked on hold'], tone: 'ok' },
+        { k: 'decision', title: 'Alert rep and manager', lines: ['Forecast category flagged at risk'] },
+        { k: 'outcome', title: 'Shows in the forecast review', lines: ['Rep asked for a next step'] },
+      ] },
+  ],
+  analytics: {
+    metrics: [
+      { key: 'sent', label: 'Emails sent' }, { key: 'replies', label: 'Replies' },
+      { key: 'qualified', label: 'Meetings' }, { key: 'offers', label: 'Opportunities' },
+    ],
+    series: {
+      sent: [1800, 2100, 1950, 2300, 2400, 2250, 2500, 2600],
+      replies: [92, 118, 104, 131, 140, 126, 151, 158],
+      qualified: [11, 14, 12, 16, 17, 15, 19, 19],
+      offers: [6, 8, 7, 9, 10, 9, 11, 12],
+    },
+    templates: [
+      { name: 'Intro email', sent: 7400, reply: 4.9, positive: 1.6, optout: 0.7 },
+      { name: 'Follow-up', sent: 5900, reply: 6.2, positive: 1.9, optout: 0.5 },
+      { name: 'Breakup email', sent: 2100, reply: 8.4, positive: 1.2, optout: 1.4 },
+    ],
+    senderTab: 'Mailboxes',
+    senders: [
+      { number: 'rep1@example.com', market: 'West', sent: 3100, delivered: 98.9, reply: 6.1, health: 'healthy' },
+      { number: 'rep2@example.com', market: 'Central', sent: 2800, delivered: 97.2, reply: 5.4, health: 'healthy' },
+      { number: 'rep3@example.com', market: 'East', sent: 2400, delivered: 92.1, reply: 3.8, health: 'watch' },
+    ],
+    senderNote: 'Mailboxes with falling delivery rates are throttled before they damage the domain.',
+  },
+};

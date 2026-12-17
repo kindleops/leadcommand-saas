@@ -1,32 +1,25 @@
 import { useMemo, useState } from 'react';
-import { AUDIENCES, SAMPLE_CONTACT, TEMPLATES } from '../data/demo';
-import { useDemo, WithDemo } from './store';
+import { REAL_ESTATE } from './data/real-estate';
+import { useDemo, WithDemo, fill } from './store';
 import { IconCheck, IconClock, IconShield } from './icons';
 
 const STEPS = ['Audience', 'Message', 'Schedule', 'Review'] as const;
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 /** Deterministic, illustrative eligibility model — mirrors the categories LeadCommand reports before launch. */
-export function eligibility(count: number) {
-  const steps = [
-    { reason: 'Suppressed or opted out', pct: 0.031 },
-    { reason: 'No clean mobile number', pct: 0.112 },
-    { reason: 'Known wrong number', pct: 0.018 },
-    { reason: 'Contacted in cooldown window', pct: 0.046 },
-    { reason: 'Duplicate owner across properties', pct: 0.027 },
-    { reason: 'No sender coverage in market', pct: 0.009 },
-  ];
+export function eligibility(count: number, steps: { reason: string; pct: number }[] = REAL_ESTATE.campaign.exclusions) {
   let remaining = count;
   const rows = steps.map((s) => { const n = Math.round(remaining * s.pct); remaining -= n; return { ...s, n }; });
   return { rows, eligible: remaining };
 }
 
-function render(body: string) {
-  return body.replace(/\{(\w+)\}/g, (_, k: keyof typeof SAMPLE_CONTACT) => SAMPLE_CONTACT[k] ?? `{${k}}`);
-}
-
 function Campaign() {
-  const { log } = useDemo();
+  const { log, data, stageIndex } = useDemo();
+  const C = data.campaign;
+  const AUDIENCES = C.audiences;
+  const TEMPLATES = data.vertical.templates;
+  const STAGES = data.vertical.stages;
+  const email = C.channel === 'Email';
   const [step, setStep] = useState(0);
   const [aud, setAud] = useState(AUDIENCES[0]!.id);
   const [tpl, setTpl] = useState(TEMPLATES[0]!.id);
@@ -37,13 +30,13 @@ function Campaign() {
   const [senders, setSenders] = useState(4);
   const [launched, setLaunched] = useState(false);
 
-  const audience = AUDIENCES.find((a) => a.id === aud)!;
-  const template = TEMPLATES.find((t) => t.id === tpl)!;
-  const elig = useMemo(() => eligibility(audience.count), [audience.count]);
+  const audience = AUDIENCES.find((a) => a.id === aud) ?? AUDIENCES[0]!;
+  const template = TEMPLATES.find((t) => t.id === tpl) ?? TEMPLATES[0]!;
+  const elig = useMemo(() => eligibility(audience.count, C.exclusions), [audience.count, C.exclusions]);
   const perDay = cap * senders;
   const sendDays = Math.ceil(elig.eligible / Math.max(1, perDay));
   const weeks = days.length ? Math.ceil(sendDays / days.length) : Infinity;
-  const preview = render(template.body);
+  const preview = fill(template.body, C.sample);
 
   const launch = () => { setLaunched(true); log(`Campaign “${audience.name}” scheduled in sandbox — no messages sent`, 'campaign'); };
 
@@ -84,7 +77,7 @@ function Campaign() {
                   {TEMPLATES.map((t) => (
                     <label key={t.id} className={`ix-opt${tpl === t.id ? ' is-on' : ''}`}>
                       <input type="radio" name="tpl" className="sr-only" checked={tpl === t.id} onChange={() => setTpl(t.id)} />
-                      <span className="ix-row__top"><span className="ix-strong">{t.name}</span><span className="ix-stage" style={{ marginLeft: 'auto' }}>{t.stage}</span></span>
+                      <span className="ix-row__top"><span className="ix-strong">{t.name}</span><span className="ix-stage" style={{ marginLeft: 'auto' }}>{STAGES[stageIndex(t.stage)]?.short}</span></span>
                       <span className="ix-mono ix-muted" style={{ fontSize: 11 }}>{t.body}</span>
                     </label>
                   ))}
@@ -93,7 +86,7 @@ function Campaign() {
               <div>
                 <div className="ix-cap" style={{ marginBottom: 8 }}>Preview · sample contact</div>
                 <div className="ix-msg ix-msg--out" style={{ maxWidth: 360 }}><div className="ix-bubble">{preview}</div></div>
-                <div className="ix-mono ix-faint" style={{ marginTop: 8 }}>{preview.length} characters · {preview.length > 160 ? 2 : 1} segment · variables resolved per recipient</div>
+                <div className="ix-mono ix-faint" style={{ marginTop: 8 }}>{email ? `Email · ${preview.length} characters` : `SMS · ${preview.length} characters · ${preview.length > 160 ? 2 : 1} segment`} · variables resolved per recipient</div>
               </div>
             </div>
           )}
@@ -117,12 +110,12 @@ function Campaign() {
                   <select className="ix-select" value={end} onChange={(e) => setEnd(Math.max(Number(e.target.value), start + 1))}>
                     {Array.from({ length: 13 }, (_, i) => 9 + i).map((h) => <option key={h} value={h}>{h > 12 ? h - 12 : h}:00 {h >= 12 ? 'PM' : 'AM'}</option>)}
                   </select></label>
-                <label className="ix-field"><span className="ix-cap">Daily cap per number · {cap}</span>
+                <label className="ix-field"><span className="ix-cap">{C.capacityLabel} · {cap}</span>
                   <input type="range" min={50} max={300} step={25} value={cap} onChange={(e) => setCap(Number(e.target.value))} /></label>
-                <label className="ix-field"><span className="ix-cap">Healthy sender numbers · {senders}</span>
+                <label className="ix-field"><span className="ix-cap">{C.sendersLabel} · {senders}</span>
                   <input type="range" min={1} max={8} value={senders} onChange={(e) => setSenders(Number(e.target.value))} /></label>
               </div>
-              <p className="ix-row__top ix-muted" style={{ fontSize: 12 }}><IconClock size={13} /> Windows are evaluated in each property’s local time zone and can’t extend past 8 AM–9 PM.</p>
+              <p className="ix-row__top ix-muted" style={{ fontSize: 12 }}><IconClock size={13} /> {C.windowNote}</p>
             </div>
           )}
           {step === 3 && (

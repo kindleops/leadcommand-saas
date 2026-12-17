@@ -1,0 +1,209 @@
+---
+import Base from '../../layouts/Base.astro';
+import { VERTICALS, INDUSTRY_MODULES, STATUS_META, RESEARCHED_VERTICALS, STAGE_GROUPS, type VerticalStatus } from '../../verticals';
+import { UNIVERSAL } from '../../config/universal';
+import { CTA } from '../../config/site';
+
+const groups: { status: VerticalStatus; heading: string; intro: string }[] = [
+  { status: 'available', heading: 'Available now', intro: 'In production use and open to founding customers.' },
+  { status: 'preview', heading: 'Preview configurations', intro: 'Pipelines, fields, automations, and templates designed and published for feedback. Explore them in the interactive demo. Not yet available for production use.' },
+  { status: 'planned', heading: 'Planned', intro: 'On the roadmap. Each one has a draft configuration; none is available yet.' },
+];
+const uStatus = { available: 'Available', rollout: 'Rolling out', planned: 'Planned' } as const;
+const modules = Object.entries(INDUSTRY_MODULES);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'LeadCommand industries',
+  url: 'https://leadcommand.ai/industries',
+  hasPart: VERTICALS.map((v) => ({ '@type': 'WebPage', name: `LeadCommand for ${v.name.toLowerCase()}`, url: `https://leadcommand.ai/industries/${v.id}` })),
+};
+---
+<Base title="Industries" description="One platform for every lead, configured per industry. Real estate is available now; home services, roofing, solar, and B2B sales are in preview; more industries are planned." jsonLd={ld}>
+  <section class="ih">
+    <div class="wrap ih__in">
+      <p class="label">Industries</p>
+      <h1 class="display ih__t">One command center. Configured for the way your industry works.</h1>
+      <p class="lead ih__l">The core of LeadCommand (contacts, conversations, campaigns, pipeline, automation, analytics, and compliance safeguards) is the same everywhere. What changes per industry is the vocabulary, the pipeline, the records and fields, the automations, the templates, and the reports. We open industries one at a time, and only call one available once it is proven in production.</p>
+      <div class="row">
+        <a class="btn btn--primary" href="/industries/real-estate" data-track="cta_industries_re">Real estate, available now <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--secondary" href="/#product" data-track="cta_industries_demo">Compare industries in the demo</a>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g, gi) => {
+    const list = VERTICALS.filter((v) => v.status === g.status);
+    return (
+      <section class="section section--tight" aria-labelledby={`g-${g.status}`}>
+        <div class="wrap">
+          <div class="gh">
+            <p class="label"><span class="idx">{String(gi + 1).padStart(2, '0')}</span>{STATUS_META[g.status].label}</p>
+            <h2 class="h2" id={`g-${g.status}`}>{g.heading}</h2>
+            <p class="body-2">{g.intro}</p>
+          </div>
+          <ul class:list={['vlist', `vlist--${g.status}`]}>
+            {list.map((v) => (
+              <li>
+                <a class="vcard" href={`/industries/${v.id}`}>
+                  <span class="vcard__top"><b class="h3">{v.name}</b><span class:list={['st', `st--${v.status}`]}>{STATUS_META[v.status].short}</span></span>
+                  <span class="vcard__sum">{v.summary}</span>
+                  <span class="mono vcard__meta">{v.stages.length} stages · {v.recordTypes.length} record types · {v.automations.length} automations</span>
+                </a>
+              </li>
+            ))}
+            {g.status === 'planned' && (
+              <li>
+                <a class="vcard vcard--ent" href="/industries/enterprise">
+                  <span class="vcard__top"><b class="h3">Enterprise</b><span class="st">Deployment</span></span>
+                  <span class="vcard__sum">Custom volume, migration, and onboarding today for real estate operators; multi-business-unit configurations are planned.</span>
+                  <span class="mono vcard__meta">Across industries</span>
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="section band-inst" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sh sh--split">
+        <div class="stack-3">
+          <p class="label"><span class="idx">04</span>How a configuration works</p>
+          <h2 class="h2" id="how-h">Not a relabel. A configuration of the whole system.</h2>
+        </div>
+        <p class="lead">Every industry configuration is a single declarative definition, checked by the same rules before it can ship. Here is what each one defines.</p>
+      </div>
+      <dl class="how">
+        <div><dt class="mono">Terminology</dt><dd>What a contact, record, deal, and pipeline are called, so the product speaks the industry’s language.</dd></div>
+        <div><dt class="mono">Pipeline</dt><dd>The stages a deal moves through, each mapped to one of four universal phases: {Object.values(STAGE_GROUPS).join(', ')}. Reporting and automation guards rely on the phases.</dd></div>
+        <div><dt class="mono">Records and fields</dt><dd>The primary record that moves through the pipeline (a property, a job, an opportunity) and the records connected to it.</dd></div>
+        <div><dt class="mono">Automations</dt><dd>Industry rules on top of universal ones. Opt-out handling and quiet hours are mandatory in every configuration.</dd></div>
+        <div><dt class="mono">Templates</dt><dd>Starter messages with industry variables, attached to the stage they belong to.</dd></div>
+        <div><dt class="mono">Dashboards and reports</dt><dd>The widgets and reports the business is run on, from offers made to booked jobs or claims approved.</dd></div>
+        <div><dt class="mono">Integrations</dt><dd>What the industry expects to connect: e-signature, field service, claims, calendars, and so on. Each is marked available, rolling out, or not built yet.</dd></div>
+        <div><dt class="mono">Onboarding</dt><dd>The first steps a new team takes, in order, so a workspace is useful on day one.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="uni-h">
+    <div class="wrap">
+      <div class="sh sh--split">
+        <div class="stack-3">
+          <p class="label"><span class="idx">05</span>The universal platform</p>
+          <h2 class="h2" id="uni-h">What every industry shares, and where it stands today.</h2>
+        </div>
+        <p class="lead">This is the honest state of the platform underneath every configuration. Items marked planned are on the roadmap and are not offered yet.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Today</th><th scope="col">Across industries</th></tr></thead>
+          <tbody>
+            {UNIVERSAL.map((u) => (
+              <tr>
+                <th scope="row">{u.name}</th>
+                <td><span class:list={['pill', `pill--${u.status}`]}>{uStatus[u.status]}</span></td>
+                <td>{u.today}</td>
+                <td>{u.acrossIndustries}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="mod-h">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">06</span>Industry modules</p>
+        <h2 class="h2" id="mod-h">Specialised capability, switched on per workspace.</h2>
+        <p class="body-2">Where an industry needs something the universal platform does not have, it becomes a module. Property intelligence is the first, and it is in production.</p>
+      </div>
+      <ul class="mods">
+        {modules.map(([, m]) => (
+          <li><span class="mods__n"><b>{m.name}</b><span class:list={['st', `st--${m.status}`]}>{STATUS_META[m.status].short}</span></span><span class="body-2">{m.description}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="res-h">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">07</span>Also researched</p>
+        <h2 class="h2" id="res-h">Industries we are evaluating next.</h2>
+        <p class="body-2">Not configured yet. Ranked by how much of the existing platform they can use unchanged. If one of these is your business, tell us.</p>
+        <a class="link-arrow" href="/access?industry=other" data-track="cta_industries_other">Tell us about your industry <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="mods">
+        {RESEARCHED_VERTICALS.map((r) => (
+          <li><span class="mods__n"><b>{r.name}</b><span class="mono ov">Platform overlap: {r.overlap}</span></span><span class="body-2">{r.why}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap cta-band__in">
+      <h2 class="h2">Start with what is proven. Shape what comes next.</h2>
+      <p class="body-2">Real estate teams can request founding access today. Teams in every other industry can join early access and review their configuration with us before it ships.</p>
+      <div class="row">
+        <a class="btn btn--primary" href={CTA.primary.href} data-track="cta_industries_access">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--secondary" href="/access?industry=other" data-track="cta_industries_early">Join early access</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ih { padding-block: clamp(36px, 5vw, 72px) clamp(28px, 4vw, 48px); }
+  .ih__in { display: grid; gap: 20px; justify-items: start; }
+  .ih__t { max-width: 18ch; }
+  .ih__l { max-width: 66ch; }
+  .section--tight { padding-block: clamp(36px, 4.5vw, 64px); }
+  .gh { display: grid; gap: 10px; margin-bottom: 22px; max-width: 70ch; }
+  .vlist { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .vlist--available { grid-template-columns: 1fr; }
+  .vcard { display: grid; gap: 10px; height: 100%; padding: 18px 20px; border: 1px solid var(--rule-strong); border-radius: var(--r-3); color: inherit; text-decoration: none; background: var(--paper); transition: border-color var(--dur-1) var(--ease); }
+  .vcard:hover { border-color: var(--ink); }
+  .vcard:focus-visible { outline: 2px solid var(--signal-ink); outline-offset: 2px; }
+  .vlist--available .vcard { border-color: var(--ink); padding: 24px 26px; }
+  .vlist--available .vcard__sum { font-size: 1.05rem; max-width: 70ch; }
+  .vlist--planned .vcard { background: transparent; border-style: dashed; }
+  .vcard__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .vcard__sum { color: var(--ink-2); font-size: 0.95rem; }
+  .vcard__meta { font-size: 0.7rem; color: var(--muted); }
+  .st { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .st--available { color: #1f7a55; }
+  .st--preview { color: var(--signal-ink); }
+
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 28px; margin: 0; border-top: 1px solid var(--inst-rule-strong); }
+  .how div { padding: 16px 0; border-bottom: 1px solid var(--inst-rule); }
+  .how dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--signal); margin-bottom: 6px; }
+  .how dd { margin: 0; color: var(--inst-text-2); font-size: 0.95rem; }
+
+  .tbl-wrap { overflow-x: auto; }
+  .tbl { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.9rem; }
+  .tbl th, .tbl td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .tbl thead th { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; border-bottom-color: var(--ink); }
+  .tbl tbody th { font-weight: 560; width: 18%; }
+  .tbl td:nth-child(2) { width: 9%; }
+  .tbl td { color: var(--ink-2); }
+  .pill { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; color: var(--muted); }
+  .pill--available { color: #1f7a55; }
+  .pill--rollout { color: var(--signal-ink); }
+
+  .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .mods { list-style: none; border-top: 1px solid var(--ink); }
+  .mods li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .mods__n { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .ov { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+
+  .cta-band { background: var(--paper-2); }
+  .cta-band__in { display: grid; gap: 18px; justify-items: start; }
+</style>

@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ENTERPRISE, VERTICALS, STATUS_META } from '../../verticals';
+import { CTA } from '../../config/site';
+
+const configs = VERTICALS.filter((v) => v.status !== 'planned');
+---
+<Base title={ENTERPRISE.seoTitle} description="LeadCommand Enterprise: custom volume, markets, migration, and dedicated onboarding for high-volume real estate operators today, with multi-business-unit configurations planned.">
+  <section class="ih">
+    <div class="wrap ih__in">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/industries">Industries</a> <span aria-hidden="true">/</span> <span aria-current="page">Enterprise</span></nav>
+      <p class="label">Enterprise</p>
+      <h1 class="display ih__t">{ENTERPRISE.h1}</h1>
+      <p class="lead ih__l">{ENTERPRISE.lead}</p>
+      <div class="row">
+        <a class="btn btn--primary" href={CTA.demo.href} data-track="cta_enterprise_demo">Talk to us about Enterprise <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--secondary" href="/pricing#enterprise" data-track="cta_enterprise_pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="now-h">
+    <div class="wrap cols">
+      <div class="col">
+        <p class="label"><span class="idx">01</span>Available today</p>
+        <h2 class="h2" id="now-h">For real estate acquisition operations.</h2>
+        <ul class="lines">{ENTERPRISE.available.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div class="col">
+        <p class="label"><span class="idx">02</span>Planned</p>
+        <h2 class="h2">For multi-industry organisations.</h2>
+        <ul class="lines lines--planned">{ENTERPRISE.planned.map((a) => <li>{a}</li>)}</ul>
+        <p class="note">Planned items are on the roadmap and are not offered or contracted today.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-inst" aria-labelledby="org-h">
+    <div class="wrap">
+      <div class="sh sh--split">
+        <div class="stack-3">
+          <p class="label"><span class="idx">03</span>The model we are building toward</p>
+          <h2 class="h2" id="org-h">One organisation. Each business unit on its own configuration.</h2>
+        </div>
+        <p class="lead">An investment group that also runs a roofing company and a property manager should not need three CRMs. The planned enterprise model puts each business unit in its own isolated workspace with its own industry configuration, under one organisation for billing, security, and reporting.</p>
+      </div>
+      <ol class="org" aria-label="Example organisation">
+        <li class="org__root"><span class="mono">Organisation</span><b>Single sign-on · billing · audit · cross-unit reporting</b><span class="org__tag mono">Planned</span></li>
+        {configs.map((v) => (
+          <li><span class="mono">Workspace</span><b>{v.name}</b><span class="org__tag mono">{STATUS_META[v.status].short}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="sec-h">
+    <div class="wrap cols">
+      <div class="col">
+        <p class="label"><span class="idx">04</span>Security and compliance</p>
+        <h2 class="h2" id="sec-h">The controls we already run.</h2>
+        <p class="body-2">Opt-out and quiet-hour enforcement on every send, sender routing and pacing, human approval for offers and contracts, and an audit trail of automated actions. Details are on the security and compliance pages.</p>
+        <div class="row">
+          <a class="link-arrow" href="/security">Security <span aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="/compliance">Communications compliance <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="col">
+        <p class="label"><span class="idx">05</span>Engagement</p>
+        <h2 class="h2">How an enterprise rollout runs.</h2>
+        <ol class="steps">
+          <li><b>Scoping call.</b> Volume, markets, teams, and current systems.</li>
+          <li><b>Configuration review.</b> Pipeline, fields, automations, and templates agreed in writing.</li>
+          <li><b>Migration.</b> Records and history imported and checked against your source.</li>
+          <li><b>Guided launch.</b> Senders warmed and campaigns paced up under supervision.</li>
+          <li><b>Operating review.</b> A standing review of performance and deliverability.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap cta-band__in">
+      <h2 class="h2">Running at volume? Let’s scope it.</h2>
+      <p class="body-2">Enterprise terms are agreed per engagement. Nothing on this page is a binding offer.</p>
+      <div class="row">
+        <a class="btn btn--primary" href={CTA.demo.href} data-track="cta_enterprise_footer">{CTA.demo.label} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--secondary" href="/industries">All industries</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ih { padding-block: clamp(36px, 5vw, 72px) clamp(28px, 4vw, 48px); }
+  .ih__in { display: grid; gap: 20px; justify-items: start; }
+  .ih__t { max-width: 20ch; font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); }
+  .ih__l { max-width: 62ch; }
+  .crumbs { font-size: 0.75rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .section--tight { padding-block: clamp(40px, 5vw, 72px); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  .col { display: grid; gap: 14px; }
+  .lines { list-style: none; border-top: 1px solid var(--ink); }
+  .lines li { padding: 14px 0 14px 24px; border-bottom: 1px solid var(--rule); position: relative; }
+  .lines li::before { content: ''; position: absolute; left: 2px; top: 1.35em; width: 8px; height: 8px; background: var(--signal); }
+  .lines--planned li::before { background: transparent; border: 1.5px solid var(--muted); }
+  .note { font-size: 0.85rem; color: var(--muted); }
+  .org { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .org li { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--inst-rule-strong); border-radius: var(--r-2); background: var(--inst-1); }
+  .org li .mono { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--inst-muted); }
+  .org .org__root { grid-column: 1 / -1; border-color: var(--signal); }
+  .org .org__tag { color: var(--signal); }
+  .steps { list-style: decimal; padding-left: 1.2em; display: grid; gap: 10px; color: var(--ink-2); }
+  .cta-band { background: var(--paper-2); }
+  .cta-band__in { display: grid; gap: 18px; justify-items: start; }
+</style>

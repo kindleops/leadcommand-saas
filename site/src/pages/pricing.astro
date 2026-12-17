@@ -3,6 +3,8 @@ import Specialist from '../components/Specialist.astro';
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { PLANS, USAGE, FOUNDING, PRICING_STATUS, fmtLimit } from '../config/plans';
+import { INDUSTRY_MODULES, STATUS_META } from '../verticals';
+const modules = Object.values(INDUSTRY_MODULES);
 const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
 const rows: { label: string; key: keyof (typeof PLANS)[number]['limits']; unit?: string }[] = [
   { label: 'Seats', key: 'seats' },
@@ -15,11 +17,12 @@ const faq = [
   { q: 'Are messages unlimited?', a: 'No. Each plan includes a monthly allowance of SMS segments. Additional segments are billed per segment, and carrier and registration fees are passed through at cost — so pricing stays predictable and honest.' },
   { q: 'What is founding access?', a: `A limited program for the first ${FOUNDING.seats} teams: founding pricing locked for ${FOUNDING.lockMonths} months, guided onboarding and data migration, and a direct line to the product team.` },
   { q: 'Can I start with a trial?', a: 'Founding customers start with a guided onboarding instead of a self-serve trial, because setup includes sender numbers, carrier registration, and data migration. You can explore the full product today in the interactive tour.' },
+  { q: 'How are other industries priced?', a: 'The plans cover the universal platform for every industry. Industry modules beyond property intelligence are planned and will be priced when they are available. Preview industries can join early access now, with no charge to join.' },
   { q: 'Is there annual billing?', a: 'Yes. Annual billing reduces the monthly price on Professional and Scale.' },
   { q: 'Can you migrate our existing data?', a: 'Yes. Migration from your current CRM or spreadsheets is included for Enterprise and founding customers, and available as a one-time service otherwise.' },
 ];
 ---
-<Base title="Pricing" description="LeadCommand plans for operators, acquisition teams, and high-volume real estate investment companies — with transparent, metered communications usage.">
+<Base title="Pricing" description="LeadCommand plans for operators, teams, and high-volume organisations, with transparent, metered communications usage and industry modules.">
   <section class="pr-hero">
     <div class="wrap stack-4">
       {PRICING_STATUS === 'proposed' && <p class="pr-status mono" role="note">Proposed pricing — final pricing is confirmed with each founding customer.</p>}
@@ -36,7 +39,7 @@ const faq = [
   <section class="pr-plans">
     <div class="wrap plans">
       {PLANS.map((p) => (
-        <article class:list={['plan', { 'plan--hl': p.highlight }]} aria-labelledby={`plan-${p.id}`}>
+        <article id={p.id} class:list={['plan', { 'plan--hl': p.highlight }]} aria-labelledby={`plan-${p.id}`}>
           <header class="stack-2">
             <div class="row" style="justify-content:space-between"><h2 class="h3" id={`plan-${p.id}`}>{p.name}</h2>{p.highlight && <span class="mono plan__badge">Most teams</span>}</div>
             <p class="body-2 plan__tag">{p.tagline}</p>
@@ -75,9 +78,24 @@ const faq = [
     </div>
   </section>
 
+  <section class="section" aria-labelledby="mods-h">
+    <div class="wrap usage">
+      <div class="stack-3">
+        <p class="label"><span class="idx">02</span>Industry modules</p>
+        <h2 class="h2" id="mods-h">One platform price. Industry capability as modules.</h2>
+        <p class="body-2">Every plan includes the universal platform. Industry-specific capability is packaged as modules. Property intelligence is included for real estate customers today. Other modules are planned, and will be priced when they are available.</p>
+        <a class="link-arrow" href="/industries">See all industries <span aria-hidden="true">→</span></a>
+      </div>
+      <table class="utab">
+        <thead><tr><th scope="col">Module</th><th scope="col">Status</th></tr></thead>
+        <tbody>{modules.map((m) => <tr><th scope="row">{m.name}<span class="body-2">{m.description}</span></th><td class="mono">{m.status === 'available' ? 'Included for real estate' : STATUS_META[m.status].short}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap usage">
-      <div class="stack-3"><p class="label"><span class="idx">02</span>Questions</p><h2 class="h2">Pricing, answered</h2></div>
+      <div class="stack-3"><p class="label"><span class="idx">03</span>Questions</p><h2 class="h2">Pricing, answered</h2></div>
       <div class="stack-6"><Faq items={faq} /><Specialist suggestions={['Are messages unlimited?', 'What is founding access?', 'Is there a free trial?', 'What does the Scale plan include?']} /></div>
     </div>
   </section>

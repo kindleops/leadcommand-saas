@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/platform/', '/tour/', '/pricing/', '/access/', '/product/inbox/', '/product/property-intelligence/', '/solutions/wholesalers/', '/security/', '/faq/'];
+const PAGES = ['/', '/industries/', '/industries/home-services/', '/industries/b2b-sales/', '/industries/enterprise/', '/platform/', '/tour/', '/pricing/', '/access/', '/product/inbox/', '/product/property-intelligence/', '/solutions/wholesalers/', '/security/', '/faq/'];
 
 for (const path of PAGES) {
   test(`${path} renders without errors or horizontal overflow`, async ({ page }) => {

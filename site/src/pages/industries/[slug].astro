@@ -1,0 +1,321 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductDemo from '../../demos/ProductDemo';
+import { VERTICALS, INDUSTRY_COPY, INDUSTRY_MODULES, STATUS_META, STAGE_GROUPS, DEMO_VERTICALS, type VerticalConfig, type DemoVerticalId } from '../../verticals';
+import { SOLUTIONS_NAV, CTA } from '../../config/site';
+import { UNIVERSAL } from '../../config/universal';
+
+export function getStaticPaths() {
+  return VERTICALS.map((v) => ({ params: { slug: v.id }, props: { v } }));
+}
+const { v } = Astro.props as { v: VerticalConfig };
+const copy = INDUSTRY_COPY[v.id]!;
+const meta = STATUS_META[v.status];
+const hasDemo = (DEMO_VERTICALS as readonly string[]).includes(v.id);
+const available = v.status === 'available';
+const T = v.terminology;
+const groups = ([0, 1, 2, 3] as const).map((g) => ({ name: STAGE_GROUPS[g], stages: v.stages.filter((s) => s.group === g) }));
+const universalToday = UNIVERSAL.filter((u) => u.status !== 'planned');
+const siblings = VERTICALS.filter((x) => x.id !== v.id && x.status !== 'planned').slice(0, 4);
+const intStatus = { available: 'Available', rollout: 'Rolling out', needed: 'Not built yet' } as const;
+const title = available ? copy.seoTitle : copy.seoTitle;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `LeadCommand for ${v.name.toLowerCase()}`,
+  description: v.summary,
+  isPartOf: { '@type': 'WebSite', name: 'LeadCommand', url: 'https://leadcommand.ai' },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Industries', item: 'https://leadcommand.ai/industries' },
+      { '@type': 'ListItem', position: 2, name: v.name, item: `https://leadcommand.ai/industries/${v.id}` },
+    ],
+  },
+};
+---
+<Base title={title} description={v.summary} jsonLd={ld}>
+  <section class="ih">
+    <div class="wrap ih__in">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/industries">Industries</a> <span aria-hidden="true">/</span> <span aria-current="page">{v.name}</span></nav>
+      <p class="label"><span class:list={['badge', `badge--${v.status}`]}>{meta.label}</span>LeadCommand for {v.name.toLowerCase()}</p>
+      <h1 class="display ih__t">{copy.h1}</h1>
+      <p class="lead ih__l">{copy.lead}</p>
+      <div class="row">
+        {available ? (
+          <>
+            <a class="btn btn--primary" href={CTA.primary.href} data-track={`cta_industry_${v.id}_access`}>{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--secondary" href="/tour" data-track={`cta_industry_${v.id}_tour`}>Take the product tour</a>
+          </>
+        ) : (
+          <>
+            <a class="btn btn--primary" href={`/access?industry=${v.id}`} data-track={`cta_industry_${v.id}_early`}>Join early access <span class="arrow" aria-hidden="true">→</span></a>
+            {hasDemo
+              ? <a class="btn btn--secondary" href="#configuration-demo" data-track={`cta_industry_${v.id}_demo`}>Explore the preview</a>
+              : <a class="btn btn--secondary" href="/platform" data-track={`cta_industry_${v.id}_platform`}>See the platform</a>}
+          </>
+        )}
+      </div>
+      <p class="ih__status"><b>{meta.label}.</b> {meta.note}{!available && ' The universal platform underneath (communications, campaigns, compliance safeguards, analytics) is the same one in production for real estate.'}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">01</span>What actually changes</p>
+        <h2 class="h2">Not new labels. A different way of working.</h2>
+        <p class="body-2">Who it’s for: {v.forWhom.join('; ')}.</p>
+      </div>
+      <ul class="lines">{v.differences.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section band-inst" aria-labelledby="pipe-h">
+    <div class="wrap">
+      <div class="sh sh--split">
+        <div class="stack-3">
+          <p class="label"><span class="idx">02</span>{T.pipeline}</p>
+          <h2 class="h2" id="pipe-h">{v.stages.length} stages, from first contact to {v.stages[v.stages.length - 1]!.label.toLowerCase()}.</h2>
+        </div>
+        <p class="lead">Stages roll up into four universal phases, so reporting, maps, and automation guards work the same way in every industry.</p>
+      </div>
+      <ol class="phases">
+        {groups.map((g) => (
+          <li class="phase">
+            <span class="mono phase__name">{g.name}</span>
+            <ol class="phase__stages">
+              {g.stages.map((s) => <li><span class="mono">{s.short}</span>{s.label}</li>)}
+            </ol>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {hasDemo && (
+    <section class="section band-inst demo-band" id="configuration-demo" aria-labelledby="demo-h">
+      <div class="wrap">
+        <div class="sh sh--split">
+          <div class="stack-3">
+            <p class="label"><span class="idx">●</span>{available ? 'Operate it' : 'Preview'}</p>
+            <h2 class="h2" id="demo-h">{available ? 'Run the workspace.' : `Explore the ${v.name.toLowerCase()} configuration.`}</h2>
+          </div>
+          <p class="lead">A sandbox workspace with fictional data, configured for {v.name.toLowerCase()}. Switch industries to compare. Nothing is sent.</p>
+        </div>
+        <ProductDemo client:visible vertical={v.id as DemoVerticalId} switcher initial="pipeline" />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="rec-h">
+    <div class="wrap">
+      <div class="sh">
+        <p class="label"><span class="idx">03</span>Records and fields</p>
+        <h2 class="h2" id="rec-h">The {T.deal.toLowerCase()} is the record that moves. Everything else connects to it.</h2>
+      </div>
+      <div class="recs">
+        {v.recordTypes.map((r) => (
+          <div class:list={['rec', { 'rec--primary': r.primary }]}>
+            <div class="rec__head"><h3 class="h3">{r.label}</h3>{r.primary && <span class="mono rec__tag">Tracked in the pipeline</span>}</div>
+            <dl class="rec__fields">
+              {r.fields.map((f) => (
+                <div><dt>{f.label}</dt><dd class="mono">{f.type}{f.module ? ` · ${INDUSTRY_MODULES[f.module].name}` : ''}</dd></div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <p class="note">Field types are part of the configuration. Fields tagged with a module appear only when that industry module is switched on. {available ? '' : 'Custom fields per workspace are on the platform roadmap.'}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="auto-h">
+    <div class="wrap">
+      <div class="sh">
+        <p class="label"><span class="idx">04</span>Automations</p>
+        <h2 class="h2" id="auto-h">Rules that fit the work, with the same guardrails everywhere.</h2>
+      </div>
+      <div class="autos">
+        {v.automations.map((a) => (
+          <article class="auto">
+            <h3 class="h3">{a.name}{a.humanReview && <span class="mono auto__hr">Human approval</span>}</h3>
+            <dl>
+              <dt class="mono">When</dt><dd>{a.trigger}</dd>
+              <dt class="mono">If</dt><dd>{a.conditions.join(' · ')}</dd>
+              <dt class="mono">Then</dt><dd>{a.actions.join(' · ')}</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="tpl-h">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">05</span>Templates</p>
+        <h2 class="h2" id="tpl-h">Starter messages, written for the industry.</h2>
+        <p class="body-2">Variables resolve per recipient. Every template is checked against opt-outs and quiet hours at the moment it sends.</p>
+      </div>
+      <ul class="tpls">
+        {v.templates.map((t) => (
+          <li>
+            <div class="tpls__h"><b>{t.name}</b><span class="mono">{t.channel.toUpperCase()} · {v.stages.find((s) => s.code === t.stage)?.short}</span></div>
+            <p class="mono tpls__b">{t.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="rep-h">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">06</span>Dashboards and reports</p>
+        <h2 class="h2" id="rep-h">The numbers this business runs on.</h2>
+      </div>
+      <div class="stack-4">
+        <ul class="kpis">{v.widgets.map((w) => <li><b>{w.label}</b><span>{w.description}</span></li>)}</ul>
+        <table class="tbl">
+          <thead><tr><th scope="col">Report</th><th scope="col">Measures</th><th scope="col">By</th></tr></thead>
+          <tbody>{v.reports.map((r) => <tr><th scope="row">{r.name}</th><td>{r.measures.join(', ')}</td><td>{r.dimensions.join(', ')}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="int-h">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">07</span>Integrations and onboarding</p>
+        <h2 class="h2" id="int-h">What connects, and how a team gets started.</h2>
+      </div>
+      <div class="stack-5">
+        <table class="tbl">
+          <thead><tr><th scope="col">Integration</th><th scope="col">Purpose</th><th scope="col">Status</th></tr></thead>
+          <tbody>{v.integrations.map((i) => <tr><th scope="row">{i.name}<span class="tbl__sub">{i.category}</span></th><td>{i.purpose}</td><td><span class:list={['pill', `pill--${i.status}`]}>{intStatus[i.status]}</span></td></tr>)}</tbody>
+        </table>
+        <ol class="onb">{v.onboarding.map((o, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><div><b>{o.step}</b><p class="body-2">{o.detail}</p></div></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="comp-h">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">08</span>Compliance</p>
+        <h2 class="h2" id="comp-h">Industry rules, on top of the universal safeguards.</h2>
+        <a class="link-arrow" href="/compliance">Communications compliance <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="lines">{v.compliance.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="today-h">
+    <div class="wrap two">
+      <div class="stack-3">
+        <p class="label"><span class="idx">09</span>{available ? 'In production' : 'Already built underneath'}</p>
+        <h2 class="h2" id="today-h">{available ? 'Everything above runs today.' : 'The universal platform this configuration builds on.'}</h2>
+        {available && <ul class="subsol">{SOLUTIONS_NAV.map((s) => <li><a class="link-arrow" href={s.href}>{s.label} <span aria-hidden="true">→</span></a></li>)}</ul>}
+      </div>
+      <ul class="caps">
+        {universalToday.map((u) => <li><b>{u.name}</b><span>{u.today}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap cta-band__in">
+      <div class="stack-3">
+        <h2 class="h2">{available ? 'Bring your acquisition team onto LeadCommand.' : `Help shape LeadCommand for ${v.name.toLowerCase()}.`}</h2>
+        <p class="body-2">{available ? 'Founding access is limited and personally onboarded.' : 'Early-access teams review the configuration with us before it ships. No commitment and no charge to join the list.'}</p>
+      </div>
+      <div class="row">
+        <a class="btn btn--primary" href={available ? CTA.primary.href : `/access?industry=${v.id}`} data-track={`cta_industry_${v.id}_footer`}>{available ? CTA.primary.label : 'Join early access'} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--secondary" href="/industries">All industries</a>
+      </div>
+      <p class="mono cta-band__more">Also see: {siblings.map((s, i) => <>{i > 0 && ' · '}<a href={`/industries/${s.id}`}>{s.name}</a></>)}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ih { padding-block: clamp(36px, 5vw, 72px) clamp(36px, 4vw, 56px); }
+  .ih__in { display: grid; gap: 20px; justify-items: start; }
+  .ih__t { max-width: 20ch; font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); }
+  .ih__l { max-width: 62ch; }
+  .ih__status { max-width: 70ch; font-size: 0.92rem; color: var(--muted); padding: 12px 14px; border-left: 2px solid var(--rule-strong); background: var(--paper-2); }
+  .ih__status b { color: var(--ink); }
+  .crumbs { font-size: 0.75rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .badge { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; border: 1px solid var(--rule-strong); margin-right: 10px; color: var(--ink-2); }
+  .badge--available { color: #1f7a55; border-color: rgb(31 122 85 / 0.4); }
+  .section--tight { padding-block: clamp(40px, 5vw, 72px); }
+  .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .lines { list-style: none; border-top: 1px solid var(--ink); }
+  .lines li { padding: 16px 0 16px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+  .lines li::before { content: ''; position: absolute; left: 2px; top: 1.45em; width: 8px; height: 8px; background: var(--signal); }
+
+  .phases { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--inst-rule-strong); }
+  .phase { padding: 18px 18px 0 0; display: grid; gap: 12px; align-content: start; }
+  .phase + .phase { padding-left: 18px; border-left: 1px solid var(--inst-rule); }
+  .phase__name { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+  .phase__stages { list-style: none; display: grid; gap: 8px; }
+  .phase__stages li { display: flex; gap: 10px; align-items: baseline; color: var(--inst-text); }
+  .phase__stages .mono { font-size: 0.72rem; color: var(--inst-muted); min-width: 2.6em; }
+  @media (max-width: 860px) { .phases { grid-template-columns: 1fr 1fr; } .phase:nth-child(3) { padding-left: 0; border-left: 0; } .phase { padding-bottom: 18px; } }
+  @media (max-width: 520px) { .phases { grid-template-columns: 1fr; } .phase + .phase { padding-left: 0; border-left: 0; } }
+  .demo-band { padding-top: 0; }
+
+  .recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .rec { border: 1px solid var(--rule); border-radius: var(--r-3); padding: 16px 18px; background: var(--paper); }
+  .rec--primary { border-color: var(--ink); }
+  .rec__head { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; margin-bottom: 10px; }
+  .rec__tag { font-size: 0.66rem; color: var(--signal-ink); text-transform: uppercase; letter-spacing: 0.06em; }
+  .rec__fields { margin: 0; display: grid; gap: 6px; }
+  .rec__fields div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; font-size: 0.9rem; }
+  .rec__fields dd { margin: 0; color: var(--muted); font-size: 0.72rem; text-align: right; }
+  .note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+
+  .autos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .auto { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--rule); }
+  .auto h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+  .auto__hr { font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--signal-ink); border: 1px solid currentColor; padding: 1px 6px; border-radius: 3px; }
+  .auto dl { margin: 0; display: grid; grid-template-columns: 44px 1fr; gap: 6px 10px; font-size: 0.9rem; }
+  .auto dt { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; padding-top: 3px; }
+  .auto dd { margin: 0; color: var(--ink-2); }
+
+  .tpls { list-style: none; border-top: 1px solid var(--ink); }
+  .tpls li { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+  .tpls__h { display: flex; justify-content: space-between; gap: 10px; }
+  .tpls__h .mono { font-size: 0.7rem; color: var(--muted); }
+  .tpls__b { font-size: 0.82rem; color: var(--ink-2); line-height: 1.55; }
+
+  .kpis { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .kpis li { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--r-2); }
+  .kpis span { font-size: 0.85rem; color: var(--muted); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .tbl th, .tbl td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .tbl thead th { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; border-bottom-color: var(--ink); }
+  .tbl tbody th { font-weight: 560; }
+  .tbl__sub { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+  .pill { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; color: var(--muted); }
+  .pill--available { color: #1f7a55; }
+  .pill--rollout { color: var(--signal-ink); }
+  .onb { list-style: none; display: grid; gap: 12px; }
+  .onb li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; }
+  .onb .mono { color: var(--signal-ink); font-size: 0.75rem; padding-top: 3px; }
+
+  .caps { list-style: none; border-top: 1px solid var(--ink); }
+  .caps li { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 0.92rem; }
+  .caps span { color: var(--ink-2); }
+  @media (max-width: 620px) { .caps li { grid-template-columns: 1fr; gap: 4px; } }
+  .subsol { list-style: none; display: grid; gap: 8px; margin-top: 8px; }
+
+  .cta-band { background: var(--paper-2); }
+  .cta-band__in { display: grid; gap: 20px; justify-items: start; }
+  .cta-band__more { font-size: 0.78rem; color: var(--muted); }
+  .cta-band__more a { color: var(--ink); }
+</style>

@@ -75,3 +75,17 @@ describe('hashIp', () => {
     expect(a).not.toContain('203');
   });
 });
+
+describe('industry field', () => {
+  it('accepts every vertical id plus other, and nothing else', async () => {
+    const { INDUSTRY_OPTIONS } = await import('../../worker/intake');
+    const { VERTICALS } = await import('../../src/verticals');
+    expect([...INDUSTRY_OPTIONS].sort()).toEqual([...VERTICALS.map((v) => v.id), 'other'].sort());
+    for (const id of INDUSTRY_OPTIONS) expect(validateIntake({ ...base, industry: id }).ok).toBe(true);
+    const bad = validateIntake({ ...base, industry: 'crypto' });
+    expect(bad.ok).toBe(false);
+  });
+  it('is optional', () => {
+    expect(validateIntake({ ...base, industry: '' }).ok).toBe(true);
+  });
+});

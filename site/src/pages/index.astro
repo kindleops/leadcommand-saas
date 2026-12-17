@@ -5,7 +5,8 @@ import ProductDemo from '../demos/ProductDemo';
 import AutomationDemo from '../demos/AutomationDemo';
 import RecordDiagram from '../components/RecordDiagram.astro';
 import Lifecycle from '../components/Lifecycle.astro';
-import { CTA, SITE } from '../config/site';
+import { CTA, SITE, SOLUTIONS_NAV } from '../config/site';
+import { VERTICALS, STATUS_META } from '../verticals';
 import { PLANS, PRICING_STATUS, FOUNDING } from '../config/plans';
 
 const ld = {
@@ -19,25 +20,23 @@ const ld = {
 };
 
 const fragments = [
-  ['Where the seller conversation lives', 'An SMS tool, disconnected from the property', 'The inbox, beside the property, owner, and deal'],
-  ['What the seller actually said', 'Read and interpreted by hand', 'Classified on arrival — interest, price, condition, opt-out'],
+  ['Where the conversation lives', 'A texting tool, disconnected from the record', 'The inbox, beside the contact, the record, and the deal'],
+  ['What the lead actually said', 'Read and interpreted by hand', 'Classified on arrival: interest, price, condition, opt-out'],
   ['Which number may be texted', 'Checked manually, if at all', 'Enforced at the moment of sending, every time'],
-  ['What stage the deal is in', 'A spreadsheet column someone forgot to update', 'One ten-stage lifecycle across every view'],
+  ['What stage the deal is in', 'A spreadsheet column someone forgot to update', 'One lifecycle, shared by every view'],
   ['Who to call next', 'Whoever replied most recently', 'A prioritized focus list and smart inboxes'],
   ['Whether the campaign is working', 'An export, a pivot table, a guess', 'Reply, positive, and opt-out rates by template and number'],
 ];
 
-const segments = [
-  { name: 'Wholesalers', href: '/solutions/wholesalers', run: 'Direct-to-seller SMS outreach, reply triage, offer math, contracts, and buyer matching — the full assignment cycle in one system.' },
-  { name: 'Acquisition teams', href: '/solutions/acquisition-teams', run: 'Shared inboxes, a single pipeline, focus lists, and analytics that show which markets, templates, and numbers produce deals.' },
-  { name: 'High-volume operators', href: '/solutions/high-volume-operators', run: 'Multi-market sender routing with health gating, eligibility waterfalls before every launch, and compliance enforced at send time.' },
-];
+const available = VERTICALS.filter((v) => v.status === 'available');
+const preview = VERTICALS.filter((v) => v.status === 'preview');
+const planned = VERTICALS.filter((v) => v.status === 'planned');
 
 const trust = [
   { t: 'Opt-outs are final', d: 'STOP and plain-language opt-outs are detected, pending messages are cancelled, and the number is suppressed across every campaign.' },
-  { t: 'Quiet hours, fail-closed', d: 'Messages only send between 8 AM and 9 PM in the property’s local time. If a time zone can’t be resolved, the message waits.' },
+  { t: 'Quiet hours, fail-closed', d: 'Messages only send between 8 AM and 9 PM in the recipient’s local time (for real estate, the property’s). If a time zone can’t be resolved, the message waits.' },
   { t: 'Checked at the last moment', d: 'Suppression, wrong-number, duplicate, and quiet-hour checks run again immediately before each message leaves the queue.' },
-  { t: 'Offers stay human', d: 'LeadCommand prepares offers and deal math. An operator always approves before anything is sent to a seller.' },
+  { t: 'Commitments stay human', d: 'LeadCommand prepares offers and deal math. A person always approves before an offer or other commitment is sent.' },
 ];
 const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
 ---
@@ -46,17 +45,17 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="label"><span class="idx">●</span>Real estate acquisitions platform</p>
-        <h1 class="display">The operating system for real estate acquisitions.</h1>
-        <p class="lead">Seller conversations, property intelligence, campaigns, and your acquisition pipeline — connected in one command center, with compliance enforced on every send.</p>
+        <p class="label"><span class="idx">●</span>Intelligent CRM and revenue operations</p>
+        <h1 class="display">Command every lead.</h1>
+        <p class="lead">Contacts, conversations, campaigns, pipelines, and automation in one command center, from first contact to closed deal, with compliance enforced on every send. In production for real estate acquisitions today, and opening to more industries in stages.</p>
         <div class="row hero__cta">
           <a class="btn btn--primary" href={CTA.primary.href} data-track="cta_hero_access">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--secondary" href="#product" data-track="cta_hero_explore">Explore the product</a>
         </div>
         <dl class="hero__facts">
-          <div><dt class="mono">10</dt><dd>stage acquisition lifecycle</dd></div>
-          <div><dt class="mono">70+</dt><dd>seller reply intents recognized</dd></div>
+          <div><dt class="mono">1</dt><dd>record behind every view</dd></div>
           <div><dt class="mono">8a–9p</dt><dd>local send window, fail-closed</dd></div>
+          <div><dt class="mono">4</dt><dd>industry setups to explore below</dd></div>
         </dl>
       </div>
       <div class="hero__visual">
@@ -73,9 +72,9 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
           <p class="label"><span class="idx">01</span>Operate it</p>
           <h2 class="h2" id="product-h">Don’t read about it. Run it.</h2>
         </div>
-        <p class="lead">A sandbox workspace with fictional sellers. Reply to a lead, drag a deal to the next stage, build a campaign, filter the map. Everything happens in your browser — nothing is sent.</p>
+        <p class="lead">A sandbox workspace with fictional data. Reply to a lead, move a deal, build a campaign, filter the map, then switch industries to see the pipeline, records, and rules change. Everything happens in your browser. Nothing is sent.</p>
       </div>
-      <ProductDemo client:idle initial="command" />
+      <ProductDemo client:idle initial="command" switcher />
       <p class="product__hint mono">Tip: press ⌘K inside the workspace · Arrow keys switch modules</p>
     </div>
   </section>
@@ -86,9 +85,9 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
       <div class="sh sh--split">
         <div class="stack-3">
           <p class="label"><span class="idx">02</span>The problem</p>
-          <h2 class="h2" id="frag-h">Most acquisition teams run on a stack of tools that don’t talk.</h2>
+          <h2 class="h2" id="frag-h">Most lead-driven teams run on a stack of tools that don’t talk.</h2>
         </div>
-        <p class="lead">A texting tool, a CRM, a spreadsheet, the county website, a map, and someone’s memory. Every handoff between them is where leads go cold and mistakes get made.</p>
+        <p class="lead">A texting tool, a CRM, a spreadsheet, a data source, a map, and someone’s memory. Every handoff between them is where leads go cold and mistakes get made.</p>
       </div>
       <div class="frag" role="table" aria-label="Fragmented stack compared with LeadCommand">
         <div class="frag__row frag__row--head" role="row">
@@ -112,10 +111,10 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
     <div class="wrap rec">
       <div class="rec__copy stack-4">
         <p class="label"><span class="idx">03</span>One connected record</p>
-        <h2 class="h2" id="rec-h">Property, owner, phone, conversation, deal. Connected.</h2>
-        <p class="lead">LeadCommand models your business as a graph, not a contact list. A property knows its owners, an owner knows every phone and conversation, and every view — inbox, pipeline, map, analytics — reads the same record.</p>
+        <h2 class="h2" id="rec-h">Record, contact, phone, conversation, deal. Connected.</h2>
+        <p class="lead">LeadCommand models your business as a graph, not a contact list. In real estate, a property knows its owners and an owner knows every phone and conversation. Every view (inbox, pipeline, map, analytics) reads the same record.</p>
         <ul class="ticks">
-          <li>Search and move across properties, owners, people, phones, organizations, markets, and ZIP codes.</li>
+          <li>Search and move across records, people, phones, organizations, markets, and ZIP codes.</li>
           <li>A wrong number doesn’t end the opportunity — LeadCommand moves to the next eligible contact.</li>
           <li>Every phone carries a contactability state that blocks sending when it should.</li>
         </ul>
@@ -130,10 +129,10 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
     <div class="wrap">
       <div class="sh sh--split">
         <div class="stack-3">
-          <p class="label"><span class="idx">04</span>From first text to closed deal</p>
-          <h2 class="h2" id="life-h">One lifecycle, ten stages, no gaps.</h2>
+          <p class="label"><span class="idx">04</span>From first contact to closed deal</p>
+          <h2 class="h2" id="life-h">One lifecycle, no gaps.</h2>
         </div>
-        <p class="lead">The same stage model drives the inbox, the pipeline, the map, and analytics — so every reply, offer, and closing lands in exactly one place.</p>
+        <p class="lead">The same stage model drives the inbox, the pipeline, the map, and analytics, so every reply, offer, and closing lands in exactly one place. Shown here: the ten-stage real estate lifecycle that runs in production. Other industries define their own stages.</p>
       </div>
       <Lifecycle />
     </div>
@@ -177,23 +176,43 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
     </div>
   </section>
 
-  <!-- 07 WHO -->
+  <!-- 07 INDUSTRIES -->
   <section class="section" aria-labelledby="who-h">
     <div class="wrap">
-      <div class="sh">
-        <p class="label"><span class="idx">07</span>Built for</p>
-        <h2 class="h2" id="who-h">Teams whose business is buying property directly from owners.</h2>
+      <div class="sh sh--split">
+        <div class="stack-3">
+          <p class="label"><span class="idx">07</span>Industries</p>
+          <h2 class="h2" id="who-h">Built for any team that runs on leads. Proven first in real estate.</h2>
+        </div>
+        <p class="lead">One platform with a configuration per industry: its own vocabulary, pipeline, records, automations, and reports. We call an industry available only once it runs in production.</p>
       </div>
       <ul class="who">
-        {segments.map((s) => (
+        {available.map((v) => (
           <li>
-            <a href={s.href} class="who__row">
-              <span class="h3">{s.name}</span>
-              <span class="body-2">{s.run}</span>
+            <a href={`/industries/${v.id}`} class="who__row">
+              <span class="who__name"><span class="h3">{v.name}</span><span class="st st--available">{STATUS_META[v.status].short}</span></span>
+              <span class="body-2">{v.summary}</span>
+              <span class="who__go" aria-hidden="true">→</span>
+            </a>
+            <ul class="who__subs">{SOLUTIONS_NAV.map((l) => <li><a class="link-arrow" href={l.href}>{l.label} <span aria-hidden="true">→</span></a></li>)}</ul>
+          </li>
+        ))}
+        {preview.map((v) => (
+          <li>
+            <a href={`/industries/${v.id}`} class="who__row">
+              <span class="who__name"><span class="h3">{v.name}</span><span class="st">{STATUS_META[v.status].short}</span></span>
+              <span class="body-2">{v.summary}</span>
               <span class="who__go" aria-hidden="true">→</span>
             </a>
           </li>
         ))}
+        <li>
+          <a href="/industries" class="who__row">
+            <span class="who__name"><span class="h3">Planned</span><span class="st">{planned.length} industries</span></span>
+            <span class="body-2">{planned.map((v) => v.name).join(', ')}, and Enterprise configurations.</span>
+            <span class="who__go" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </div>
   </section>
@@ -204,7 +223,7 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
       <div class="stack-4">
         <p class="label"><span class="idx">08</span>Founding access</p>
         <h2 class="h2" id="access-h">Join the first {FOUNDING.seats} teams on LeadCommand.</h2>
-        <p class="lead">We’re onboarding a limited group of acquisition teams personally — migration, configuration, and a direct line to the people building the product.</p>
+        <p class="lead">We’re onboarding a limited group of real estate acquisition teams personally: migration, configuration, and a direct line to the people building the product. In another industry? <a href="/access?industry=other">Join early access</a> and help shape your configuration.</p>
         <ul class="ticks">{FOUNDING.includes.map((i) => <li>{i}</li>)}</ul>
         <div class="row">
           <a class="btn btn--primary" href={CTA.primary.href} data-track="cta_access_section">{CTA.primary.label} <span class="arrow" aria-hidden="true">→</span></a>
@@ -280,7 +299,14 @@ const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
 
   /* Who */
   .who { list-style: none; border-top: 1px solid var(--ink); }
-  .who__row { display: grid; grid-template-columns: 260px 1fr 32px; gap: var(--s-5); align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: padding var(--dur-2) var(--ease); }
+  .who > li { border-bottom: 1px solid var(--rule); }
+  .who__name { display: flex; flex-direction: column; gap: 4px; }
+  .who__subs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0 0 20px calc(260px + var(--s-5)); margin-top: -8px; font-size: 0.92rem; }
+  .st { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .st--available { color: #1f7a55; }
+  .access .lead a { color: var(--ink); }
+  @media (max-width: 760px) { .who__subs { padding-left: 0; margin-top: -12px; } }
+  .who__row { display: grid; grid-template-columns: 260px 1fr 32px; gap: var(--s-5); align-items: baseline; padding: 24px 0; text-decoration: none; transition: padding var(--dur-2) var(--ease); }
   .who__row:hover { padding-left: 10px; }
   .who__row:hover .who__go { color: var(--signal-ink); transform: translateX(4px); }
   .who__go { font-size: 1.2rem; color: var(--faint); transition: transform var(--dur-2) var(--ease), color var(--dur-2); justify-self: end; }

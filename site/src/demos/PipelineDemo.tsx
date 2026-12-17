@@ -1,15 +1,18 @@
 import { useState, type DragEvent } from 'react';
-import { STAGES, fmtMoney, fmtUSD, type StageCode } from '../data/demo';
-import { useDemo, WithDemo, stageIndex } from './store';
+import { fmtMoney } from './data';
+import { useDemo, WithDemo } from './store';
+
+type StageCode = string;
 import { tempChip } from './InboxDemo';
 
 function Pipeline() {
-  const { leads, selected, select, move } = useDemo();
+  const { leads, selected, select, move, data, stageIndex } = useDemo();
+  const STAGES = data.vertical.stages;
+  const T = data.vertical.terminology;
   const [over, setOver] = useState<StageCode | null>(null);
   const [scope, setScope] = useState<'active' | 'all'>('active');
   const visible = leads.filter((l) => scope === 'all' || l.contact === 'contactable');
   const si = stageIndex(selected.stage);
-  const mao = Math.max(0, Math.round((selected.arv * 0.7 - selected.repairs) / 500) * 500);
 
   const onDrop = (e: DragEvent, stage: StageCode) => {
     e.preventDefault();
@@ -28,11 +31,11 @@ function Pipeline() {
           </div>
           <span className="ix-muted ix-pipe__hint" style={{ marginLeft: 'auto', fontSize: 12 }}>Drag a card, or select it and use the stage controls</span>
         </div>
-        <div className="ix-board" role="list" aria-label="Acquisition stages">
+        <div className="ix-board" role="list" aria-label={`${T.pipeline} stages`}>
           {STAGES.map((s) => {
             const cards = visible.filter((l) => l.stage === s.code);
             return (
-              <section key={s.code} role="listitem" aria-label={`${s.short} ${s.label}, ${cards.length} leads`}
+              <section key={s.code} role="listitem" aria-label={`${s.short} ${s.label}, ${cards.length} ${T.deals.toLowerCase()}`}
                 className={`ix-col${over === s.code ? ' is-over' : ''}`}
                 onDragOver={(e) => { e.preventDefault(); setOver(s.code); }}
                 onDragLeave={() => setOver((o) => (o === s.code ? null : o))}
@@ -47,11 +50,11 @@ function Pipeline() {
                     <button key={l.id} className="ix-card" draggable aria-pressed={l.id === selected.id}
                       onDragStart={(e) => { e.dataTransfer.setData('text/plain', l.id); e.dataTransfer.effectAllowed = 'move'; }}
                       onClick={() => select(l.id)}>
-                      <span className="ix-row__top"><span className="ix-row__name">{l.address}</span></span>
-                      <span className="ix-muted" style={{ fontSize: 11.5 }}>{l.seller} · {l.city}</span>
+                      <span className="ix-row__top"><span className="ix-row__name">{l.title}</span></span>
+                      <span className="ix-muted" style={{ fontSize: 11.5 }}>{l.name} · {l.kind}</span>
                       <span className="ix-row__top" style={{ marginTop: 6 }}>
                         <span className={tempChip(l.temp)}>{l.score || '—'}</span>
-                        {l.asking && <span className="ix-mono ix-muted">ask {fmtMoney(l.asking)}</span>}
+                        {l.amount !== undefined && <span className="ix-mono ix-muted">{data.labels.amount} {fmtMoney(l.amount)}</span>}
                         {l.contact !== 'contactable' && <span className="ix-chip ix-chip--bad">Suppressed</span>}
                       </span>
                     </button>
@@ -63,12 +66,12 @@ function Pipeline() {
         </div>
       </div>
 
-      <aside className="ix-pane ix-pipe__detail" aria-label="Selected opportunity">
-        <div className="ix-pane__head"><span className="ix-cap">Opportunity</span><span className="ix-mono ix-faint" style={{ marginLeft: 'auto' }}>{selected.id}</span></div>
+      <aside className="ix-pane ix-pipe__detail" aria-label={`Selected ${T.deal.toLowerCase()}`}>
+        <div className="ix-pane__head"><span className="ix-cap">{T.deal}</span><span className="ix-mono ix-faint" style={{ marginLeft: 'auto' }}>{selected.id}</span></div>
         <div className="ix-pane__body">
           <div className="ix-section">
-            <div className="ix-strong" style={{ fontSize: 14 }}>{selected.address}</div>
-            <div className="ix-muted">{selected.seller} · {selected.type}</div>
+            <div className="ix-strong" style={{ fontSize: 14 }}>{selected.title}</div>
+            <div className="ix-muted">{selected.name} · {selected.kind}</div>
           </div>
           <div className="ix-section">
             <div className="ix-row__top" style={{ marginBottom: 8 }}>
@@ -86,13 +89,12 @@ function Pipeline() {
             </div>
           </div>
           <div className="ix-section">
-            <div className="ix-cap" style={{ marginBottom: 8 }}>Deal math <span className="ix-faint">· illustrative</span></div>
+            <div className="ix-cap" style={{ marginBottom: 8 }}>{data.labels.worksheet} <span className="ix-faint">· illustrative</span></div>
             <dl className="ix-kv">
-              <dt>After-repair value</dt><dd>{fmtUSD(selected.arv)}</dd>
-              <dt>Repair estimate</dt><dd>{fmtUSD(selected.repairs)}</dd>
-              <dt>Max allowable offer</dt><dd className="ix-strong">{fmtUSD(mao)}</dd>
-              <dt>Seller asking</dt><dd>{selected.asking ? fmtUSD(selected.asking) : '—'}</dd>
-              <dt>Gap to ask</dt><dd style={{ color: selected.asking && selected.asking > mao ? '#e3907d' : '#7fc7a6' }}>{selected.asking ? fmtUSD(mao - selected.asking) : '—'}</dd>
+              {selected.worksheet.flatMap((f) => [
+                <dt key={`t-${f.label}`}>{f.label}</dt>,
+                <dd key={`d-${f.label}`} className={f.strong ? 'ix-strong' : undefined} style={f.tone ? { color: f.tone === 'bad' ? '#e3907d' : '#7fc7a6' } : undefined}>{f.value}</dd>,
+              ])}
             </dl>
           </div>
           <div className="ix-section">

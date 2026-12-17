@@ -11,6 +11,22 @@ import { publicCapabilities, INTEGRATIONS } from '../src/config/capabilities';
 import { PLANS, USAGE, FOUNDING, PRICING_STATUS, fmtLimit } from '../src/config/plans';
 import { GENERAL_FAQ } from '../src/data/faq';
 import { PRODUCT_PAGES } from '../src/data/product-pages';
+import { VERTICALS, STATUS_META } from '../src/verticals';
+
+/** Words people use for each industry, so "roofer" or "HVAC" finds the right entry. */
+const INDUSTRY_ALIASES: Record<string, string[]> = {
+  'real-estate': ['real estate', 'wholesaler', 'wholesaling', 'investor', 'acquisition', 'flipper', 'property'],
+  'home-services': ['home services', 'hvac', 'plumber', 'plumbing', 'electrician', 'electrical', 'contractor', 'trades', 'heating'],
+  roofing: ['roofing', 'roofer', 'roof', 'storm', 'hail', 'exterior'],
+  solar: ['solar', 'installer', 'panels', 'pv'],
+  'b2b-sales': ['b2b', 'saas', 'sales team', 'outbound', 'sdr', 'software'],
+  'marketing-agencies': ['agency', 'agencies', 'marketing', 'lead generation', 'appointment setting'],
+  automotive: ['automotive', 'dealership', 'dealer', 'car', 'cars', 'vehicle'],
+  mortgage: ['mortgage', 'loan', 'lender', 'broker', 'loan officer'],
+  insurance: ['insurance', 'agent', 'policy', 'policies'],
+  recruiting: ['recruiting', 'recruiter', 'staffing', 'candidate', 'hiring'],
+  'professional-services': ['professional services', 'law', 'lawyer', 'attorney', 'accounting', 'accountant', 'consulting', 'firm'],
+};
 
 export interface KbEntry { id: string; title: string; text: string; url: string; keywords: string[] }
 
@@ -66,6 +82,16 @@ export function buildKb(): KbEntry[] {
       + `. Messaging beyond each plan's allowance is metered.${pricingNote} Full details at /pricing.` });
   kb.push({ id: 'usage', title: 'Usage and add-ons', url: '/pricing', keywords: ['price', 'usage', 'add-on', 'segment', 'unlimited', 'overage', 'extra'],
     text: `Communications are metered, never unlimited. ${USAGE.map((u) => `${u.label}: ${u.price}${u.note ? ` (${u.note})` : ''}`).join('; ')}.${pricingNote}` });
+  for (const v of VERTICALS) {
+    const name = v.name.toLowerCase();
+    const text = v.status === 'available'
+      ? `LeadCommand for ${name} is available and in production use today. ${v.summary} See /industries/${v.id}.`
+      : v.status === 'preview'
+        ? `LeadCommand for ${name} is a preview configuration: its pipeline, records, automations, and templates are published for feedback and can be explored in the demo, but it is not yet available for production use. Teams can join early access at /access?industry=${v.id}. See /industries/${v.id}.`
+        : `LeadCommand for ${name} is planned and not available today. Teams can register interest through early access at /access?industry=${v.id}. See /industries/${v.id}.`;
+    kb.push({ id: `industry:${v.id}`, title: `LeadCommand for ${name} (${STATUS_META[v.status].short.toLowerCase()})`, url: `/industries/${v.id}`, text,
+      keywords: [v.id, v.name, ...(INDUSTRY_ALIASES[v.id] ?? [])] });
+  }
   kb.push({ id: 'founding', title: 'Founding access', url: '/access', keywords: ['founding', 'access', 'early', 'beta', 'waitlist', 'start', 'join'],
     text: `LeadCommand is onboarding up to ${FOUNDING.seats} founding teams. Founding customers get: ${FOUNDING.includes.join('; ').toLowerCase()}. Apply at /access.` });
   return kb;

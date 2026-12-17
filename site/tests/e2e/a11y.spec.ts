@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PAGES = ['/', '/platform/', '/tour/', '/pricing/', '/access/', '/product/inbox/', '/product/pipeline/', '/product/property-intelligence/', '/solutions/acquisition-teams/', '/faq/', '/security/', '/legal/privacy/'];
+const PAGES = ['/', '/industries/', '/industries/real-estate/', '/industries/roofing/', '/industries/mortgage/', '/industries/enterprise/', '/platform/', '/tour/', '/pricing/', '/access/', '/product/inbox/', '/product/pipeline/', '/product/property-intelligence/', '/solutions/acquisition-teams/', '/faq/', '/security/', '/legal/privacy/'];
 
 for (const path of PAGES) {
   test(`${path} has no serious accessibility violations`, async ({ page }) => {

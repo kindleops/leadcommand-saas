@@ -105,7 +105,7 @@
 .ix-kv dd { margin: 0; text-align: right; color: var(--tx); font-variant-numeric: tabular-nums; }
 
 /* Stage rail */
-.ix-rail10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.ix-rail10 { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
 .ix-rail10 span { height: 4px; border-radius: 2px; background: var(--p4); }
 .ix-rail10 span.on { background: var(--tx2); }
 .ix-rail10 span.cur { background: var(--signal); }
@@ -268,3 +268,20 @@ button.ix-kpi[aria-pressed='true'] { background: var(--p2); box-shadow: inset 0 
 .ix-palette__list { list-style: none; padding: 6px; max-height: 300px; overflow-y: auto; }
 .ix-palette__list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; }
 .ix-palette__list li[aria-selected='true'] { background: var(--p4); }
+
+/* Industry switcher (sits above the workspace, on the instrument band) */
+.ix-industry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 14px; min-width: 0; }
+.ix-industry__row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ix-industry .ix-cap { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--inst-muted); }
+.ix-industry__opts { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--inst-rule); border-radius: 8px; background: var(--inst-1); overflow-x: auto; scrollbar-width: none; max-width: 100%; min-width: 0; }
+.ix-industry__opt { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; padding: 7px 12px; border-radius: 6px; border: 0; background: transparent; color: var(--inst-text-2); font: inherit; font-size: 0.86rem; font-weight: 520; cursor: pointer; }
+.ix-industry__opt:hover { color: var(--inst-text); background: var(--inst-2); }
+.ix-industry__opt[aria-checked='true'] { background: var(--inst-3); color: var(--inst-text); box-shadow: inset 0 -2px 0 var(--signal); }
+.ix-industry__opt:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.ix-industry__st { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 5px; border-radius: 3px; border: 1px solid var(--inst-rule); color: var(--inst-muted); }
+.ix-industry__st--available { color: #7fc7a6; border-color: rgb(127 199 166 / 0.35); }
+.ix-industry__note { margin: 0; font-size: 0.85rem; color: var(--inst-muted); }
+.ix-industry__note b { color: var(--inst-text); font-weight: 560; }
+.ix-industry__note a { color: var(--inst-text); text-underline-offset: 3px; }
+.ix-rail__ws { min-width: 0; }
+.ix-rail__ws { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

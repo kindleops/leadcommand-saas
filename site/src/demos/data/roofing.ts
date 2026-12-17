@@ -1,0 +1,202 @@
+/**
+ * SYNTHETIC DEMONSTRATION DATA: roofing (preview configuration).
+ * Every person, phone number, address, storm, and figure is fictional. Phone numbers use
+ * the 555-01xx range reserved for fiction.
+ */
+import { roofing } from '../../verticals/configs/roofing';
+import { fmtUSD, type DemoDataset } from './types';
+
+export const ROOFING: DemoDataset = {
+  vertical: roofing,
+  workspace: 'Summit Roofing & Exteriors',
+  tagline: 'Preview',
+  labels: {
+    context: 'Property and claim', amount: 'contract', worksheet: 'Claim worksheet', search: 'Search homeowners, properties, apps…',
+    windowNote: 'Sends inside the homeowner’s 8 AM–9 PM local window',
+  },
+  records: [
+    {
+      id: 'R-7731', name: 'Keith Lawson', phone: '(555) 010-7731', title: '2210 Ridgeview Dr', place: 'Harlow, TX', kind: 'Full replacement',
+      facts: [{ label: 'Hail at address', value: '1.75 in' }, { label: 'Roof age', value: '16 yrs' }, { label: 'Material', value: 'Asphalt shingle' }, { label: 'Carrier', value: 'Synthetic Mutual' }],
+      worksheet: [{ label: 'Measured size', value: '31 squares' }, { label: 'Estimate', value: fmtUSD(18600) }, { label: 'Deductible', value: fmtUSD(2500) }, { label: 'Claim status', value: 'Adjuster Thu 10 AM', strong: true }, { label: 'Supplement risk', value: 'Low', tone: 'good' }],
+      signals: ['In swath', 'Roof 16 yrs', 'Claim filed'], stage: 'adjuster_meeting', status: 'new_reply', temp: 'hot', contact: 'contactable', score: 92, amount: 18600,
+      attrs: { range: 16, a: true, b: true }, lastTouch: '4m', x: 36, y: 44,
+      thread: [
+        { dir: 'out', body: 'Hi Keith, Summit Roofing here. Hail moved through Ridgeview on May 12. Want a free roof inspection this week?', at: 'May 13', auto: true },
+        { dir: 'in', body: 'Yes please, we have a few shingles in the yard', at: 'May 13', intent: 'Requests inspection' },
+        { dir: 'out', body: 'Your adjuster visit is Thursday 10 AM. Rob will be there to walk the roof with them.', at: 'Yesterday' },
+        { dir: 'in', body: 'Great. Should I be home for it?', at: 'Today 9:12', intent: 'Question' },
+      ],
+      next: 'Confirm homeowner attendance; prep photos',
+    },
+    {
+      id: 'R-7726', name: 'Maria Okonkwo', phone: '(555) 010-7726', title: '418 Cottonwood Ln', place: 'Harlow, TX', kind: 'Full replacement',
+      facts: [{ label: 'Hail at address', value: '1.5 in' }, { label: 'Roof age', value: '12 yrs' }, { label: 'Carrier', value: 'Example Insurance Co.' }],
+      worksheet: [{ label: 'Measured size', value: '24 squares' }, { label: 'Carrier approved', value: fmtUSD(12900) }, { label: 'Measured scope', value: fmtUSD(14700) }, { label: 'Supplement', value: fmtUSD(1800), strong: true, tone: 'bad' }],
+      signals: ['Approved', 'Supplement'], stage: 'contract_signed', status: 'needs_review', temp: 'hot', contact: 'contactable', score: 86, amount: 14700,
+      attrs: { range: 12, a: true, b: true }, lastTouch: '1h', x: 52, y: 34,
+      thread: [{ dir: 'in', body: 'Insurance approved it! Sent you the letter.', at: 'Today 8:01', intent: 'Claim approved' }],
+      next: 'Supplement for drip edge and ice shield',
+    },
+    {
+      id: 'R-7719', name: 'Curtis Bell', phone: '(555) 010-7719', title: '77 Prairie Wind Ct', place: 'Dunmore, TX', kind: 'Repair',
+      facts: [{ label: 'Hail at address', value: '0.75 in' }, { label: 'Roof age', value: '6 yrs' }],
+      worksheet: [{ label: 'Damage', value: 'Below deductible' }, { label: 'Retail repair', value: fmtUSD(1450), strong: true }],
+      signals: ['Edge of swath', 'Roof 6 yrs'], stage: 'inspected', status: 'waiting', temp: 'warm', contact: 'contactable', score: 58, amount: 1450,
+      attrs: { range: 6, a: false, b: true }, lastTouch: '1d', x: 70, y: 62,
+      thread: [{ dir: 'out', body: 'Curtis, damage is minor and likely under your deductible. A retail repair would be about $1,450.', at: 'Yesterday' }],
+      next: 'Follow up on retail repair Friday',
+    },
+    {
+      id: 'R-7712', name: 'Janet Kowalski', phone: '(555) 010-7712', title: '1906 Larch St', place: 'Dunmore, TX', kind: 'Full replacement',
+      facts: [{ label: 'Hail at address', value: '2.0 in' }, { label: 'Roof age', value: '21 yrs' }],
+      worksheet: [{ label: 'Inspection', value: 'Saturday 9 AM', strong: true }],
+      signals: ['In swath', 'Roof 21 yrs'], stage: 'inspection_set', status: 'scheduled', temp: 'hot', contact: 'contactable', score: 89,
+      attrs: { range: 21, a: true, b: true }, lastTouch: '3h', x: 44, y: 70,
+      thread: [{ dir: 'in', body: 'Saturday morning works for the inspection', at: 'Today 7:40', intent: 'Books inspection' }],
+      next: 'Inspection Saturday 9 AM',
+    },
+    {
+      id: 'R-7705', name: 'Andre Simmons', phone: '(555) 010-7705', title: '5 Meadowlark Pl', place: 'Harlow, TX', kind: 'Full replacement',
+      facts: [{ label: 'Roof age', value: '18 yrs' }, { label: 'Install', value: 'Monday' }],
+      worksheet: [{ label: 'Contract', value: fmtUSD(21300) }, { label: 'Materials', value: 'Confirmed', tone: 'good' }, { label: 'Crew', value: 'Crew B, Monday 7 AM', strong: true }],
+      signals: ['Materials ordered'], stage: 'materials_ordered', status: 'active_communication', temp: 'hot', contact: 'contactable', score: 83, amount: 21300,
+      attrs: { range: 18, a: true, b: false }, lastTouch: '5h', x: 26, y: 26,
+      thread: [{ dir: 'out', body: 'Materials are confirmed. Your crew arrives Monday around 7 AM.', at: 'Today 6:30' }],
+      next: 'Dumpster drop Sunday',
+    },
+    {
+      id: 'R-7698', name: 'Lena Fischer', phone: '(555) 010-7698', title: '903 Granite Hill Rd', place: 'Dunmore, TX', kind: 'Full replacement',
+      facts: [{ label: 'Hail at address', value: '1.25 in' }, { label: 'Roof age', value: '10 yrs' }],
+      worksheet: [{ label: 'Status', value: 'Not yet inspected' }],
+      signals: ['In swath'], stage: 'storm_lead', status: 'follow_up_due', temp: 'cold', contact: 'contactable', score: 44,
+      attrs: { range: 10, a: true, b: false }, lastTouch: '2d', x: 82, y: 40,
+      thread: [{ dir: 'in', body: 'Maybe later this summer', at: 'Sun', intent: 'Follow up later' }],
+      next: 'Re-engage in 3 weeks',
+    },
+    {
+      id: 'R-7690', name: 'Paul Hendricks', phone: '(555) 010-7690', title: '61 Aspen Bluff', place: 'Harlow, TX', kind: 'Full replacement',
+      facts: [{ label: 'Hail at address', value: '1.5 in' }],
+      worksheet: [{ label: 'Status', value: 'Suppressed', tone: 'bad' }],
+      signals: ['In swath'], stage: 'storm_lead', status: 'needs_review', temp: 'unscored', contact: 'opted_out', score: 0,
+      attrs: { range: 14, a: true, b: false }, lastTouch: '6h', x: 60, y: 80,
+      thread: [
+        { dir: 'out', body: 'Hi Paul, hail moved through Aspen Bluff on May 12. Want a free roof inspection?', at: 'Today 9:00', auto: true },
+        { dir: 'in', body: 'STOP', at: 'Today 9:04', intent: 'Opt-out' },
+      ],
+      next: 'Suppressed. No further outreach.',
+    },
+  ],
+  tasks: [
+    { id: 't1', title: 'Photo packet — Keith Lawson adjuster meeting', due: '10:00', lead: 'R-7731', done: false },
+    { id: 't2', title: 'File supplement — 418 Cottonwood Ln', due: '12:30', lead: 'R-7726', done: false },
+    { id: 't3', title: 'Dumpster drop — 5 Meadowlark Pl', due: 'Sun', lead: 'R-7705', done: false },
+    { id: 't4', title: 'Inspection report — 77 Prairie Wind Ct', due: 'Done', lead: 'R-7719', done: true },
+  ],
+  notifications: [
+    { id: 'n1', text: 'Storm alert: 1.5 in hail over Harlow North, 2,310 homes in swath', at: '3d' },
+    { id: 'n2', text: 'Claim approved for 418 Cottonwood Ln, supplement flagged', at: '1h' },
+    { id: 'n3', text: 'Opt-out recorded for (555) 010-7690. Suppressed.', at: '6h' },
+    { id: 'n4', text: 'Storm response campaign awaiting your approval', at: '3d' },
+  ],
+  kpis: [
+    { key: 'swath', label: 'Homes in latest swath', value: '2,310', delta: '+2,310', series: [0, 0, 0, 2310, 2310, 2310, 2310] },
+    { key: 'inspections', label: 'Inspections this week', value: '48', delta: '+31', series: [9, 11, 10, 17, 29, 38, 48] },
+    { key: 'claims', label: 'Claims in progress', value: '27', delta: '+12', series: [12, 13, 14, 16, 19, 23, 27] },
+    { key: 'signed', label: 'Contracts signed', value: '$412k', delta: '+$96k', series: [210, 236, 251, 288, 316, 371, 412] },
+  ],
+  suggestions: {
+    adjuster_meeting: ['It helps if you’re home, {first}, but Rob can meet the adjuster without you.', 'Rob will bring photos of every damaged slope.'],
+    contract_signed: ['Congratulations! We’ll request a supplement for the drip edge and ice shield the carrier missed.'],
+    inspected: ['The repair would take one morning. Want me to put you on the schedule?'],
+    storm_lead: ['No problem. Want me to check back in three weeks?'],
+    inspection_set: ['See you Saturday at 9, {first}. The inspection takes about 40 minutes.'],
+  },
+  campaign: {
+    channel: 'SMS',
+    audiences: [
+      { id: 'a1', name: 'May 12 swath · hail ≥ 1 in · roof ≥ 8 yrs', count: 2310, filters: ['Storm May 12', 'Hail ≥ 1 in', 'Roof age ≥ 8 yrs'] },
+      { id: 'a2', name: 'Past customers · warranty check', count: 640, filters: ['Installed ≥ 5 yrs ago', 'In swath'] },
+      { id: 'a3', name: 'Inspected · no claim filed', count: 118, filters: ['Damage found', 'No claim ≥ 7 days'] },
+    ],
+    sample: { first_name: 'Keith', company: 'Summit Roofing', neighborhood: 'Ridgeview', storm_date: 'May 12', meeting_time: 'Thursday 10 AM', rep: 'Rob', install_date: 'Monday' },
+    exclusions: [
+      { reason: 'Suppressed or opted out', pct: 0.028 },
+      { reason: 'No consent for marketing texts', pct: 0.164 },
+      { reason: 'Roof replaced in last 5 years', pct: 0.071 },
+      { reason: 'Already a customer or open project', pct: 0.019 },
+      { reason: 'Contacted in the last 30 days', pct: 0.052 },
+    ],
+    capacityLabel: 'Daily cap per number',
+    sendersLabel: 'Local numbers',
+    windowNote: 'Storm campaigns wait for your approval and still respect 8 AM–9 PM local time.',
+  },
+  map: {
+    towns: [{ label: 'HARLOW', x: 22, y: 14 }, { label: 'DUNMORE', x: 70, y: 18 }, { label: 'MAY 12 SWATH', x: 40, y: 90 }],
+    range: { label: 'Roof age', unit: ' yrs', max: 25, step: 5 },
+    flagA: 'Inside storm swath',
+    flagB: 'Hail ≥ 1 inch',
+    background: 'Show uncontacted homes',
+    heat: 'Heat reflects hail size and roof age.',
+    seed: 19,
+    note: 'Synthetic storm · fictional homes',
+  },
+  scenarios: [
+    { id: 'storm', label: 'Hail event detected', inbound: '1.5 in hail over Harlow North', at: 'May 12, 6:10 PM',
+      nodes: [
+        { k: 'event', title: 'Storm event', lines: ['Swath intersects 2 saved territories', '2,310 homes inside'] },
+        { k: 'classify', title: 'Rule: storm response', lines: ['Hail ≥ 1 in · roof age ≥ 8 yrs → 1,412 homes'] },
+        { k: 'guards', title: 'Held until morning', lines: ['6:10 PM event; campaigns never start overnight', 'Consent and cooldown checks applied'], tone: 'warn' },
+        { k: 'decision', title: 'Campaign drafted — approval required', lines: ['Storm outreach is never launched automatically'] },
+        { k: 'outcome', title: 'Approval task for the owner', lines: ['Audience, template, and eligibility attached'] },
+      ] },
+    { id: 'stop', label: 'Homeowner opts out', inbound: 'STOP', at: '9:04 AM local', guard: true,
+      nodes: [
+        { k: 'event', title: 'Inbound SMS', lines: ['From (555) 010-7690 · storm campaign'] },
+        { k: 'classify', title: 'Intent: Opt-out', lines: ['Binding opt-out detected'] },
+        { k: 'guards', title: 'Suppression enforced', lines: ['Number suppressed across every campaign'], tone: 'stop' },
+        { k: 'decision', title: 'No reply — ever', lines: ['Excluded from future storm audiences'] },
+        { k: 'outcome', title: 'Audit trail recorded', lines: ['Property stays on the map, marked suppressed'] },
+      ] },
+    { id: 'approved', label: 'Claim approved', inbound: 'Insurance approved it! Sent you the letter.', at: '8:01 AM local',
+      nodes: [
+        { k: 'event', title: 'Inbound SMS with attachment', lines: ['Maria Okonkwo · 418 Cottonwood Ln'] },
+        { k: 'classify', title: 'Intent: Claim approved', lines: ['Approved $12,900 vs measured $14,700'] },
+        { k: 'guards', title: 'Guards passed', lines: ['Contactable · Inside local window'], tone: 'ok' },
+        { k: 'decision', title: 'Supplement task created', lines: ['Gap of $1,800 against measured scope'] },
+        { k: 'outcome', title: 'Claims specialist assigned', lines: ['Project stays at Contract signed until materials order'] },
+      ] },
+    { id: 'adjuster', label: 'Adjuster meeting tomorrow', inbound: '(timer: meeting in 24 hours)', at: 'Wed 10:00 AM local',
+      nodes: [
+        { k: 'event', title: 'Timer', lines: ['Adjuster meeting Thu 10 AM · 2210 Ridgeview Dr'] },
+        { k: 'classify', title: 'Rule: adjuster reminder', lines: ['Claim filed · rep assigned'] },
+        { k: 'guards', title: 'Guards passed', lines: ['Inside local window'], tone: 'ok' },
+        { k: 'decision', title: 'Remind homeowner and rep', lines: ['Rep gets the photo checklist'] },
+        { k: 'outcome', title: 'Both confirmed', lines: ['Calendar updated'] },
+      ] },
+  ],
+  analytics: {
+    metrics: [
+      { key: 'sent', label: 'Homes reached' }, { key: 'replies', label: 'Replies' },
+      { key: 'qualified', label: 'Inspections' }, { key: 'offers', label: 'Contracts signed' },
+    ],
+    series: {
+      sent: [0, 0, 0, 1412, 1188, 640, 420, 300],
+      replies: [0, 0, 0, 212, 171, 88, 52, 31],
+      qualified: [6, 5, 7, 74, 66, 41, 28, 19],
+      offers: [2, 1, 2, 9, 17, 14, 11, 8],
+    },
+    templates: [
+      { name: 'Post-storm inspection', sent: 2600, reply: 14.8, positive: 6.2, optout: 2.1 },
+      { name: 'Warranty check (past customers)', sent: 640, reply: 22.5, positive: 9.8, optout: 0.6 },
+      { name: 'Claim follow-up', sent: 180, reply: 41.0, positive: 27.2, optout: 0.0 },
+    ],
+    senderTab: 'Local numbers',
+    senders: [
+      { number: '(555) 010-0301', market: 'Harlow', sent: 1380, delivered: 97.4, reply: 15.2, health: 'healthy' },
+      { number: '(555) 010-0302', market: 'Harlow', sent: 1220, delivered: 96.1, reply: 13.9, health: 'healthy' },
+      { number: '(555) 010-0303', market: 'Dunmore', sent: 940, delivered: 91.8, reply: 9.4, health: 'watch' },
+    ],
+    senderNote: 'Volume spikes after storms, so per-number limits and health gating matter most in the first week.',
+  },
+};

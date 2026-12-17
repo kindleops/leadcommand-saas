@@ -58,4 +58,18 @@ describe('figure grounding check', () => {
     expect(figuresAreGrounded('Scale is $399 per month.', corpus)).toBe(false);
     expect(figuresAreGrounded('Replies improve 37% on average.', corpus)).toBe(false);
   });
+  it('answers industry questions without overstating support', () => {
+    const ask = (q: string) => answerDeterministic(kb, q);
+    const roof = ask('Do you support roofing companies?');
+    expect(roof.grounded).toBe(true);
+    expect(roof.answer).toMatch(/not yet available for production use/i);
+    expect(ask('Can a car dealership use this?').answer).toMatch(/planned and not available/i);
+    expect(ask('Does it work for HVAC contractors?').answer).toMatch(/preview/i);
+    expect(ask('Is LeadCommand only for real estate?').answer).toMatch(/only industry available/i);
+  });
+  it('never describes a non-available industry as available', () => {
+    for (const e of kb.filter((x) => x.id.startsWith('industry:') && x.id !== 'industry:real-estate')) {
+      expect(e.text).not.toMatch(/is available and in production/i);
+    }
+  });
 });

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { KPIS, NOTIFICATIONS, STAGES } from '../data/demo';
-import { useDemo, WithDemo, stageIndex } from './store';
+import { useDemo, WithDemo } from './store';
 import { LineChart } from './LineChart';
 import { IconCheck } from './icons';
 import { tempChip } from './InboxDemo';
@@ -8,11 +7,13 @@ import { tempChip } from './InboxDemo';
 const DAYS = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Today'];
 
 function CommandCenter({ onOpen }: { onOpen?: (module: string) => void }) {
-  const { leads, tasks, toggleTask, events, select } = useDemo();
+  const { leads, tasks, toggleTask, events, select, data, stageIndex } = useDemo();
+  const KPIS = data.kpis;
+  const STAGES = data.vertical.stages;
   const [kpi, setKpi] = useState(KPIS[0]!.key);
-  const k = KPIS.find((x) => x.key === kpi)!;
-  const focus = [...leads].filter((l) => l.contact === 'contactable' && l.stage !== 'closed').sort((a, b) => b.score - a.score).slice(0, 4);
-  const activity = [...events.map((e) => ({ id: `e${e.id}`, text: e.text, at: e.at, live: true })), ...NOTIFICATIONS.map((n) => ({ id: n.id, text: n.text, at: n.at, live: false }))].slice(0, 6);
+  const k = KPIS.find((x) => x.key === kpi) ?? KPIS[0]!;
+  const focus = [...leads].filter((l) => l.contact === 'contactable' && !STAGES[stageIndex(l.stage)]?.terminal).sort((a, b) => b.score - a.score).slice(0, 4);
+  const activity = [...events.map((e) => ({ id: `e${e.id}`, text: e.text, at: e.at, live: true })), ...data.notifications.map((n) => ({ id: n.id, text: n.text, at: n.at, live: false }))].slice(0, 6);
 
   return (
     <div className="ix-cc">
@@ -36,7 +37,7 @@ function CommandCenter({ onOpen }: { onOpen?: (module: string) => void }) {
             {focus.map((l) => (
               <button key={l.id} className="ix-row" onClick={() => { select(l.id); onOpen?.('inbox'); }}>
                 <span className="ix-row__top">
-                  <span className="ix-row__name">{l.seller}</span>
+                  <span className="ix-row__name">{l.name}</span>
                   <span className={tempChip(l.temp)} style={{ marginLeft: 'auto' }}>{l.score}</span>
                 </span>
                 <span className="ix-row__msg">{STAGES[stageIndex(l.stage)]!.short} · {l.next}</span>

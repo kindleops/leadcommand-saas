@@ -1,5 +1,6 @@
 ---
 /** Shared intake form → POST /api/intake (worker). Progressive: works with keyboard and screen readers; JSON submit. */
+import { VERTICALS, STATUS_META } from '../verticals';
 interface Props { kind: 'access' | 'demo' | 'contact' | 'enterprise'; submitLabel: string; fields?: string[] }
 const { kind, submitLabel, fields = ['name', 'email', 'company'] } = Astro.props;
 const has = (f: string) => fields.includes(f);
@@ -9,6 +10,8 @@ const has = (f: string) => fields.includes(f);
     <div class="field"><label for={`${kind}-name`}>Full name</label><input class="input" id={`${kind}-name`} name="name" autocomplete="name" required maxlength="120" /><p class="err" data-err="name" id={`${kind}-name-err`}></p></div>
     <div class="field"><label for={`${kind}-email`}>Work email</label><input class="input" id={`${kind}-email`} name="email" type="email" autocomplete="email" required maxlength="254" /><p class="err" data-err="email"></p></div>
     {has('company') && <div class="field"><label for={`${kind}-company`}>Company{kind !== 'access' && <span class="opt"> · optional</span>}</label><input class="input" id={`${kind}-company`} name="company" autocomplete="organization" maxlength="160" required={kind === 'access'} /><p class="err" data-err="company"></p></div>}
+    {has('industry') && <div class="field"><label for={`${kind}-industry`}>Industry</label>
+      <select class="select input" id={`${kind}-industry`} name="industry"><option value="">Select…</option>{VERTICALS.map((v) => <option value={v.id}>{v.name}{v.status === 'available' ? '' : ` (${STATUS_META[v.status].short.toLowerCase()})`}</option>)}<option value="other">Other</option></select><p class="err" data-err="industry"></p></div>}
     {has('role') && <div class="field"><label for={`${kind}-role`}>Your role <span class="opt">· optional</span></label><input class="input" id={`${kind}-role`} name="role" autocomplete="organization-title" maxlength="80" /></div>}
     {has('team_size') && (
       <div class="field"><label for={`${kind}-team`}>Team size</label>
@@ -18,7 +21,7 @@ const has = (f: string) => fields.includes(f);
       <div class="field"><label for={`${kind}-vol`}>Monthly outreach volume</label>
         <select class="select input" id={`${kind}-vol`} name="monthly_volume"><option value="">Select…</option>{['Under 5,000', '5,000–25,000', '25,000–100,000', '100,000+', 'Not sure yet'].map((o) => <option>{o}</option>)}</select><p class="err" data-err="monthly_volume"></p></div>
     )}
-    {has('markets') && <div class="field field--wide"><label for={`${kind}-markets`}>Markets you buy in <span class="opt">· optional</span></label><input class="input" id={`${kind}-markets`} name="markets" maxlength="300" placeholder="e.g. Tulsa, Oklahoma City" /></div>}
+    {has('markets') && <div class="field field--wide"><label for={`${kind}-markets`}>Markets you work in <span class="opt">· optional</span></label><input class="input" id={`${kind}-markets`} name="markets" maxlength="300" placeholder="e.g. Tulsa, Oklahoma City" /></div>}
     {has('current_stack') && <div class="field field--wide"><label for={`${kind}-stack`}>What you use today <span class="opt">· optional</span></label><input class="input" id={`${kind}-stack`} name="current_stack" maxlength="400" placeholder="CRM, texting tool, spreadsheets…" /></div>}
     {has('message') && <div class="field field--wide"><label for={`${kind}-msg`}>{kind === 'demo' ? 'What would you like to see?' : 'Message'}{kind === 'demo' && <span class="opt"> · optional</span>}</label><textarea class="textarea" id={`${kind}-msg`} name="message" maxlength="4000" rows="4" required={kind === 'contact' || kind === 'enterprise'}></textarea><p class="err" data-err="message"></p></div>}
   </div>
@@ -72,6 +75,9 @@ const has = (f: string) => fields.includes(f);
 
     const params = new URLSearchParams(location.search);
     const msg = form.querySelector<HTMLTextAreaElement>('[name=message]');
+    const ind = form.querySelector<HTMLSelectElement>('[name=industry]');
+    const want = params.get('industry');
+    if (ind && want && [...ind.options].some((o) => o.value === want)) ind.value = want;
     if (params.get('plan') && msg && !msg.value) msg.value = `Interested in the ${params.get('plan')} plan.`;
 
     const setErr = (name: string, text: string) => {

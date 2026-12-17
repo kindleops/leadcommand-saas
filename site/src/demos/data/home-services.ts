@@ -1,0 +1,218 @@
+/**
+ * SYNTHETIC DEMONSTRATION DATA: home services (preview configuration).
+ * Every person, phone number, address, and figure is fictional. Phone numbers use the
+ * 555-01xx range reserved for fiction.
+ */
+import { homeServices } from '../../verticals/configs/home-services';
+import { fmtUSD, type DemoDataset } from './types';
+
+export const HOME_SERVICES: DemoDataset = {
+  vertical: homeServices,
+  workspace: 'Northside Heating & Air',
+  tagline: 'Preview',
+  labels: {
+    context: 'Job context', amount: 'est', worksheet: 'Job ticket', search: 'Search homeowners, jobs, apps…',
+    windowNote: 'Replies to service requests send inside 8 AM–9 PM local; emergencies route to the on-call tech',
+  },
+  records: [
+    {
+      id: 'J-4120', name: 'Tasha Greene', phone: '(555) 010-4120', title: 'No cooling · 2-story', place: '27 Alder Court, Fernwood', kind: 'AC repair',
+      facts: [{ label: 'Equipment age', value: '14 yrs' }, { label: 'Maintenance plan', value: 'None' }, { label: 'Source', value: 'Web form' }, { label: 'Urgency', value: 'Emergency' }],
+      worksheet: [{ label: 'Diagnostic fee', value: fmtUSD(89) }, { label: 'Likely repair', value: 'Capacitor or contactor' }, { label: 'Replacement option', value: fmtUSD(9400) }, { label: 'First response', value: '0:48', strong: true, tone: 'good' }, { label: 'Next window', value: 'Today 1–3 PM' }],
+      signals: ['Emergency', 'System 14 yrs', 'New customer'], stage: 'contacted', status: 'new_reply', temp: 'hot', contact: 'contactable', score: 94, amount: 89,
+      attrs: { range: 14, a: false, b: true }, lastTouch: '1m', x: 31, y: 41,
+      thread: [
+        { dir: 'in', body: 'Web form: AC blowing warm air, upstairs is 84 degrees', at: 'Today 11:02', intent: 'Service request · urgent' },
+        { dir: 'out', body: 'Hi Tasha, it’s Northside Heating & Air. Sorry about the heat. Can a tech come today 1–3 PM or 3–5 PM?', at: 'Today 11:02', auto: true },
+        { dir: 'in', body: '1-3 please. Gate code is 4410', at: 'Today 11:05', intent: 'Picks a window' },
+      ],
+      next: 'Confirm 1–3 PM, assign Luis',
+    },
+    {
+      id: 'J-4117', name: 'Owen Mercer', phone: '(555) 010-4117', title: 'System replacement quote', place: '9 Sparrow Lane, Fernwood', kind: 'HVAC install',
+      facts: [{ label: 'Equipment age', value: '19 yrs' }, { label: 'Maintenance plan', value: 'Basic' }, { label: 'Estimate', value: fmtUSD(11800) }, { label: 'Financing', value: 'Requested' }],
+      worksheet: [{ label: 'Good', value: fmtUSD(9200) }, { label: 'Better', value: fmtUSD(11800), strong: true }, { label: 'Best', value: fmtUSD(14600) }, { label: 'Estimate age', value: '3 days' }, { label: 'Comfort advisor', value: 'Dana R.' }],
+      signals: ['Replacement', 'Member', 'Financing'], stage: 'estimate_sent', status: 'waiting', temp: 'warm', contact: 'contactable', score: 81, amount: 11800,
+      attrs: { range: 19, a: true, b: false }, lastTouch: '3d', x: 58, y: 30,
+      thread: [
+        { dir: 'out', body: 'Hi Owen, here are your three options for the new system. Happy to walk through them.', at: 'Mon 4:10' },
+        { dir: 'in', body: 'Thanks. Do you offer financing on the middle one?', at: 'Mon 6:22', intent: 'Financing question' },
+      ],
+      next: 'Send financing options; follow up Thursday',
+    },
+    {
+      id: 'J-4111', name: 'Gloria Ibarra', phone: '(555) 010-4111', title: 'Water heater leaking', place: '311 Birch Row, Ashby', kind: 'Plumbing repair',
+      facts: [{ label: 'Equipment age', value: '11 yrs' }, { label: 'Maintenance plan', value: 'Premium' }, { label: 'Technician', value: 'Marco T.' }, { label: 'Window', value: 'Tomorrow 8–10 AM' }],
+      worksheet: [{ label: 'Repair', value: fmtUSD(420) }, { label: 'Member discount', value: '−15%', tone: 'good' }, { label: 'Replacement option', value: fmtUSD(2300) }, { label: 'Window', value: 'Tomorrow 8–10 AM', strong: true }],
+      signals: ['Member', 'Booked'], stage: 'booked', status: 'scheduled', temp: 'hot', contact: 'contactable', score: 88, amount: 420,
+      attrs: { range: 11, a: true, b: true }, lastTouch: '2h', x: 72, y: 55,
+      thread: [{ dir: 'out', body: 'You’re booked for tomorrow 8–10 AM, Gloria. Marco will text when he’s on the way.', at: 'Today 9:14' }],
+      next: 'On-the-way text tomorrow',
+    },
+    {
+      id: 'J-4106', name: 'Ben Okafor', phone: '(555) 010-4106', title: 'Fall furnace tune-up', place: '58 Quarry Road, Ashby', kind: 'Maintenance',
+      facts: [{ label: 'Equipment age', value: '6 yrs' }, { label: 'Maintenance plan', value: 'Premium' }, { label: 'Visit', value: '2 of 2 this year' }],
+      worksheet: [{ label: 'Plan visit', value: 'Included' }, { label: 'Plan renews', value: 'March' }, { label: 'Lifetime value', value: fmtUSD(3640), strong: true }],
+      signals: ['Member', 'Reminder campaign'], stage: 'estimate_scheduled', status: 'active_communication', temp: 'warm', contact: 'contactable', score: 70,
+      attrs: { range: 6, a: true, b: false }, lastTouch: '35m', x: 46, y: 68,
+      thread: [
+        { dir: 'out', body: 'Hi Ben, it’s time for your fall tune-up (included in your plan). Tuesday or Wednesday morning?', at: 'Today 10:00', auto: true },
+        { dir: 'in', body: 'Wednesday works', at: 'Today 10:31', intent: 'Picks a day' },
+      ],
+      next: 'Offer Wednesday arrival windows',
+    },
+    {
+      id: 'J-4098', name: 'Carla Jennings', phone: '(555) 010-4098', title: 'Panel upgrade', place: '140 Linden Ave, Fernwood', kind: 'Electrical',
+      facts: [{ label: 'Panel', value: '100 A' }, { label: 'Estimate', value: fmtUSD(3200) }, { label: 'Source', value: 'Referral' }],
+      worksheet: [{ label: 'Estimate', value: fmtUSD(3200) }, { label: 'Permit', value: 'Required' }, { label: 'Crew days', value: '1' }],
+      signals: ['Referral', 'Permit'], stage: 'completed', status: 'needs_review', temp: 'hot', contact: 'contactable', score: 76, amount: 3200,
+      attrs: { range: 30, a: false, b: false }, lastTouch: '1d', x: 22, y: 70,
+      thread: [{ dir: 'in', body: 'Everything works great, thank you!', at: 'Yesterday', intent: 'Positive feedback' }],
+      next: 'Review request scheduled for 9:00 AM',
+    },
+    {
+      id: 'J-4091', name: 'Sam Whitlock', phone: '(555) 010-4091', title: 'Duct cleaning inquiry', place: '6 Kestrel Way, Ashby', kind: 'Indoor air',
+      facts: [{ label: 'Source', value: 'Local listing' }, { label: 'Maintenance plan', value: 'None' }],
+      worksheet: [{ label: 'Quoted range', value: '$450–650' }, { label: 'Follow-ups sent', value: '2' }],
+      signals: ['Price shopping'], stage: 'new_request', status: 'follow_up_due', temp: 'cold', contact: 'contactable', score: 38,
+      attrs: { range: 8, a: false, b: false }, lastTouch: '2d', x: 82, y: 38,
+      thread: [{ dir: 'in', body: 'How much for duct cleaning?', at: 'Sun 7:40', intent: 'Price question' }],
+      next: 'Send price range and two windows',
+    },
+    {
+      id: 'J-4085', name: 'Helen Price', phone: '(555) 010-4085', title: 'Thermostat install', place: '73 Orchard Hill, Fernwood', kind: 'Install',
+      facts: [{ label: 'Maintenance plan', value: 'Basic' }],
+      worksheet: [{ label: 'Invoice', value: fmtUSD(310) }, { label: 'Paid', value: 'Yes', tone: 'good' }],
+      signals: ['Member', 'Reviewed'], stage: 'reviewed', status: 'scheduled', temp: 'warm', contact: 'contactable', score: 60, amount: 310,
+      attrs: { range: 3, a: true, b: false }, lastTouch: '4d', x: 38, y: 22,
+      thread: [{ dir: 'in', body: 'Left you 5 stars!', at: 'Thu', intent: 'Review left' }],
+      next: 'Closed. Offer plan upgrade at renewal',
+    },
+    {
+      id: 'J-4079', name: 'Dmitri Vale', phone: '(555) 010-4079', title: 'Maintenance reminder', place: '12 Cedar Point, Ashby', kind: 'Maintenance',
+      facts: [{ label: 'Maintenance plan', value: 'Lapsed' }],
+      worksheet: [{ label: 'Status', value: 'Suppressed', tone: 'bad' }],
+      signals: ['Reminder campaign'], stage: 'new_request', status: 'needs_review', temp: 'unscored', contact: 'opted_out', score: 0,
+      attrs: { range: 12, a: false, b: false }, lastTouch: '5h', x: 64, y: 78,
+      thread: [
+        { dir: 'out', body: 'Hi Dmitri, your seasonal tune-up is due. Want us to book it?', at: 'Today 8:30', auto: true },
+        { dir: 'in', body: 'Stop texting me', at: 'Today 8:52', intent: 'Opt-out' },
+      ],
+      next: 'Suppressed. No further outreach.',
+    },
+  ],
+  tasks: [
+    { id: 't1', title: 'Assign tech — Tasha Greene (no cooling)', due: '11:10', lead: 'J-4120', done: false },
+    { id: 't2', title: 'Financing options — Owen Mercer', due: '1:00', lead: 'J-4117', done: false },
+    { id: 't3', title: 'Order part — Gloria Ibarra water heater', due: '3:00', lead: 'J-4111', done: false },
+    { id: 't4', title: 'Close out permit — 140 Linden Ave', due: 'Done', lead: 'J-4098', done: true },
+  ],
+  notifications: [
+    { id: 'n1', text: 'Emergency request from Tasha Greene answered in 48 seconds', at: '1m' },
+    { id: 'n2', text: 'Gloria Ibarra booked for tomorrow 8–10 AM', at: '2h' },
+    { id: 'n3', text: 'Opt-out recorded for (555) 010-4079. Suppressed.', at: '5h' },
+    { id: 'n4', text: 'Fall tune-up reminders: 212 sent, 61 booked', at: '6h' },
+  ],
+  kpis: [
+    { key: 'requests', label: 'New requests', value: '37', delta: '+9', series: [21, 26, 24, 30, 28, 33, 37] },
+    { key: 'speed', label: 'Median first response', value: '0:52', delta: '−0:18', series: [3.1, 2.4, 1.9, 1.4, 1.2, 1.0, 0.9] },
+    { key: 'booked', label: 'Jobs booked', value: '64', delta: '+14%', series: [44, 48, 51, 50, 57, 60, 64] },
+    { key: 'estimates', label: 'Open estimates', value: '$86k', delta: '+$12k', series: [61, 64, 70, 68, 74, 79, 86] },
+  ],
+  suggestions: {
+    contacted: ['Confirmed for 1–3 PM, {first}. Luis will text when he’s on the way.', 'Is anyone home who can let the tech into the attic?'],
+    estimate_sent: ['Yes, we offer financing on all three options. Want me to send the monthly payments?', 'Happy to answer anything about the options. Would a quick call help?'],
+    estimate_scheduled: ['Wednesday 8–10 AM or 10–12 work for your tune-up?'],
+    new_request: ['Duct cleaning typically runs $450–650 depending on the home. Can we come look Thursday 10–12 or 1–3?'],
+    booked: ['You’re all set, {first}. We’ll text when the tech is on the way.'],
+  },
+  campaign: {
+    channel: 'SMS',
+    audiences: [
+      { id: 'a1', name: 'Plan members · fall tune-up due', count: 1840, filters: ['Active plan', 'Visit due ≤ 30 days'] },
+      { id: 'a2', name: 'Systems over 15 years', count: 960, filters: ['Equipment ≥ 15 yrs', 'Serviced in last 2 yrs'] },
+      { id: 'a3', name: 'Open estimates · no decision', count: 142, filters: ['Estimate sent', 'No reply ≥ 5 days'] },
+      { id: 'a4', name: 'Lapsed members', count: 410, filters: ['Plan lapsed ≤ 12 months'] },
+    ],
+    sample: { first_name: 'Tasha', company: 'Northside Heating & Air', service_type: 'AC', window_1: 'today 1–3 PM', window_2: '3–5 PM', review_link: 'example.com/review' },
+    exclusions: [
+      { reason: 'Suppressed or opted out', pct: 0.022 },
+      { reason: 'No marketing consent on file', pct: 0.083 },
+      { reason: 'Open job in progress', pct: 0.041 },
+      { reason: 'Contacted in the last 14 days', pct: 0.037 },
+      { reason: 'Outside service area', pct: 0.015 },
+    ],
+    capacityLabel: 'Daily cap per number',
+    sendersLabel: 'Business numbers',
+    windowNote: 'Reminders send inside 8 AM–9 PM local and pause when the dispatch board is full.',
+  },
+  map: {
+    towns: [{ label: 'FERNWOOD', x: 22, y: 14 }, { label: 'ASHBY', x: 66, y: 16 }, { label: 'SERVICE AREA EDGE', x: 78, y: 88 }],
+    range: { label: 'Equipment age', unit: ' yrs', max: 20, step: 2 },
+    flagA: 'Maintenance plan member',
+    flagB: 'Urgent or booked today',
+    background: 'Show past customers',
+    heat: 'Heat reflects request density and aging equipment.',
+    seed: 7,
+    note: 'Synthetic service area · fictional homes',
+  },
+  scenarios: [
+    { id: 'request', label: 'New web request', inbound: 'AC blowing warm air, upstairs is 84 degrees', at: '11:02 AM local',
+      nodes: [
+        { k: 'event', title: 'Web form submitted', lines: ['Tasha Greene · 27 Alder Court', 'Source: website'] },
+        { k: 'classify', title: 'Intent: Urgent service request', lines: ['Trade: HVAC · Urgency: emergency'] },
+        { k: 'guards', title: 'Guards passed', lines: ['Inside 8 AM–9 PM local', 'Transactional reply to a request'], tone: 'ok' },
+        { k: 'decision', title: 'Offer the next two arrival windows', lines: ['Capacity: Luis free 1–3 PM, Ana 3–5 PM'] },
+        { k: 'outcome', title: 'Replied in 48 seconds', lines: ['Job created at New request → Contacted', 'Dispatcher notified'] },
+      ] },
+    { id: 'stop', label: 'Homeowner opts out', inbound: 'Stop texting me', at: '8:52 AM local', guard: true,
+      nodes: [
+        { k: 'event', title: 'Inbound SMS', lines: ['From (555) 010-4079 · reminder campaign'] },
+        { k: 'classify', title: 'Intent: Opt-out', lines: ['Plain-language opt-out detected'] },
+        { k: 'guards', title: 'Suppression enforced', lines: ['Number suppressed', 'Pending reminders cancelled'], tone: 'stop' },
+        { k: 'decision', title: 'No reply — ever', lines: ['Contactability → Opted out'] },
+        { k: 'outcome', title: 'Excluded from every campaign', lines: ['Service history kept; marketing stops'] },
+      ] },
+    { id: 'estimate', label: 'Estimate goes quiet', inbound: '(no reply for 48 hours)', at: 'Thu 9:00 AM local',
+      nodes: [
+        { k: 'event', title: 'Timer: estimate age 48 hours', lines: ['Owen Mercer · $11,800 replacement'] },
+        { k: 'classify', title: 'Rule: estimate follow-up', lines: ['Customer asked about financing'] },
+        { k: 'guards', title: 'Guards passed', lines: ['Contactable · Inside local window'], tone: 'ok' },
+        { k: 'decision', title: 'Send financing options', lines: ['Template: estimate follow-up'] },
+        { k: 'outcome', title: 'Call task for comfort advisor', lines: ['Due today 1:00 PM'] },
+      ] },
+    { id: 'done', label: 'Job completed', inbound: 'Everything works great, thank you!', at: '4:40 PM local',
+      nodes: [
+        { k: 'event', title: 'Job marked completed', lines: ['Carla Jennings · panel upgrade'] },
+        { k: 'classify', title: 'Intent: Positive feedback', lines: ['No open complaint'] },
+        { k: 'guards', title: 'Review request deferred', lines: ['Sent next morning, not at the end of the day'], tone: 'warn' },
+        { k: 'decision', title: 'Advance J6 → J7 after review', lines: ['Invoice paid'] },
+        { k: 'outcome', title: 'Review request queued for 9:00 AM', lines: ['Plan upgrade offered at renewal'] },
+      ] },
+  ],
+  analytics: {
+    metrics: [
+      { key: 'sent', label: 'Requests' }, { key: 'replies', label: 'Answered < 5 min' },
+      { key: 'qualified', label: 'Estimates' }, { key: 'offers', label: 'Jobs booked' },
+    ],
+    series: {
+      sent: [180, 196, 214, 205, 228, 241, 236, 252],
+      replies: [122, 141, 166, 170, 194, 211, 214, 233],
+      qualified: [61, 66, 72, 70, 79, 84, 82, 88],
+      offers: [96, 104, 115, 112, 124, 133, 130, 141],
+    },
+    templates: [
+      { name: 'Request received', sent: 1680, reply: 71.4, positive: 58.2, optout: 0.3 },
+      { name: 'Estimate follow-up', sent: 620, reply: 38.1, positive: 17.6, optout: 0.8 },
+      { name: 'Fall tune-up reminder', sent: 2140, reply: 24.5, positive: 18.9, optout: 1.1 },
+      { name: 'Review request', sent: 910, reply: 33.0, positive: 29.4, optout: 0.4 },
+    ],
+    senderTab: 'Business numbers',
+    senders: [
+      { number: '(555) 010-0201', market: 'Main line', sent: 2410, delivered: 98.6, reply: 52.1, health: 'healthy' },
+      { number: '(555) 010-0202', market: 'Reminders', sent: 2140, delivered: 97.9, reply: 24.5, health: 'healthy' },
+      { number: '(555) 010-0203', market: 'After-hours', sent: 310, delivered: 98.1, reply: 61.0, health: 'healthy' },
+    ],
+    senderNote: 'Speed to first response is the strongest predictor of a booked job in this configuration.',
+  },
+};

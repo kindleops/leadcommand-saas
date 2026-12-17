@@ -15,7 +15,7 @@ interface Props {
 }
 const { title, description = SITE.description, ogImage = '/og/default.png', noindex = false, jsonLd, bare = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
-const fullTitle = title === SITE.name ? `${SITE.name} — The operating system for real estate acquisitions` : `${title} · ${SITE.name}`;
+const fullTitle = title === SITE.name ? `${SITE.name} — Command every lead` : `${title} · ${SITE.name}`;
 const ogUrl = new URL(ogImage, SITE.url).toString();
 const orgLd = {
   '@context': 'https://schema.org',

@@ -5,6 +5,10 @@ import RecordDiagram from '../components/RecordDiagram.astro';
 import Lifecycle from '../components/Lifecycle.astro';
 import { PRODUCT_PAGES } from '../data/product-pages';
 import { INTEGRATIONS } from '../config/capabilities';
+import { UNIVERSAL } from '../config/universal';
+import { VERTICALS, STATUS_META } from '../verticals';
+const core = UNIVERSAL.filter((u) => u.status !== 'planned');
+const roadmap = UNIVERSAL.filter((u) => u.status === 'planned');
 const layers = [
   { n: 'Surfaces', d: 'Command center, inbox, pipeline, campaigns, map, analytics, and the mobile app — every view reads the same record.' },
   { n: 'Guardrails', d: 'Opt-out and suppression, contactability, fail-closed quiet hours, duplicate protection, and kill switches — enforced in the send path.' },
@@ -14,8 +18,8 @@ const layers = [
 ];
 const shown = INTEGRATIONS;
 ---
-<Base title="Platform overview" description="How LeadCommand connects seller conversations, property intelligence, campaigns, automation, and analytics around one record for real estate acquisitions.">
-  <PageHero label="Platform overview" title="One record. Every surface. Guardrails throughout." lead="LeadCommand isn’t a CRM with add-ons. It’s an operating system built around a single connected record of your acquisition business, with every surface and every send reading from it." />
+<Base title="Platform overview" description="How LeadCommand connects conversations, campaigns, pipelines, automation, and analytics around one record, with a configuration per industry. In production for real estate acquisitions.">
+  <PageHero label="Platform overview" title="One record. Every surface. Guardrails throughout." lead="LeadCommand isn’t a CRM with add-ons. It’s an operating system built around a single connected record of your business, with every surface and every send reading from it. Shown here as it runs in production, for real estate acquisitions." />
 
   <section class="section">
     <div class="wrap arch">
@@ -80,10 +84,34 @@ const shown = INTEGRATIONS;
     </div>
   </section>
 
+  <section class="section" aria-labelledby="cfg-h">
+    <div class="wrap">
+      <div class="sh sh--split">
+        <div class="stack-3">
+          <p class="label"><span class="idx">06</span>Universal core, industry configuration</p>
+          <h2 class="h2" id="cfg-h">The core is shared. The configuration is per industry.</h2>
+        </div>
+        <p class="lead">Every industry runs on the same core. A configuration sets the vocabulary, pipeline, records, automations, templates, and reports, and industry modules add specialised capability.</p>
+      </div>
+      <div class="cfg">
+        <div>
+          <p class="label">Universal core, today</p>
+          <ul class="cfg__list">{core.map((u) => <li><b>{u.name}</b>{u.status === 'rollout' && <span class="mono cfg__st">Rolling out</span>}</li>)}</ul>
+          <p class="label cfg__sub">On the roadmap</p>
+          <ul class="cfg__list cfg__list--planned">{roadmap.map((u) => <li><b>{u.name}</b><span class="mono cfg__st">Planned</span></li>)}</ul>
+        </div>
+        <div>
+          <p class="label">Industry configurations</p>
+          <ul class="cfg__list">{VERTICALS.map((v) => <li><a href={`/industries/${v.id}`}>{v.name}</a><span class:list={['mono', 'cfg__st', { 'cfg__st--ok': v.status === 'available' }]}>{STATUS_META[v.status].short}</span></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap arch">
       <div class="stack-4">
-        <p class="label"><span class="idx">06</span>Mobile</p>
+        <p class="label"><span class="idx">07</span>Mobile</p>
         <h2 class="h2">The command center in your pocket.</h2>
         <p class="lead">An installable mobile app with a home briefing, a pinned app dock, swipeable conversation cards, and dedicated mobile views for deal intelligence, the pipeline, campaigns, and the calendar.</p>
       </div>
@@ -132,4 +160,13 @@ const shown = INTEGRATIONS;
   .phone__dock { margin-top: 56px; display: flex; justify-content: space-around; padding: 10px; border-radius: 16px; background: var(--inst-2); }
   .phone__dock i { width: 26px; height: 26px; border-radius: 8px; background: var(--inst-4); }
   .phone__dock i:first-child { background: var(--signal); }
+  .cfg { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
+  @media (max-width: 860px) { .cfg { grid-template-columns: 1fr; } }
+  .cfg__list { list-style: none; border-top: 1px solid var(--ink); margin-top: 10px; }
+  .cfg__list li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+  .cfg__list a { color: var(--ink); }
+  .cfg__list--planned b { font-weight: 450; color: var(--muted); }
+  .cfg__sub { margin-top: 28px; }
+  .cfg__st { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .cfg__st--ok { color: #1f7a55; }
 </style>

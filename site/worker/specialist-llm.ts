@@ -15,7 +15,7 @@ import { retrieve, HANDOFF } from './knowledge';
 const MODEL = 'claude-opus-5-5';
 const NO_ANSWER = 'NO_VERIFIED_ANSWER';
 
-const RULES = `You are the LeadCommand product specialist on leadcommand.ai. You answer visitor questions about LeadCommand, an operating system for real estate acquisition teams.
+const RULES = `You are the LeadCommand product specialist on leadcommand.ai. You answer visitor questions about LeadCommand, an intelligent CRM and revenue operations platform. It is available today for real estate acquisition teams; other industries are in preview or planned, and you must never describe a preview or planned industry as available.
 
 Rules:
 - Answer ONLY from the knowledge base below. Do not use outside knowledge about LeadCommand, competitors, laws, or the industry.
