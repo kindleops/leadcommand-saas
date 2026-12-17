@@ -12,7 +12,7 @@ import { IconBolt, IconCampaign, IconChart, IconCommand, IconInbox, IconMap, Ico
 
 import type { ModuleKey } from './types';
 import { DATASETS, DEFAULT_DATASET } from './data';
-import { DEMO_VERTICALS, STATUS_META, type DemoVerticalId } from '../verticals';
+import { DEMO_VERTICALS, STATUS_META, inlineName, type DemoVerticalId } from '../verticals';
 export type { ModuleKey };
 
 type Mod = { key: ModuleKey; label: string; title: string; Icon: ComponentType<{ size?: number }>; kbd: string; C: ComponentType<{ onOpen?: (m: string) => void }> };
@@ -172,7 +172,7 @@ function Switcher({ value, onChange }: { value: DemoVerticalId; onChange: (v: De
       <p className="ix-industry__note" aria-live="polite">
         {v.status === 'available'
           ? <>{v.name}: in production use today. Every module below runs on synthetic data.</>
-          : <>{v.name} is a <b>preview configuration</b>: designed and explorable here, not yet available for production use. <a href={`/industries/${v.id}`}>What changes for {v.name.toLowerCase()}</a> · <a href={`/access?industry=${v.id}`}>Join early access</a></>}
+          : <>{v.name} is a <b>preview configuration</b>: designed and explorable here, not yet available for production use. <a href={`/industries/${v.id}`}>What changes for {inlineName(v.name)}</a> · <a href={`/access?industry=${v.id}`}>Join early access</a></>}
       </p>
     </div>
   );

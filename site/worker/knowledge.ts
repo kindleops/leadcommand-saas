@@ -11,7 +11,7 @@ import { publicCapabilities, INTEGRATIONS } from '../src/config/capabilities';
 import { PLANS, USAGE, FOUNDING, PRICING_STATUS, fmtLimit } from '../src/config/plans';
 import { GENERAL_FAQ } from '../src/data/faq';
 import { PRODUCT_PAGES } from '../src/data/product-pages';
-import { VERTICALS, STATUS_META } from '../src/verticals';
+import { VERTICALS, STATUS_META, inlineName } from '../src/verticals';
 
 /** Words people use for each industry, so "roofer" or "HVAC" finds the right entry. */
 const INDUSTRY_ALIASES: Record<string, string[]> = {
@@ -83,7 +83,7 @@ export function buildKb(): KbEntry[] {
   kb.push({ id: 'usage', title: 'Usage and add-ons', url: '/pricing', keywords: ['price', 'usage', 'add-on', 'segment', 'unlimited', 'overage', 'extra'],
     text: `Communications are metered, never unlimited. ${USAGE.map((u) => `${u.label}: ${u.price}${u.note ? ` (${u.note})` : ''}`).join('; ')}.${pricingNote}` });
   for (const v of VERTICALS) {
-    const name = v.name.toLowerCase();
+    const name = inlineName(v.name);
     const text = v.status === 'available'
       ? `LeadCommand for ${name} is available and in production use today. ${v.summary} See /industries/${v.id}.`
       : v.status === 'preview'

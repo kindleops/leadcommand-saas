@@ -227,3 +227,6 @@ export const QUIET_HOURS_AUTOMATION: AutomationDef = {
   conditions: ['Recipient local time outside the allowed window', 'Or local time zone cannot be resolved'],
   actions: ['Hold the message until the window opens', 'Fail closed when the time zone is unknown'],
 };
+
+/** Name for use mid-sentence: lowercased, except leading acronyms ("B2B sales"). */
+export const inlineName = (name: string) => (/^[A-Z0-9]{2,}\b/.test(name) ? name : name.toLowerCase());

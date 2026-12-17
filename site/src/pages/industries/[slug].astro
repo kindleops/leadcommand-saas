@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductDemo from '../../demos/ProductDemo';
-import { VERTICALS, INDUSTRY_COPY, INDUSTRY_MODULES, STATUS_META, STAGE_GROUPS, DEMO_VERTICALS, type VerticalConfig, type DemoVerticalId } from '../../verticals';
+import { VERTICALS, INDUSTRY_COPY, INDUSTRY_MODULES, STATUS_META, STAGE_GROUPS, DEMO_VERTICALS, inlineName, type VerticalConfig, type DemoVerticalId } from '../../verticals';
 import { SOLUTIONS_NAV, CTA } from '../../config/site';
 import { UNIVERSAL } from '../../config/universal';
 
@@ -22,7 +22,7 @@ const title = available ? copy.seoTitle : copy.seoTitle;
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: `LeadCommand for ${v.name.toLowerCase()}`,
+  name: `LeadCommand for ${inlineName(v.name)}`,
   description: v.summary,
   isPartOf: { '@type': 'WebSite', name: 'LeadCommand', url: 'https://leadcommand.ai' },
   breadcrumb: {
@@ -38,7 +38,7 @@ const ld = {
   <section class="ih">
     <div class="wrap ih__in">
       <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/industries">Industries</a> <span aria-hidden="true">/</span> <span aria-current="page">{v.name}</span></nav>
-      <p class="label"><span class:list={['badge', `badge--${v.status}`]}>{meta.label}</span>LeadCommand for {v.name.toLowerCase()}</p>
+      <p class="label"><span class:list={['badge', `badge--${v.status}`]}>{meta.label}</span>LeadCommand for {inlineName(v.name)}</p>
       <h1 class="display ih__t">{copy.h1}</h1>
       <p class="lead ih__l">{copy.lead}</p>
       <div class="row">
@@ -99,9 +99,9 @@ const ld = {
         <div class="sh sh--split">
           <div class="stack-3">
             <p class="label"><span class="idx">●</span>{available ? 'Operate it' : 'Preview'}</p>
-            <h2 class="h2" id="demo-h">{available ? 'Run the workspace.' : `Explore the ${v.name.toLowerCase()} configuration.`}</h2>
+            <h2 class="h2" id="demo-h">{available ? 'Run the workspace.' : `Explore the ${inlineName(v.name)} configuration.`}</h2>
           </div>
-          <p class="lead">A sandbox workspace with fictional data, configured for {v.name.toLowerCase()}. Switch industries to compare. Nothing is sent.</p>
+          <p class="lead">A sandbox workspace with fictional data, configured for {inlineName(v.name)}. Switch industries to compare. Nothing is sent.</p>
         </div>
         <ProductDemo client:visible vertical={v.id as DemoVerticalId} switcher initial="pipeline" />
       </div>
@@ -228,7 +228,7 @@ const ld = {
   <section class="section cta-band">
     <div class="wrap cta-band__in">
       <div class="stack-3">
-        <h2 class="h2">{available ? 'Bring your acquisition team onto LeadCommand.' : `Help shape LeadCommand for ${v.name.toLowerCase()}.`}</h2>
+        <h2 class="h2">{available ? 'Bring your acquisition team onto LeadCommand.' : `Help shape LeadCommand for ${inlineName(v.name)}.`}</h2>
         <p class="body-2">{available ? 'Founding access is limited and personally onboarded.' : 'Early-access teams review the configuration with us before it ships. No commitment and no charge to join the list.'}</p>
       </div>
       <div class="row">

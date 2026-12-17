@@ -8,7 +8,7 @@ import { fmtUSD, type DemoDataset } from './types';
 
 export const ROOFING: DemoDataset = {
   vertical: roofing,
-  workspace: 'Summit Roofing & Exteriors',
+  workspace: 'Summit Roofing',
   tagline: 'Preview',
   labels: {
     context: 'Property and claim', amount: 'contract', worksheet: 'Claim worksheet', search: 'Search homeowners, properties, apps…',

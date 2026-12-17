@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { VERTICALS, INDUSTRY_MODULES, STATUS_META, RESEARCHED_VERTICALS, STAGE_GROUPS, type VerticalStatus } from '../../verticals';
+import { VERTICALS, INDUSTRY_MODULES, STATUS_META, RESEARCHED_VERTICALS, STAGE_GROUPS, inlineName, type VerticalStatus } from '../../verticals';
 import { UNIVERSAL } from '../../config/universal';
 import { CTA } from '../../config/site';
 
@@ -16,7 +16,7 @@ const ld = {
   '@type': 'CollectionPage',
   name: 'LeadCommand industries',
   url: 'https://leadcommand.ai/industries',
-  hasPart: VERTICALS.map((v) => ({ '@type': 'WebPage', name: `LeadCommand for ${v.name.toLowerCase()}`, url: `https://leadcommand.ai/industries/${v.id}` })),
+  hasPart: VERTICALS.map((v) => ({ '@type': 'WebPage', name: `LeadCommand for ${inlineName(v.name)}`, url: `https://leadcommand.ai/industries/${v.id}` })),
 };
 ---
 <Base title="Industries" description="One platform for every lead, configured per industry. Real estate is available now; home services, roofing, solar, and B2B sales are in preview; more industries are planned." jsonLd={ld}>
